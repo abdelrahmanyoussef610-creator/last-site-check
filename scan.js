@@ -216,7 +216,8 @@
       x.fillStyle='#E8EAF6';x.font='800 46px Cairo,Arial,sans-serif';x.fillText(d.host.slice(0,34),cx,880);
       var c={pass:0,warn:0,fail:0};d.checks.forEach(function(k){if(c[k.status]!=null)c[k.status]++});
       x.font='700 32px Cairo,Arial,sans-serif';
-      var items=[['#59d98b',c.pass,rtl?'ناجح':'pass'],['#ffc766',c.warn,rtl?'تحذير':'warn'],['#ff7a68',c.fail,rtl?'فشل':'fail']];
+      var items=rtl?[['#59d98b',c.pass,'ناجح'],['#ffc766',c.warn,'تحذير'],['#ff7a68',c.fail,'فشل']]
+                     :[['#ff7a68',c.fail,'fail'],['#ffc766',c.warn,'warn'],['#59d98b',c.pass,'pass']];
       items.forEach(function(it,i){x.fillStyle=it[0];x.fillText(it[2]+' '+it[1],W/2+(i-1)*260,950)});
       var fails=d.checks.filter(function(k){return k.status==='fail'}).slice(0,4).map(nm);
       x.fillStyle='#c3cbe6';x.font='600 30px Cairo,Arial,sans-serif';
