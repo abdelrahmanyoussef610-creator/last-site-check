@@ -10,7 +10,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title data-ar="Last Site Check - افحص أي موقع عام" data-en="Last Site Check - Check any public website">Last Site Check - افحص أي موقع عام</title>
 <meta name="description" data-ar="الصق رابط أي موقع واطلع على درجته: الهيدرز، ووسوم السيو، وأساسيات الهاتف. دون تسجيل." data-en="Paste any website link and see its score for headers, SEO tags and mobile basics. No sign-up." content="الصق لينك أي موقع وشوف درجته: الهيدرز، تاجات السيو، وأساسيات الموبايل. بدون تسجيل.">
-<meta name="theme-color" content="#12172B">
+<meta name="theme-color" content="#080C1A">
 <meta property="og:site_name" content="Last Site Check">
 <meta property="og:title" content="Last Site Check - Check any public website">
 <meta property="og:description" content="افحص أي موقع واحصل على درجة وتقرير للهيدرز ووسوم السيو وأساسيات الهاتف، دون تسجيل.">
@@ -35,7 +35,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site.css">
 <script src='/lang.js'></script>
 <script type="application/ld+json">
@@ -83,21 +83,44 @@
   <section class="hero">
     <div class="hero-glow"></div>
     <div class="wrap hero-in">
-      <div class="hero-mark"><svg width="76" height="76" viewBox="0 0 34 34" aria-hidden="true"><rect x=".5" y=".5" width="33" height="33" rx="9" fill="#1B2240" stroke="rgba(255,255,255,.14)"/><circle cx="15" cy="15" r="7" fill="none" stroke="#FFD54A" stroke-width="2.6"/><path d="M20.6 20.6 26 26" stroke="#FFD54A" stroke-width="2.6" stroke-linecap="round"/></svg></div>
+      <span class="eyebrow"><span class="t-ar">مجاني، بدون تسجيل</span><span class="t-en">Free, no sign-up</span></span>
       <h1><span class="t-ar">افحص أي موقع</span><span class="t-en">Check any website</span></h1>
       <p class="lead"><span class="t-ar">الصق رابط الموقع. نطلب الصفحة مرة واحدة ثم نعرض درجة وتقريرًا عن الهيدرز ووسوم السيو وأساسيات الهاتف. نعرض فقط ما وجدناه فعليًا.</span><span class="t-en">Paste a website link. We fetch the page and give you a score and a report on its headers, SEO tags and mobile basics. We only show what we actually found.</span></p>
       <form class="scanform" id="scanform" autocomplete="off">
         <label class="scanlabel" for="scanurl"><span class="t-ar">رابط الموقع</span><span class="t-en">Website link</span></label>
         <div class="scanrow">
+<span class="urlpre" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg></span>
           <input id="scanurl" type="text" inputmode="url" dir="ltr" placeholder="example.com" aria-label="URL" maxlength="2000">
           <button class="btn btn-gold" id="scanbtn" type="submit"><span class="t-ar">افحص</span><span class="t-en">Check</span></button>
         </div>
       </form>
-      <div id="scanout" aria-live="polite"><div class="sc-empty"><span class="t-ar">لا توجد نتيجة بعد. الصق رابطًا في الأعلى للحصول على درجة من 100 وتقرير على 21 فحصًا.</span><span class="t-en">No result yet. Paste a link above to get a score out of 100 and a report on 21 checks.</span></div></div>
+      <div id="scanout" aria-live="polite">
+        <div class="sample">
+          <span class="sample-tag"><span class="t-ar">نموذج توضيحي</span><span class="t-en">Sample</span></span>
+          <div class="sc-top">
+            <div class="sc-ring" data-p="88"><div><span><b>88%</b><small>B</small></span></div></div>
+            <div class="sc-meta">
+              <h2>example.com</h2>
+              <p><span class="t-ar">هكذا تبدو النتيجة</span><span class="t-en">This is what a result looks like</span></p>
+              <div class="sc-counts">
+                <span class="pill fail">2 <span class="t-ar">فشل</span><span class="t-en">fail</span></span>
+                <span class="pill warn">1 <span class="t-ar">تحذير</span><span class="t-en">warn</span></span>
+                <span class="pill pass">18 <span class="t-ar">ناجح</span><span class="t-en">pass</span></span>
+              </div>
+            </div>
+          </div>
+          <div class="sc-list">
+            <div class="chk fail"><div class="ic" aria-hidden="true">✕</div><div><h3><span class="t-ar">هيدر HSTS</span><span class="t-en">HSTS header</span></h3><p><span class="t-ar">الهيدر غير موجود، لذا يمكن تنزيل الاتصال إلى HTTP.</span><span class="t-en">The header is missing, so the connection can be downgraded to HTTP.</span></p></div></div>
+            <div class="chk warn"><div class="ic" aria-hidden="true">!</div><div><h3><span class="t-ar">وصف الصفحة (Meta)</span><span class="t-en">Meta description</span></h3><p><span class="t-ar">الوصف أطول من 170 حرفًا، لذا قد يُقتطع في نتائج البحث.</span><span class="t-en">The description is longer than 170 characters, so search results may cut it.</span></p></div></div>
+            <div class="chk pass"><div class="ic" aria-hidden="true">✓</div><div><h3><span class="t-ar">يعمل على HTTPS</span><span class="t-en">HTTPS in use</span></h3><p><span class="t-ar">الصفحة تُفتح على HTTPS بشهادة مقبولة.</span><span class="t-en">The page loads over HTTPS with a certificate the scanner accepted.</span></p></div></div>
+          </div>
+          <p class="sample-note"><span class="t-ar">نتيجة تجريبية لموقع مثال. الصق رابطك في الأعلى لتحصل على نتيجتك.</span><span class="t-en">A sample result for an example site. Paste your link above to get yours.</span></p>
+        </div>
+      </div></div>
       <div class="badges">
-        <span class="badge"><span class="t-ar">بدون تسجيل</span><span class="t-en">No sign-up</span></span>
-        <span class="badge"><span class="t-ar">21 فحص</span><span class="t-en">21 checks</span></span>
-        <span class="badge"><span class="t-ar">لا نحفظ النتيجة</span><span class="t-en">Nothing stored</span></span>
+        <span class="badge"><b>21</b><span class="t-ar">فحص</span><span class="t-en">checks</span></span>
+        <span class="badge"><b>100</b><span class="t-ar">درجة</span><span class="t-en">points</span></span>
+        <span class="badge"><b>0</b><span class="t-ar">نتائج محفوظة</span><span class="t-en">results stored</span></span>
       </div>
     </div>
   </section>
@@ -107,6 +130,14 @@
       <p><span class="t-ar">يفحص هذا الفاحص الهيدرز ووسوم السيو وأساسيات الصفحة التي يراها الزائر ومحركات البحث. وهو ليس اختبار اختراق، لكنه يشغّل مجموعة قصيرة ومُعلَنة من الفحوصات النشطة بعد أن تؤكد أنك مالك الموقع. كما أن الاستضافة تضع سقفًا للدرجة: الاستضافات المجانية مثل GitHub Pages لا تتيح إضافة هيدرز الحماية.</span><span class="t-en">This checker looks at the headers, SEO tags and page basics that a visitor or search engine sees. It is not a penetration test, but it does run a short, published set of active probes once you confirm you own the site. The score is also capped by the host: free hosts like GitHub Pages do not let you set protective headers.</span></p>
     </div>
     <p class="note"><span class="t-ar">يطلب الفاحص الصفحة مرة واحدة كما يفعل أي زائر، ولا يحفظ الصفحة ولا النتيجة. الحد الأقصى 15 فحصًا كل 10 دقائق. ولا يستطيع قراءة تاريخ انتهاء الشهادة، لذلك لا يحكم عليها.</span><span class="t-en">The checker requests the page once like any visitor and stores neither the page nor the result. Limit: 15 checks per 10 minutes. It cannot read a certificate's expiry date, so it does not judge it.</span></p>
+  </section>
+
+  <section class="wrap sec">
+    <div class="steps">
+      <div class="step"><b><span class="t-ar">الصق الرابط</span><span class="t-en">Paste the link</span></b><span><span class="t-ar">أي موقع عام، بدون تسجيل أو بريد إلكتروني.</span><span class="t-en">Any public site. No sign-up, no email.</span></span></div>
+      <div class="step"><b><span class="t-ar">نجلب الصفحة</span><span class="t-en">We fetch the page</span></b><span><span class="t-ar">طلب واحد كما يفعل أي زائر، ثم 21 فحصًا على الهيدرز وSEO والهاتف.</span><span class="t-en">One request, like any visitor. Then 21 checks on headers, SEO and mobile.</span></span></div>
+      <div class="step"><b><span class="t-ar">تحصل على درجة وتقرير</span><span class="t-en">You get a score and a report</span></b><span><span class="t-ar">درجة من 100، ولكل ما يحتاج تحسينًا الحل المناسب.</span><span class="t-en">A score out of 100, and a fix next to everything that needs work.</span></span></div>
+    </div>
   </section>
 
   <section class="wrap sec">
