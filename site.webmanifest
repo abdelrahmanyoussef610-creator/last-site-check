@@ -1,0 +1,17 @@
+{
+  "name": "Last Site Check",
+  "short_name": "Site Check",
+  "description": "A free website checker in Arabic and English: paste a public link and get a score and a report.",
+  "start_url": "/abdelrahmanyoussef610/",
+  "scope": "/",
+  "display": "standalone",
+  "lang": "ar",
+  "dir": "rtl",
+  "background_color": "#080C1A",
+  "theme_color": "#080C1A",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-1024.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any" }
+  ]
+}
