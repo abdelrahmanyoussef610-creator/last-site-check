@@ -1,0 +1,1 @@
+(function(){try{var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e2){}var l=q||localStorage.getItem('lsc_site_lang');if(l!=='ar'&&l!=='en'){l=((navigator.language||'ar').toLowerCase().indexOf('ar')===0)?'ar':'en';}var d=document.documentElement;d.setAttribute('data-lang',l);d.setAttribute('lang',l);d.setAttribute('dir',l==='ar'?'rtl':'ltr');}catch(e){}})();
