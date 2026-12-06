@@ -85,7 +85,7 @@
     timeout:['تأخر الموقع في الاستجابة فأوقفنا الطلب. حاول مرة أخرى، أو تأكد أن الموقع يعمل.','The site took too long to answer, so we stopped. Try again, or check that the site is up.'],
     fetch_failed:['تعذّر الوصول إلى الموقع. قد يكون متوقفًا أو يمنع الطلبات الآلية.','We could not reach this site. It may be down, or it may block automated requests.'],
     too_many_redirects:['الموقع يعيد التوجيه أكثر من خمس مرات، فأوقفنا الطلب.','The site redirects more than five times, so we stopped.'],
-    rate_limited:['عدد الطلبات كبير في وقت قصير: الحد 10 عمليات لكل زائر في 10 دقائق. انتظر قليلًا ثم أعد المحاولة.','Too many lookups in a short time: the limit is 10 per visitor in 10 minutes. Wait a little and try again.'],
+    rate_limited:['عدد الطلبات كبير في وقت قصير: لكل زائر 10 عمليات كل 10 دقائق، تُحسب في مركز بيانات Cloudflare الذي يخدمه، ويتوقف الفاحص للجميع بعد 3000 عملية في اليوم، تُحسب عالميًا. انتظر قليلًا ثم أعد المحاولة.','Too many lookups in a short time: each visitor can run 10 per 10 minutes, counted in the Cloudflare datacenter serving them, and the checker stops for everyone after 3000 lookups a day, counted globally. Wait a little and try again.'],
     daily_cap:['وصلت الأداة إلى حدها اليومي. حاول غدًا.','The tool reached its daily limit. Try tomorrow.'],
     origin:['تعمل هذه الصفحة من موقع Last Site Check الرسمي فقط.','This page only works from the official Last Site Check site.'],
     network:['تعذّر الوصول إلى خدمة الإحصاءات. تحقق من اتصالك ثم أعد المحاولة.','We could not reach the stats service. Check your connection and try again.'],
