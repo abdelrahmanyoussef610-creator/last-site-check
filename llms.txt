@@ -11,19 +11,20 @@ Updated: December 2026
 ## What it does
 
 - Reads a public page once, as a visitor would, and scores what it sees.
-- 21 passive checks: HTTPS and the certificate it was served with, HTTP to HTTPS redirect, HSTS, redirect count, status code, response time, Content-Security-Policy, clickjacking protection, MIME sniffing, Referrer-Policy, Permissions-Policy, CORS, cookie flags, server version disclosure, page title, meta description, viewport tag, page language, page content, security.txt, terms and privacy links, cookie notice.
+- 21 passive checks: HTTPS and the certificate it was served with, HTTP to HTTPS redirect, HSTS, redirect count, status code, response time, Content-Security-Policy, clickjacking protection, MIME sniffing, Referrer-Policy, Permissions-Policy, CORS, cookie flags, server version disclosure, page title, meta description, viewport tag, page language, security.txt, terms and privacy links, cookie notice.
 - Deep checks, only after the owner confirms control: exposed files such as .env and .git, backup and editor leftovers, admin panels, error-based SQL injection, path traversal, CRLF injection, reflected XSS, open redirects, published source maps, outdated JavaScript libraries, TRACE, robots.txt leaks.
 - The score is out of 100 and the letter is a short form of it. The deep score is separate and always shown on its own line.
 
 ## What it does not do
 
-- No penetration testing beyond the checks listed above, no reading of a site's server-side code.
+- No penetration testing beyond the checks listed above: no password guessing, no wordlists, no fuzzing, no attempt to break in, and no reading of a site's server-side code.
 - Nothing is stored: no page, no result, no link after the check.
 - It cannot read a certificate's expiry date, so it does not judge it.
 
 ## Pages
 
 - [Checker](https://last-site-check.pages.dev/abdelrahmanyoussef610/)
-- [What we check](https://last-site-check.pages.dev/abdelrahmanyoussef610/checks.html)
-- [About](https://last-site-check.pages.dev/abdelrahmanyoussef610/about.html)
-- [Privacy](https://last-site-check.pages.dev/abdelrahmanyoussef610/privacy.html)
+- [What we check](https://last-site-check.pages.dev/abdelrahmanyoussef610/checks)
+- [About](https://last-site-check.pages.dev/abdelrahmanyoussef610/about)
+- [Privacy](https://last-site-check.pages.dev/abdelrahmanyoussef610/privacy)
+- [Terms](https://last-site-check.pages.dev/abdelrahmanyoussef610/terms)

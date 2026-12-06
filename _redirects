@@ -4,3 +4,7 @@
 /squad/*  /  301
 /squad    /  301
 /.well-known/security.txt  /security.txt  200
+/checks  /checks.html  200
+/about  /about.html  200
+/privacy  /privacy.html  200
+/terms  /terms.html  200
