@@ -5,6 +5,6 @@ window.CMS_CONFIG = {
   adsClient: "",
   adsSlotResult: "",
   adsSlotPage: "",
-  siteUrl: "https://lastsitecheck.netlify.app/abdelrahmanyoussef610/",
+  siteUrl: "https://last-site-check.pages.dev/abdelrahmanyoussef610/",
   gameUrl: "https://abdelrahmanyoussef610-creator.github.io/Imposter_Squad/"
 };

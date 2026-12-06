@@ -2,7 +2,7 @@
 
 > A free website checker. Paste a public link and get a score and a report on HTTPS, HSTS, security headers, cookie flags, CORS, SEO and mobile basics, plus deep checks for exposed files, leaked keys, reflected XSS and open redirects when the site owner confirms control.
 
-Canonical URL: https://lastsitecheck.netlify.app/abdelrahmanyoussef610/
+Canonical URL: https://last-site-check.pages.dev/abdelrahmanyoussef610/
 Author: Abdelrahman Youssef (عبدالرحمن يوسف)
 Languages: Arabic (default) and English, switchable in the header.
 Cost: free, no sign-up, no account.
@@ -23,7 +23,7 @@ Updated: December 2026
 
 ## Pages
 
-- [Checker](https://lastsitecheck.netlify.app/abdelrahmanyoussef610/)
-- [What we check](https://lastsitecheck.netlify.app/abdelrahmanyoussef610/checks.html)
-- [About](https://lastsitecheck.netlify.app/abdelrahmanyoussef610/about.html)
-- [Privacy](https://lastsitecheck.netlify.app/abdelrahmanyoussef610/privacy.html)
+- [Checker](https://last-site-check.pages.dev/abdelrahmanyoussef610/)
+- [What we check](https://last-site-check.pages.dev/abdelrahmanyoussef610/checks.html)
+- [About](https://last-site-check.pages.dev/abdelrahmanyoussef610/about.html)
+- [Privacy](https://last-site-check.pages.dev/abdelrahmanyoussef610/privacy.html)

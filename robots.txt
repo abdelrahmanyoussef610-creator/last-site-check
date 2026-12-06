@@ -31,4 +31,4 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://lastsitecheck.netlify.app/sitemap.xml
+Sitemap: https://last-site-check.pages.dev/abdelrahmanyoussef610/sitemap.xml
