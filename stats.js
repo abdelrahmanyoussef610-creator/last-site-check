@@ -145,13 +145,9 @@
     h+='<h2 class="sc-sec-h">'+esc(T('السيرفر والشهادة','Server and certificate'))+'</h2><div class="st-rows">'+
        row(T('السيرفر','Server'),has(d.server)?ltr(d.server):NA())+
        row(T('مُشغّل الموقع','Powered by'),has(d.poweredBy)?ltr(d.poweredBy):NA());
-    if(tls){
-      h+=row(T('جهة إصدار الشهادة','Certificate issuer'),has(tls.issuer)?ltr(tls.issuer):NA())+
-         row(T('تاريخ الانتهاء','Expires on'),has(tls.expiresAt)?day(tls.expiresAt):NA());
-      if(has(tls.source))h+=row(T('مصدر التاريخ','Date source'),'<span class="st-quiet" dir="ltr">'+esc(tls.source)+'</span>');
-    } else {
-      h+=row(T('الشهادة','Certificate'),NA());
-    }
+    h+=row(T('جهة إصدار الشهادة','Certificate issuer'),has(tls&&tls.issuer)?ltr(tls.issuer):NA())+
+       row(T('تاريخ الانتهاء','Expires on'),has(tls&&tls.expiresAt)?day(tls.expiresAt):NA());
+    if(tls&&has(tls.source))h+=row(T('مصدر التاريخ','Date source'),'<span class="st-quiet" dir="ltr">'+esc(tls.source)+'</span>');
     h+='</div>';
     if(tls){
       h+='<p class="st-note">'+esc(note(d,'tls')||T('من سجلات شفافية الشهادات العامة، وليست من الاتصال المباشر.','From public certificate transparency logs, not from the live handshake.'))+
