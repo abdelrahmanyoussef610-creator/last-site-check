@@ -183,7 +183,7 @@
     document.getElementById('sh-txt').addEventListener('click',function(){copy(summary(d),this)});
     adLoad();
     Array.prototype.forEach.call(out.querySelectorAll('[data-copy]'),function(b){b.addEventListener('click',function(){copy(FIXTXT[Number(b.getAttribute('data-copy'))]||'',b)})});
-    var dk=document.getElementById('deepboxslot'); if(dk){dk.innerHTML=deepBlock();
+    var dk=document.getElementById('deepboxslot'); if(dk){dk.innerHTML=deepBlock(d.host);
       var cb=document.getElementById('ownchk'), db=document.getElementById('deepbtn');
       if(cb&&db){cb.addEventListener('change',function(){db.disabled=!cb.checked})}
       if(db){db.addEventListener('click',function(){runDeep(d.host)})}
@@ -230,8 +230,9 @@
   }
   var DEEP=CFG.deepUrl||'';
   var SEVC={high:'#ff7a68',medium:'#ffc766',low:'#9aa4c8'};
-  function deepBlock(){
+  function deepBlock(host){
     return '<div class="deepbox"><h4>'+esc(ar()?'الفحوصات العميقة':'Deep checks')+'</h4>'+
+      '<p class="deep-site" dir="ltr" style="margin:0 0 8px;font-weight:700">'+esc(host||'')+'</p>'+
       '<p>'+esc(ar()?'نبحث عن ملفات مكشوفة مثل .env و.git، ومفاتيح مسربة في الكود، وXSS، وتحويل مفتوح، ومكتبات قديمة. هذه فحوصات نشطة على الموقع، لذلك تعمل فقط بعد تأكيدك أنك مالكه.':'We look for exposed files like .env and .git, keys left in the source, reflected XSS, open redirects and old libraries. These are active checks against the site, so they run only after you confirm you own it.')+'</p>'+
       '<label class="ownchk"><input type="checkbox" id="ownchk"><span>'+esc(ar()?'أنا مالك هذا الموقع أو لديّ تصريح بفحصه':'I own this site or have permission to check it')+'</span></label>'+
       '<button class="btn btn-gold btn-sm" type="button" id="deepbtn" disabled>'+esc(ar()?'افحص بعمق':'Run deep checks')+'</button>'+
