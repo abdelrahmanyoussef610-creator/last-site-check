@@ -137,6 +137,35 @@
     service_busy:['خدمة الفحص مشغولة الآن ولم تُكمل الطلب. أعد المحاولة بعد دقيقة.','The checking service is busy right now and did not finish the request. Try again in a minute.'],
     client_timeout:['استغرق الفحص وقتًا أطول من المعتاد فأوقفناه. أعد المحاولة، أو افحص صفحة أخف.','The check took longer than usual, so we stopped it. Try again, or check a lighter page.']
   };
+
+  var FIXMAP={
+    csp:['سياسة أمان المحتوى (CSP) سطر يخبر المتصفح بمصادر السكريبتات والأنماط والصور المسموح بها. تمنع أن ينفّذ المتصفح سكريبتًا أُقحم في الصفحة من مصدر غريب، وهو أشهر طريق لسرقة جلسة الزائر أو تحويله إلى موقع آخر. للإصلاح: أنشئ ملفًا باسم _headers في جذر المشروع على Cloudflare Pages أو Netlify، وأضف فيه سطر Content-Security-Policy: default-src \'self\'، ثم اسمح بالنطاقات التي تستخدمها فعلًا مثل الخطوط والمكتبات والإعلانات حتى لا تتعطل الصفحة. على سيرفر عادي يُضاف السطر نفسه في إعداد السيرفر.',
+         'Content Security Policy is one line in which the page tells the browser which sources its scripts, styles and images may come from. It stops the browser running a script that was slipped into the page from elsewhere, the usual way a visitor session is stolen or a visitor is redirected. To fix it: create a file named _headers in the project root on Cloudflare Pages or Netlify and add Content-Security-Policy: default-src \'self\', then allow the hosts you actually use, such as fonts, libraries and ads, so the page keeps working. On a normal server the same line goes in the server configuration.'],
+    framing:['سطر يمنع أي موقع آخر من فتح صفحتك داخل إطار مخفي. بدونه يستطيع أحدهم أن يضع صفحتك الشفافة فوق صفحته ويخدع الزائر لينقر ما لا يراه. للإصلاح: أضف في _headers السطر X-Frame-Options: SAMEORIGIN، أو frame-ancestors \'self\' داخل سياسة CSP.',
+         'One line that stops another site from opening your page inside a hidden frame. Without it someone can lay your page invisibly over their own and trick a visitor into clicking what they cannot see. To fix it: add X-Frame-Options: SAMEORIGIN to _headers, or frame-ancestors \'self\' inside the CSP.'],
+    nosniff:['سطر يمنع المتصفح من تخمين نوع الملف حين يرسل السيرفر نوعًا خاطئًا. بدونه قد ينفّذ المتصفح ملفًا على أنه سكريبت لأنه خمّن نوعه. للإصلاح: أضف في _headers السطر X-Content-Type-Options: nosniff.',
+         'One line that stops the browser guessing a file type when the server sends the wrong one. Without it the browser can run a file as a script because it guessed what the file was. To fix it: add X-Content-Type-Options: nosniff to _headers.'],
+    referrer:['سطر يحدد كم من عنوان صفحتك يُرسل مع الزائر حين ينتقل إلى موقع آخر. بدونه يصل العنوان كاملًا، بما فيه أي معرّف أو معلومة خاصة فيه. للإصلاح: أضف في _headers السطر Referrer-Policy: strict-origin-when-cross-origin.',
+         'One line that decides how much of your page address travels with a visitor when they click through to another site. Without it the whole address arrives, including any identifier or private detail in it. To fix it: add Referrer-Policy: strict-origin-when-cross-origin to _headers.'],
+    permissions:['سطر يحدد ما يُسمح للصفحة بطلبه من أجهزة الزائر: الكاميرا والميكروفون والموقع. بدونه يستطيع أي سكريبت داخل الصفحة أن يطلبها من الزائر. للإصلاح: أضف في _headers السطر Permissions-Policy: camera=(), microphone=(), geolocation=().',
+         'One line that decides what the page may ask a visitor device for: camera, microphone and location. Without it any script on the page can ask for them. To fix it: add Permissions-Policy: camera=(), microphone=(), geolocation=() to _headers.'],
+    hsts:['سطر يجعل المتصفح يستخدم HTTPS مع موقعك دائمًا، حتى لو كتب الزائر العنوان دون s. يمنع اعتراض أول طلب وتحويله إلى نسخة غير مشفرة. للإصلاح: أضف في _headers السطر Strict-Transport-Security: max-age=31536000; includeSubDomains، بعد التأكد أن كل صفحات الموقع تعمل على HTTPS.',
+         'One line that makes the browser always use HTTPS with your site, even when a visitor types the address without the s. It stops the first request being intercepted and turned into an unencrypted one. To fix it: add Strict-Transport-Security: max-age=31536000; includeSubDomains to _headers, once every page on the site works over HTTPS.'],
+    http_redirect:['تحويل يرسل من كتب العنوان دون s إلى النسخة المشفرة تلقائيًا. بدونه يبدأ بعض الزوار على نسخة غير مشفرة. للإصلاح: على Cloudflare Pages أو Netlify أضف في _redirects السطر http://example.com/* https://example.com/:splat 301! بعد استبدال example.com بدومينك؛ وعلى سيرفر عادي أضف إعادة توجيه 301 في إعداد السيرفر، وعلى Cloudflare مع دومين خاص فعّل Always Use HTTPS.',
+         'A redirect that sends anyone who types the address without the s to the encrypted version. Without it some visitors start on an unencrypted copy. To fix it: on Cloudflare Pages or Netlify add http://example.com/* https://example.com/:splat 301! to _redirects, with your own domain in place of example.com; on a normal server add a 301 redirect in the server configuration; on Cloudflare with a custom domain, turn on Always Use HTTPS.'],
+    cookies:['خصائص تُضاف إلى الكوكي عند إعداده في الكود: Secure وHttpOnly وSameSite. تمنع أن يقرأ سكريبت الكوكي، وتمنع إرسالها عبر اتصال غير مشفر، وتمنع استخدامها من موقع آخر. للإصلاح: في الكود الذي يضبط الكوكي أضف Secure وHttpOnly وSameSite=Lax، وتأكد أن الموقع يعمل على HTTPS أولًا.',
+         'Three settings added where the cookie is created in code: Secure, HttpOnly and SameSite. They stop a script reading the cookie, stop it travelling over an unencrypted connection, and stop another site using it. To fix it: where your code sets the cookie add Secure, HttpOnly and SameSite=Lax, and make sure the site runs on HTTPS first.'],
+    securitytxt:['ملف صغير يعرّف من وجد ثغرة بكيفية إبلاغك وبعنوان تواصل معتمد. بدونه لا يعرف الباحث إلى أين يكتب، وقد ينشر المشكلة بدلًا من إبلاغك. للإصلاح: أنشئ ملفًا في المسار /.well-known/security.txt يحتوي سطر Contact: mailto:بريدك وسطر Expires: بتاريخ لاحق.',
+         'A small file that tells someone who finds a vulnerability how to report it and which contact is the official one. Without it a researcher does not know where to write and may publish the problem instead of telling you. To fix it: create /.well-known/security.txt with a Contact: mailto: line for your address and an Expires: line with a future date.'],
+    cors:['إعداد يحدد أي المواقع يحق لها قراءة ردود موقعك من المتصفح. تركه مفتوحًا لأي موقع مقبول للبيانات العامة، وخطر إن كانت الردود خاصة. للإصلاح: على سيرفر تملكه استبدل النجمة في Access-Control-Allow-Origin بالنطاق المحدد الذي يحتاج القراءة.',
+         'A setting that decides which other sites may read your responses in a browser. Leaving it open to any site is fine for public data and risky for private data. To fix it: on a server you control, replace the star in Access-Control-Allow-Origin with the exact domain that needs to read it.']
+  };
+  function fixOf(x){
+    if(x.status!=='fail'&&x.status!=='warn')return '';
+    var m=FIXMAP[x.id];
+    if(m)return ar()?m[0]:m[1];
+    return ar()?(x.fixAr||''):(x.fixEn||'');
+  }
   var ST={pass:['✓','ناجح','Pass'],warn:['!','تحذير','Warning'],fail:['✕','فشل','Fail'],na:['–','غير منطبق','N/A']};
   var ORDER={fail:0,warn:1,na:2,pass:3};
   function col(p){return p>=80?'#59d98b':p>=60?'#ffc766':'#ff7a68'}
@@ -145,9 +174,9 @@
   function rowf(x){
     var s=ST[x.status]||ST.na;
     x=soft(x);
-    return '<div class="chk '+x.status+'"><div class="ic" title="'+esc(ar()?s[1]:s[2])+'">'+s[0]+'</div><div><h3>'+esc(nm(x.id))+'</h3><p>'+bd(ar()?x.ar:x.en)+'</p>'+
-      ((x.fixEn||x.fixAr)?'<div class="fix">'+bd(ar()?'الحل: '+x.fixAr:'Fix: '+x.fixEn)+'</div>':'')+
-      (CAPID[x.id]?'<div class="captag">'+esc(ar()?'غير متاح على هذه الاستضافة':'Not available on this host')+'</div>':'')+'</div><div class="wt">'+(x.status==='na'?'':esc((ar()?'الوزن ':'weight ')+x.weight))+'</div></div>';
+    return '<div class="chk '+x.status+'"><div class="ic" title="'+esc(ar()?s[1]:s[2])+'">'+s[0]+'</div><div><h3>'+esc(nm(x.id))+'</h3><p>'+bd(ar()?x.ar:x.en)+'</p></div><div class="wt">'+(x.status==='na'?'':esc((ar()?'الوزن ':'weight ')+x.weight))+'</div>'+
+      (fixOf(x)?'<div class="fix" style="grid-column:1/-1">'+bd(ar()?'الحل: '+fixOf(x):'Fix: '+fixOf(x))+'</div>':'')+
+      (CAPID[x.id]?'<div class="captag" style="grid-column:1/-1">'+esc(ar()?'غير متاح على هذه الاستضافة':'Not available on this host')+'</div>':'')+'</div>';
   }
   function render(d){
     last=d; var c={pass:0,warn:0,fail:0,na:0};
@@ -160,6 +189,7 @@
       '<span class="pill fail">'+esc(ar()?'فشل ':'fail ')+c.fail+'</span><span class="pill warn">'+esc(ar()?'تحذير ':'warn ')+c.warn+'</span><span class="pill pass">'+esc(ar()?'ناجح ':'pass ')+c.pass+'</span><span class="pill na">'+esc(ar()?'غير منطبق ':'n/a ')+c.na+'</span></div></div></div>'+
       '<p class="sc-gline">'+esc(ar()?'الحرف اختصار للدرجة من 100. ويغطي هذه الفحوصات الـ21 فقط، وليس حكمًا على أمان الموقع.':'The letter is the score out of 100 in short form. It covers these 21 checks only, and it is not a verdict on whether the site is safe.')+'</p>'+
       ceilBlock(ce,d.score)+
+      '<div id="deepboxslot"></div>'+
       '<p class="sc-sum">'+esc(ar()?'نعرض أولًا ما يحتاج إلى إصلاح، ثم ما نجح.':'What needs work comes first, then what passed.')+'</p>';
 
     SECTIONS.forEach(function(sec){
@@ -175,7 +205,6 @@
       '<div class="sc-actions"><button class="btn btn-gold btn-sm" type="button" id="sh-img">'+esc(ar()?'نزّل صورة النتيجة':'Download result image')+'</button>'+
       '<button class="btn btn-ghost btn-sm" type="button" id="sh-link">'+esc(ar()?'انسخ رابط الفحص':'Copy check link')+'</button>'+
       '<button class="btn btn-ghost btn-sm" type="button" id="sh-txt">'+esc(ar()?'انسخ الملخص':'Copy summary')+'</button></div>'+
-      '<div id="deepboxslot"></div>'+
       '<div class="sc-src">'+esc(ar()?'فُحص بواسطة Last Site Check':'Checked with Last Site Check')+' · <a href="'+(SITE||'index.html')+'">'+esc(ar()?'افحص موقعًا آخر':'Check another site')+'</a></div>'+adSlot('result')+'</div>';
     out.innerHTML=h;
     document.getElementById('sh-img').addEventListener('click',function(){card(d)});
