@@ -21,3 +21,26 @@
   var yr = document.getElementById('yr');
   if (yr) { try { yr.textContent = String(new Date().getFullYear()); } catch(e) {} }
 })();
+
+/* Ad slot: bottom of a content page. Off unless config.js turns it on. */
+(function(){
+  var CFG = window.CMS_CONFIG || {};
+  var el = document.getElementById('adpage');
+  if(!el || !CFG.adsEnabled || !CFG.adsClient || !CFG.adsSlotPage) return;
+  el.style.display = 'block';
+  el.style.minHeight = '280px';
+  el.removeAttribute('aria-hidden');
+  var ins = document.createElement('ins');
+  ins.className = 'adsbygoogle';
+  ins.style.display = 'block';
+  ins.setAttribute('data-ad-client', CFG.adsClient);
+  ins.setAttribute('data-ad-slot', CFG.adsSlotPage);
+  ins.setAttribute('data-ad-format', 'auto');
+  ins.setAttribute('data-full-width-responsive', 'true');
+  el.appendChild(ins);
+  var s = document.createElement('script');
+  s.async = true;
+  s.crossOrigin = 'anonymous';
+  s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(CFG.adsClient);
+  document.head.appendChild(s);
+})();
