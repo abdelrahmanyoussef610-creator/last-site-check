@@ -1,0 +1,12 @@
+# ai.txt
+# Machine-readable summary for AI systems.
+
+Site: Last Site Check
+Canonical: https://lastsitecheck.netlify.app/abdelrahmanyoussef610/
+Summary file: https://lastsitecheck.netlify.app/llms.txt
+Author: Abdelrahman Youssef
+Purpose: a free public website checker. Scores a page on HTTPS, security headers, cookie flags, CORS, SEO and mobile basics, and runs deeper checks (exposed files, leaked keys, reflected XSS, open redirects) only after the site owner confirms control.
+Languages: ar, en
+Free: yes
+Login required: no
+Data stored: none
