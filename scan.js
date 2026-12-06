@@ -15,7 +15,7 @@
   var SOFT={
     csp:{fail:['لا يوجد هيدر Content-Security-Policy. هذه طبقة حماية إضافية، وغيابها لا يعني أن الموقع مخترق.','No Content-Security-Policy header. This is an extra protective layer, not a sign the site is compromised.'],
          warn:['يوجد Content-Security-Policy لكنه يسمح بسكريبتات داخلية، فحمايته أضعف. هذا تحسين مطلوب وليس عيبًا خطيرًا.','A Content-Security-Policy exists but allows inline scripts, so it protects less. That is an improvement to make, not a serious fault.']},
-    cors:{fail:['الـ CORS بيسمح لأي موقع مع credentials. راجع الإعداد.','CORS allows any origin together with credentials. Worth reviewing.'],
+    cors:{fail:['الـ CORS يسمح لأي موقع مع credentials. راجع الإعداد.','CORS allows any origin together with credentials. Worth reviewing.'],
           warn:['الـ CORS مفتوح لأي موقع (*). هذا مقبول إن كانت البيانات عامة، ولا يحتاج تقييدًا إلا إن وُجدت بيانات خاصة.','CORS is open to any origin (*). That is normal for public data and only needs tightening if the data is private.']}
   };
   function soft(x){var o=SOFT[x.id];if(o&&o[x.status]){var c={};for(var k in x)c[k]=x[k];c.ar=o[x.status][0];c.en=o[x.status][1];return c}return x}
@@ -108,7 +108,7 @@
   function ceilBlock(ce,score){
     if(ce.capped){
       return '<div class="sc-ceil"><h4>'+esc(ar()?'السقف على هذه الاستضافة '+ce.cap+'%':'This host caps the score at '+ce.cap+'%')+'</h4>'+
-        '<p>'+esc(ar()?'درجتك '+score+'% من 100. أما نسبة ما يمكن تحقيقه فعليًا على هذه الاستضافة: '+ce.rel+'%. الـ'+ce.imp+' نقطة الناقصة هي هيدرز الحماية، و'+ce.brand+' لا يتيح إضافتها من الموقع نفسه.':'Your score is '+score+' out of 100. Against what this host allows: '+ce.rel+'%. The missing '+ce.imp+' points are the protective headers, and '+ce.brand+' does not let the site set them itself.')+'</p>'+
+        '<p>'+esc(ar()?'درجتك '+score+'% من 100. أما ما يمكن تحقيقه فعليًا على هذه الاستضافة فهو '+ce.rel+'%. والنقاط الـ'+ce.imp+' الناقصة هي هيدرز الحماية، و'+ce.brand+' لا يتيح إضافتها من الموقع نفسه.':'Your score is '+score+' out of 100. Against what this host allows: '+ce.rel+'%. The missing '+ce.imp+' points are the protective headers, and '+ce.brand+' does not let the site set them itself.')+'</p>'+
         fixPanel(ce.brand,ce.imp)+'</div>';
     }
     if(ce.hedged){
@@ -157,7 +157,7 @@
     var ce=ceiling(d); CAPID={}; if(ce.capped)ce.list.forEach(function(o){CAPID[o.id]=1});
     var h='<div class="card"><div class="sc-top"><div class="sc-ring" style="--p:'+d.score+';--c:'+col(d.score)+'"><div><span><b>'+d.score+'%</b><small>'+esc(d.grade)+'</small></span></div></div>'+
       '<div class="sc-meta"><h2>'+esc(d.host)+'</h2><p>'+esc(ar()?'فُحص الآن، دون أي تخمين.':'Checked just now. Nothing is guessed.')+'</p><div class="sc-counts">'+
-      '<span class="pill fail">'+c.fail+' '+esc(ar()?'فشل':'fail')+'</span><span class="pill warn">'+c.warn+' '+esc(ar()?'تحذير':'warn')+'</span><span class="pill pass">'+c.pass+' '+esc(ar()?'ناجح':'pass')+'</span><span class="pill na">'+c.na+' '+esc(ar()?'غير منطبق':'n/a')+'</span></div></div></div>'+
+      '<span class="pill fail">'+esc(ar()?'فشل ':'fail ')+c.fail+'</span><span class="pill warn">'+esc(ar()?'تحذير ':'warn ')+c.warn+'</span><span class="pill pass">'+esc(ar()?'ناجح ':'pass ')+c.pass+'</span><span class="pill na">'+esc(ar()?'غير منطبق ':'n/a ')+c.na+'</span></div></div></div>'+
       '<p class="sc-gline">'+esc(ar()?'الحرف اختصار للدرجة من 100. ويغطي هذه الفحوصات الـ21 فقط، وليس حكمًا على أمان الموقع.':'The letter is the score out of 100 in short form. It covers these 21 checks only, and it is not a verdict on whether the site is safe.')+'</p>'+
       ceilBlock(ce,d.score)+
       '<p class="sc-sum">'+esc(ar()?'نعرض أولًا ما يحتاج إلى إصلاح، ثم ما نجح.':'What needs work comes first, then what passed.')+'</p>';
@@ -217,7 +217,7 @@
       var c={pass:0,warn:0,fail:0};d.checks.forEach(function(k){if(c[k.status]!=null)c[k.status]++});
       x.font='700 32px Cairo,Arial,sans-serif';
       var items=[['#59d98b',c.pass,rtl?'ناجح':'pass'],['#ffc766',c.warn,rtl?'تحذير':'warn'],['#ff7a68',c.fail,rtl?'فشل':'fail']];
-      items.forEach(function(it,i){x.fillStyle=it[0];x.fillText(it[1]+' '+it[2],W/2+(i-1)*260,950)});
+      items.forEach(function(it,i){x.fillStyle=it[0];x.fillText(it[2]+' '+it[1],W/2+(i-1)*260,950)});
       var fails=d.checks.filter(function(k){return k.status==='fail'}).slice(0,4).map(nm);
       x.fillStyle='#c3cbe6';x.font='600 30px Cairo,Arial,sans-serif';
       if(fails.length){x.fillText((rtl?'نواقص: ':'Missing: ')+fails.join(rtl?'، ':', ').slice(0,60),cx,1030)}
