@@ -133,7 +133,9 @@
     rate_limited:['عدد الفحوصات كبير في وقت قصير. انتظر قليلًا وحاول مرة أخرى.','Too many checks in a short time. Please wait a little and try again.'],
     daily_cap:['وصلت الأداة إلى الحد اليومي. حاول غدًا.','The tool hit its daily limit. Try tomorrow.'],
     origin:['تعمل الأداة من موقعها الرسمي فقط.','The tool only works from its own site.'],
-    network:['حدثت مشكلة من جهتنا. حاول مرة أخرى.','Something went wrong on our side. Try again.']
+    network:['تعذّر الوصول إلى خدمة الفحص. تحقق من اتصالك ثم أعد المحاولة.','We could not reach the checking service. Check your connection and try again.'],
+    service_busy:['خدمة الفحص مشغولة الآن ولم تُكمل الطلب. أعد المحاولة بعد دقيقة.','The checking service is busy right now and did not finish the request. Try again in a minute.'],
+    client_timeout:['استغرق الفحص وقتًا أطول من المعتاد فأوقفناه. أعد المحاولة، أو افحص صفحة أخف.','The check took longer than usual, so we stopped it. Try again, or check a lighter page.']
   };
   var ST={pass:['✓','ناجح','Pass'],warn:['!','تحذير','Warning'],fail:['✕','فشل','Fail'],na:['–','غير منطبق','N/A']};
   var ORDER={fail:0,warn:1,na:2,pass:3};
@@ -158,7 +160,7 @@
       '<span class="pill fail">'+c.fail+' '+esc(ar()?'فشل':'fail')+'</span><span class="pill warn">'+c.warn+' '+esc(ar()?'تحذير':'warn')+'</span><span class="pill pass">'+c.pass+' '+esc(ar()?'ناجح':'pass')+'</span><span class="pill na">'+c.na+' '+esc(ar()?'غير منطبق':'n/a')+'</span></div></div></div>'+
       '<p class="sc-gline">'+esc(ar()?'الحرف اختصار للدرجة من 100. ويغطي هذه الفحوصات الـ21 فقط، وليس حكمًا على أمان الموقع.':'The letter is the score out of 100 in short form. It covers these 21 checks only, and it is not a verdict on whether the site is safe.')+'</p>'+
       ceilBlock(ce,d.score)+
-      '<p class="sc-sum">'+esc(ar()?'نعرض ما يحتاج عملًا أولًا، ثم ما نجح.':'What needs work comes first, then what passed.')+'</p>';
+      '<p class="sc-sum">'+esc(ar()?'نعرض أولًا ما يحتاج إلى إصلاح، ثم ما نجح.':'What needs work comes first, then what passed.')+'</p>';
 
     SECTIONS.forEach(function(sec){
       var rows=sec.ids.map(function(id){if(byId[id]){used[id]=1;return byId[id]}return null}).filter(Boolean);
@@ -258,7 +260,13 @@
     if(!fs.length){
       h+='<p class="deep-ok">'+esc(ar()?'لم تظهر أي نتيجة من هذه الفحوصات. وهذا ليس ضمانًا أن الموقع آمن، بل يعني أن هذه الفحوصات لم تجد شيئًا.':'Nothing from these checks showed up. That is not a guarantee the site is safe, only that these checks found nothing.')+'</p>';
     } else {
-      h+='<p class="deep-lead">'+esc(ar()?fs.length+' ملاحظة، الأخطر أولًا:':fs.length+' finding(s), worst first:')+'</p>';
+      var n=fs.length, cnt;
+      if(!ar()) cnt=n+(n===1?' finding':' findings')+', worst first:';
+      else if(n===1) cnt='ملاحظة واحدة، الأخطر أولًا:';
+      else if(n===2) cnt='ملاحظتان، الأخطر أولًا:';
+      else if(n<=10) cnt=n+' ملاحظات، الأخطر أولًا:';
+      else cnt=n+' ملاحظة، الأخطر أولًا:';
+      h+='<p class="deep-lead">'+esc(cnt)+'</p>';
       h+='<div class="fnds">'+fs.map(fndRow).join('')+'</div>';
     }
     el.innerHTML=h;
@@ -287,11 +295,23 @@
     if(!SCAN){showErr('network');return}
     btn.disabled=true;
     out.innerHTML='<div class="sc-load">'+esc(ar()?'جارٍ جلب الصفحة وفحصها. قد يستغرق لحظة.':'Fetching the page and checking it. This can take a moment.')+'</div>';
-    var ctl=window.AbortController?new AbortController():null, to=ctl?setTimeout(function(){try{ctl.abort()}catch(e){}},15000):null;
+    var aborted=false;
+    var ctl=window.AbortController?new AbortController():null;
+    var to=ctl?setTimeout(function(){aborted=true;try{ctl.abort()}catch(e){}},25000):null;
     fetch(SCAN+'?url='+encodeURIComponent(v),{method:'GET',mode:'cors',cache:'no-store',signal:ctl?ctl.signal:undefined})
-      .then(function(r){return r.json().catch(function(){return{ok:false,error:'fetch_failed'}})})
+      .then(function(r){
+        var st=r.status;
+        return r.text().then(function(t){
+          var d=null;try{d=JSON.parse(t)}catch(e){}
+          if(d&&typeof d==='object')return d;
+          if(st===429)return{ok:false,error:'rate_limited'};
+          if(st===503||st===504||st>=500)return{ok:false,error:'service_busy'};
+          if(st===403)return{ok:false,error:'origin'};
+          return{ok:false,error:'service_busy'};
+        });
+      })
       .then(function(d){if(to)clearTimeout(to);btn.disabled=false;if(d&&d.ok&&Array.isArray(d.checks))render(d);else showErr(d&&d.error)})
-      .catch(function(){if(to)clearTimeout(to);btn.disabled=false;showErr('network')});
+      .catch(function(){if(to)clearTimeout(to);btn.disabled=false;showErr(aborted?'client_timeout':'network')});
   }
   form.addEventListener('submit',function(e){e.preventDefault();run(inp.value)});
   var lb=document.getElementById('langbtn');if(lb)lb.addEventListener('click',function(){if(last)setTimeout(function(){render(last)},0)});
