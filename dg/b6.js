@@ -4,6 +4,7 @@
 var K = window.DGK, T = K.T, TA = K.TA, mk = K.mk, q = K.q, qa = K.qa, on = K.on, clamp = K.clamp,
     say = K.say, loop = K.loop, later = K.later, drag = K.drag;
 var P = window.DGP;
+function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
 function piece(o){ P.push(o); }
 
 piece({
@@ -15,7 +16,7 @@ piece({
   keys_ar: 'السهمان ينتقلان بين الأعمدة.',
   keys_en: 'The arrows move between the bars.',
   build: function(stage){
-    var days = ['س', 'ح', 'ن', 'ث', 'ر', 'خ', 'ج'];
+    var days = [['س','Sat'], ['ح','Sun'], ['ن','Mon'], ['ث','Tue'], ['ر','Wed'], ['خ','Thu'], ['ج','Fri']];
     var sets = [[34, 52, 41, 68, 55, 79, 46], [22, 31, 28, 44, 38, 51, 29]];
     var el = mk('<div class="d-panel db">' +
       '<div class="x-hd"><span class="x-t">' + T('الزيارات', 'Visits') + '</span><span class="db-v x-n">68</span></div>' +
@@ -26,7 +27,7 @@ piece({
     var grid = q(el, '.db-g'), val = q(el, '.db-v'), opts = qa(el, '.db-o');
     var which = 0, at = 3, bars = [];
     days.forEach(function(d, i){
-      var c = mk('<span class="db-c"><i class="db-b"></i><b class="db-l">' + d + '</b></span>');
+      var c = mk('<span class="db-c"><i class="db-b"></i><b class="db-l">' + T(d[0], d[1]) + '</b></span>');
       grid.appendChild(c);
       bars.push({col: c, bar: q(c, '.db-b')});
     });
@@ -160,7 +161,7 @@ piece({
   keys_ar: 'السهمان ينتقلان صفًّا صفًّا، وHome وEnd إلى الطرفين.',
   keys_en: 'The arrows move a square at a time; Home and End go to the ends.',
   build: function(stage){
-    var days = ['س', 'ح', 'ن', 'ث', 'ر', 'خ', 'ج'];
+    var days = [['س','Sat'], ['ح','Sun'], ['ن','Mon'], ['ث','Tue'], ['ر','Wed'], ['خ','Thu'], ['ج','Fri']];
     var el = mk('<div class="dh"><div class="dh-g" tabindex="0" role="grid" aria-label="' + TA('خريطة كثافة', 'Density map') + '"></div><p class="dh-s"></p></div>');
     var grid = q(el, '.dh-g'), s = q(el, '.dh-s'), cells = [], at = 10;
     var vals = [];
@@ -171,7 +172,7 @@ piece({
     });
     function paint(){
       cells.forEach(function(c, i){ c.setAttribute('data-on', i === at ? '1' : '0'); });
-      say(s, days[at % 7] + ': ' + vals[at] + ' زيارات.', days[at % 7] + ': ' + vals[at] + ' visits.');
+      var dd = days[at % 7]; say(s, dd[0] + ': ' + ar(vals[at]) + ' زيارات.', dd[1] + ': ' + vals[at] + ' visits.');
     }
     on(grid, 'pointermove', function(e){
       var r = grid.getBoundingClientRect();
@@ -289,7 +290,7 @@ piece({
   keys_en: 'The arrows widen the spacing.',
   build: function(stage){
     var el = mk('<div class="tk">' +
-      '<p class="tk-s">السلام عليكم</p>' +
+      '<p class="tk-s">' + T('السلام عليكم', 'Hello there') + '</p>' +
       '<div class="tk-r"><span class="tk-l">' + T('التباعد', 'Spacing') + '</span><input class="tk-i" type="range" min="0" max="8" step="0.5" value="0" aria-label="' + TA('التباعد', 'Spacing') + '"><span class="tk-n">0</span></div>' +
       '<p class="tk-o"></p>' +
     '</div>');
@@ -317,17 +318,17 @@ piece({
   keys_ar: 'السهمان ينتقلان بين الحروف.',
   keys_en: 'The arrows move between the letters.',
   build: function(stage){
-    var set = [['ع', 'عين', 'Ain'], ['م', 'ميم', 'Mim'], ['ص', 'صاد', 'Sad'], ['و', 'واو', 'Waw']];
+    var set = [['ع', 'عين', 'Ain', 'A'], ['م', 'ميم', 'Mim', 'M'], ['ص', 'صاد', 'Sad', 'S'], ['و', 'واو', 'Waw', 'W']];
     var el = mk('<div class="d-panel tg">' +
-      '<div class="tg-g" tabindex="0" role="slider" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" aria-label="' + TA('الحرف', 'Letter') + '"><b class="tg-c">ع</b></div>' +
+      '<div class="tg-g" tabindex="0" role="slider" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" aria-label="' + TA('الحرف', 'Letter') + '"><b class="tg-c">' + T('ع', 'A') + '</b></div>' +
       '<span class="tg-n"></span>' +
     '</div>');
     var g = q(el, '.tg-g'), c = q(el, '.tg-c'), n = q(el, '.tg-n'), at = 0;
     function paint(){
-      c.textContent = set[at][0];
+      say(c, set[at][0], set[at][3]);
       say(n, set[at][1], set[at][2]);
       g.setAttribute('aria-valuenow', at + 1);
-      g.setAttribute('aria-valuetext', set[at][1]);
+      g.setAttribute('aria-valuetext', TA(set[at][1], set[at][2]));
     }
     on(g, 'keydown', function(e){
       if (e.key === 'ArrowRight' || e.key === 'ArrowDown'){ e.preventDefault(); at = (at + 1) % 4; paint(); }

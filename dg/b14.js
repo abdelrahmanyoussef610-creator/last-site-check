@@ -15,7 +15,7 @@ piece({
   keys_ar: 'الكتابة تنسّق تلقائيًا، والحقل يقبل ١١ رقمًا فقط.',
   keys_en: 'Typing formats it as you go, and the field takes eleven digits only.',
   build: function(stage){
-    var el = mk('<div class="dfn"><label class="dfn-w"><span class="dfn-p" dir="ltr">+20</span><input class="dfn-i" type="tel" inputmode="numeric" dir="ltr" autocomplete="tel" aria-label="رقم الهاتف"></label><span class="dfn-s" role="status" aria-live="polite"></span></div>');
+    var el = mk('<div class="dfn"><label class="dfn-w"><span class="dfn-p" dir="ltr">+20</span><input class="dfn-i" type="tel" inputmode="numeric" dir="ltr" autocomplete="tel" aria-label="' + TA('رقم الهاتف', 'Phone number') + '"></label><span class="dfn-s" role="status" aria-live="polite"></span></div>');
     var i = q(el,'.dfn-i'), s = q(el,'.dfn-s');
     on(i,'input',function(){
       var d = i.value.replace(/\D/g,'').slice(0,11);
@@ -40,7 +40,7 @@ piece({
   keys_ar: 'الكتابة تحدّث الشرط الناقص.',
   keys_en: 'Typing updates the missing rule.',
   build: function(stage){
-    var el = mk('<div class="dfs"><label class="dfs-w"><input class="dfs-i" type="password" autocomplete="new-password" aria-label="كلمة المرور"><span class="dfs-m" aria-hidden="true"><i></i><i></i><i></i><i></i></span></label><span class="dfs-s" role="status" aria-live="polite"></span></div>');
+    var el = mk('<div class="dfs"><label class="dfs-w"><input class="dfs-i" type="password" autocomplete="new-password" aria-label="' + TA('كلمة المرور', 'Password') + '"><span class="dfs-m" aria-hidden="true"><i></i><i></i><i></i><i></i></span></label><span class="dfs-s" role="status" aria-live="polite"></span></div>');
     var i = q(el,'.dfs-i'), m = q(el,'.dfs-m'), s = q(el,'.dfs-s');
     var bars = m.querySelectorAll('i');
     on(i,'input',function(){
@@ -71,7 +71,7 @@ piece({
   keys_ar: 'الكتابة تجمّع، والقيمة الفعلية بلا مسافات.',
   keys_en: 'Typing groups it, and the real value carries no spaces.',
   build: function(stage){
-    var el = mk('<div class="dfg"><label class="dfg-w"><input class="dfg-i" type="text" dir="ltr" inputmode="text" spellcheck="false" autocomplete="off" aria-label="رقم الحساب"><span class="dfg-c" aria-hidden="true"></span></label><span class="dfg-s" role="status" aria-live="polite"></span></div>');
+    var el = mk('<div class="dfg"><label class="dfg-w"><input class="dfg-i" type="text" dir="ltr" inputmode="text" spellcheck="false" autocomplete="off" aria-label="' + TA('رقم الحساب', 'Account number') + '"><span class="dfg-c" aria-hidden="true"></span></label><span class="dfg-s" role="status" aria-live="polite"></span></div>');
     var i = q(el,'.dfg-i'), s = q(el,'.dfg-s'), c = q(el,'.dfg-c');
     var max = 16;
     on(i,'input',function(){
@@ -94,7 +94,7 @@ piece({
   keys_ar: 'الأرقام فقط، والشرطات تُضاف وحدها.',
   keys_en: 'Digits only, and the slashes add themselves.',
   build: function(stage){
-    var el = mk('<div class="dfd"><label class="dfd-w"><input class="dfd-i" type="text" inputmode="numeric" dir="ltr" placeholder="يوم/شهر/سنة" aria-label="التاريخ"><span class="dfd-h" dir="ltr">DD/MM/YYYY</span></label><span class="dfd-s" role="status" aria-live="polite"></span></div>');
+    var el = mk('<div class="dfd"><label class="dfd-w"><input class="dfd-i" type="text" inputmode="numeric" dir="ltr" placeholder="' + TA('يوم/شهر/سنة', 'dd/mm/yyyy') + '" aria-label="' + TA('التاريخ', 'Date') + '"><span class="dfd-h" dir="ltr">DD/MM/YYYY</span></label><span class="dfd-s" role="status" aria-live="polite"></span></div>');
     var i = q(el,'.dfd-i'), s = q(el,'.dfd-s');
     on(i,'input',function(){
       var d = i.value.replace(/\D/g,'').slice(0,8);
@@ -126,13 +126,13 @@ piece({
   keys_ar: 'Enter يضيف وسمًا، و Backspace على الفارغ يحذف الأخير.',
   keys_en: 'Enter adds a tag, and Backspace on an empty field removes the last.',
   build: function(stage){
-    var el = mk('<div class="dft"><div class="dft-w"><span class="dft-c"></span><input class="dft-i" type="text" aria-label="أضف وسمًا"></div><span class="dft-s" role="status" aria-live="polite"></span></div>');
+    var el = mk('<div class="dft"><div class="dft-w"><span class="dft-c"></span><input class="dft-i" type="text" aria-label="' + TA('أضف وسمًا', 'Add a tag') + '"></div><span class="dft-s" role="status" aria-live="polite"></span></div>');
     var w = q(el,'.dft-w'), chips = q(el,'.dft-c'), i = q(el,'.dft-i'), s = q(el,'.dft-s');
     var tags = [];
     function paint(){
       chips.innerHTML = '';
       tags.forEach(function(t, k){
-        var c = mk('<span class="dft-t"><span class="dft-n"></span><button class="dft-x" type="button" aria-label="احذف الوسم"><span aria-hidden="true">×</span></button></span>');
+        var c = mk('<span class="dft-t"><span class="dft-n"></span><button class="dft-x" type="button" aria-label="' + TA('احذف الوسم', 'Remove the tag') + '"><span aria-hidden="true">×</span></button></span>');
         say(q(c,'.dft-n'), t, t);
         on(q(c,'.dft-x'),'click',function(){ tags.splice(k,1); paint(); say(s, 'حُذف وسم.', 'A tag was removed.'); });
         chips.appendChild(c);
@@ -161,7 +161,7 @@ piece({
   keys_ar: 'الكتابة تتوقف عند الحد، واللصق الطويل يُقصّ.',
   keys_en: 'Typing stops at the limit, and a long paste is cut.',
   build: function(stage){
-    var el = mk('<div class="dfl2"><label class="dfl2-w"><textarea class="dfl2-i" rows="3" aria-label="نبذة"></textarea><span class="dfl2-c" aria-hidden="true"></span></label><span class="dfl2-s" role="status" aria-live="polite"></span></div>');
+    var el = mk('<div class="dfl2"><label class="dfl2-w"><textarea class="dfl2-i" rows="3" aria-label="' + TA('نبذة', 'Bio') + '"></textarea><span class="dfl2-c" aria-hidden="true"></span></label><span class="dfl2-s" role="status" aria-live="polite"></span></div>');
     var i = q(el,'.dfl2-i'), c = q(el,'.dfl2-c'), s = q(el,'.dfl2-s'), max = 90;
     function paint(){
       var left = max - i.value.length;
@@ -193,7 +193,7 @@ piece({
   keys_ar: 'الكتابة تحدّث الرابط المعروض.',
   keys_en: 'Typing updates the shown link.',
   build: function(stage){
-    var el = mk('<div class="dsk"><label class="dsk-w"><input class="dsk-i" type="text" aria-label="عنوان الصفحة" value="خطة الربع الأول"></label><span class="dsk-u" dir="ltr"></span><span class="dsk-s" role="status" aria-live="polite"></span></div>');
+    var el = mk('<div class="dsk"><label class="dsk-w"><input class="dsk-i" type="text" aria-label="' + TA('عنوان الصفحة', 'Page title') + '" value="' + TA('خطة الربع الأول', 'first quarter plan') + '"></label><span class="dsk-u" dir="ltr"></span><span class="dsk-s" role="status" aria-live="polite"></span></div>');
     var i = q(el,'.dsk-i'), u = q(el,'.dsk-u'), s = q(el,'.dsk-s');
     function slug(v){
       return v.trim().toLowerCase().replace(/[\s_]+/g,'-').replace(/[^\u0621-\u064Aa-z0-9-]/g,'').replace(/-+/g,'-').replace(/^-|-$/g,'');
@@ -218,14 +218,15 @@ piece({
   keys_ar: 'Tab يقبل المقترح، و Escape يخفيه.',
   keys_en: 'Tab accepts the suggestion, and Escape hides it.',
   build: function(stage){
-    var el = mk('<div class="dfr"><label class="dfr-w"><input class="dfr-i" type="text" aria-label="المدينة" autocomplete="off"><span class="dfr-g" aria-hidden="true"></span></label><span class="dfr-s" role="status" aria-live="polite"></span></div>');
+    var el = mk('<div class="dfr"><label class="dfr-w"><input class="dfr-i" type="text" aria-label="' + TA('المدينة', 'City') + '" autocomplete="off"><span class="dfr-g" aria-hidden="true"></span></label><span class="dfr-s" role="status" aria-live="polite"></span></div>');
     var i = q(el,'.dfr-i'), g = q(el,'.dfr-g'), s = q(el,'.dfr-s');
-    var last = 'القاهرة الجديدة';
-    say(g, last, last);
-    on(i,'focus',function(){ if (!i.value) { el.setAttribute('data-ghost','1'); say(s, 'آخر ما كتبته: ' + last + '. اضغط Tab لقبوله.', 'Last time you typed ' + last + '. Press Tab to accept.'); } });
+    var lastAr = 'القاهرة الجديدة', lastEn = 'New Cairo';
+    say(g, lastAr, lastEn);
+    function lastNow(){ return document.documentElement.getAttribute('data-lang') === 'en' ? lastEn : lastAr; }
+    on(i,'focus',function(){ if (!i.value) { el.setAttribute('data-ghost','1'); say(s, 'آخر ما كتبته: ' + lastAr + '. اضغط Tab لقبوله.', 'Last time you typed ' + lastEn + '. Press Tab to accept.'); } });
     on(i,'blur',function(){ el.removeAttribute('data-ghost'); });
     on(i,'keydown',function(e){
-      if (e.key === 'Tab' && !i.value && el.getAttribute('data-ghost') === '1') { e.preventDefault(); i.value = last; el.removeAttribute('data-ghost'); say(s, 'قُبل المقترح.', 'The suggestion was accepted.'); }
+      if (e.key === 'Tab' && !i.value && el.getAttribute('data-ghost') === '1') { e.preventDefault(); i.value = lastNow(); el.removeAttribute('data-ghost'); say(s, 'قُبل المقترح.', 'The suggestion was accepted.'); }
       if (e.key === 'Escape') { el.removeAttribute('data-ghost'); }
     });
     stage.appendChild(el);

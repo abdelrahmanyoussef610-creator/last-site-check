@@ -15,7 +15,7 @@ piece({
   keys_ar: 'الكتابة تحدّث التهجئة.',
   keys_en: 'Typing updates the spelling.',
   build: function(stage){
-    var el = mk('<div class="dlt"><label class="dlt-w"><input class="dlt-i" type="text" aria-label="الاسم بالعربية" value="عبدالرحمن يوسف"></label><span class="dlt-v" dir="ltr"></span><span class="dlt-s" role="status" aria-live="polite"></span></div>');
+    var el = mk('<div class="dlt"><label class="dlt-w"><input class="dlt-i" type="text" aria-label="' + TA('الاسم بالعربية', 'Name in Arabic') + '" value="عبدالرحمن يوسف"></label><span class="dlt-v" dir="ltr"></span><span class="dlt-s" role="status" aria-live="polite"></span></div>');
     var i = q(el,'.dlt-i'), v = q(el,'.dlt-v'), s = q(el,'.dlt-s');
     var map = {'ا':'a','أ':'a','إ':'i','آ':'aa','ب':'b','ت':'t','ث':'th','ج':'j','ح':'h','خ':'kh','د':'d','ذ':'dh','ر':'r','ز':'z','س':'s','ش':'sh','ص':'s','ض':'d','ط':'t','ظ':'z','ع':'a','غ':'gh','ف':'f','ق':'q','ك':'k','ل':'l','م':'m','ن':'n','ه':'h','و':'w','ي':'y','ى':'a','ة':'a','ء':"'",'ئ':'e','ؤ':'o','ً':'an','ٌ':'un','ٍ':'in','َ':'a','ُ':'u','ِ':'i','ّ':'','ْ':''};
     function paint(){
@@ -39,7 +39,7 @@ piece({
   keys_ar: 'الكتابة تُقارن مباشرة.',
   keys_en: 'Typing compares at once.',
   build: function(stage){
-    var el = mk('<div class="dmt"><label class="dmt-w"><input class="dmt-i" type="password" aria-label="كلمة المرور" autocomplete="new-password"></label><label class="dmt-w"><input class="dmt-i2" type="password" aria-label="تأكيد كلمة المرور" autocomplete="new-password"></label><span class="dmt-s" role="status" aria-live="polite"></span></div>');
+    var el = mk('<div class="dmt"><label class="dmt-w"><input class="dmt-i" type="password" aria-label="' + TA('كلمة المرور', 'Password') + '" autocomplete="new-password"></label><label class="dmt-w"><input class="dmt-i2" type="password" aria-label="' + TA('تأكيد كلمة المرور', 'Confirm password') + '" autocomplete="new-password"></label><span class="dmt-s" role="status" aria-live="polite"></span></div>');
     var a = q(el,'.dmt-i'), b = q(el,'.dmt-i2'), s = q(el,'.dmt-s');
     function paint(){
       if (!b.value) { el.removeAttribute('data-st'); say(s, '', ''); return; }
@@ -61,7 +61,7 @@ piece({
   keys_ar: 'الكتابة تحفظ، والعودة تستعيد.',
   keys_en: 'Typing saves, and returning restores.',
   build: function(stage){
-    var el = mk('<div class="ddr2"><label class="ddr2-w"><textarea class="ddr2-i" rows="3" aria-label="مسودة"></textarea></label><span class="ddr2-s" role="status" aria-live="polite"></span></div>');
+    var el = mk('<div class="ddr2"><label class="ddr2-w"><textarea class="ddr2-i" rows="3" aria-label="' + TA('مسودة', 'Draft') + '"></textarea></label><span class="ddr2-s" role="status" aria-live="polite"></span></div>');
     var i = q(el,'.ddr2-i'), s = q(el,'.ddr2-s'), key = 'dgp-draft-demo', t = null;
     try { var saved = localStorage.getItem(key); if (saved) { i.value = saved; el.setAttribute('data-back','1'); say(s, 'استُعيدت مسودتك السابقة.', 'Your earlier draft was restored.'); } } catch(e){}
     on(i,'input',function(){
@@ -85,7 +85,7 @@ piece({
   keys_ar: 'التركيز أو الكتابة يصعدان بالعنوان.',
   keys_en: 'Focus or typing raises the label.',
   build: function(stage){
-    var el = mk('<div class="dfl3"><label class="dfl3-w"><input class="dfl3-i" type="text" aria-label="البريد الإلكتروني" placeholder=" "><span class="dfl3-l">البريد الإلكتروني</span></label><span class="dfl3-s" role="status" aria-live="polite"></span></div>');
+    var el = mk('<div class="dfl3"><label class="dfl3-w"><input class="dfl3-i" type="text" aria-label="' + TA('البريد الإلكتروني', 'Email address') + '" placeholder=" "><span class="dfl3-l">' + T('البريد الإلكتروني', 'Email address') + '</span></label><span class="dfl3-s" role="status" aria-live="polite"></span></div>');
     var i = q(el,'.dfl3-i'), s = q(el,'.dfl3-s');
     on(i,'focus',function(){ el.setAttribute('data-up','1'); });
     on(i,'blur',function(){ if (!i.value) el.removeAttribute('data-up'); else say(s, 'العنوان بقي في مكانه لأن الحقل ممتلئ.', 'The label stayed up because the field has content.'); });
@@ -102,7 +102,7 @@ piece({
   keys_ar: 'Enter يكشف، ورفعه يخفي.',
   keys_en: 'Enter reveals, and releasing hides it.',
   build: function(stage){
-    var el = mk('<div class="dhr"><div class="dhr-w"><span class="dhr-v" dir="ltr"></span><button class="dhr-b" type="button" aria-label="اكشف بالاستمرار"><span class="dhr-i" aria-hidden="true"></span></button></div><span class="dhr-s" role="status" aria-live="polite"></span></div>');
+    var el = mk('<div class="dhr"><div class="dhr-w"><span class="dhr-v" dir="ltr"></span><button class="dhr-b" type="button" aria-label="' + TA('اكشف بالاستمرار', 'Hold to reveal') + '"><span class="dhr-i" aria-hidden="true"></span></button></div><span class="dhr-s" role="status" aria-live="polite"></span></div>');
     var v = q(el,'.dhr-v'), b = q(el,'.dhr-b'), s = q(el,'.dhr-s');
     var real = '4521 8890 3341', dots = '•••• •••• ••••';
     v.textContent = dots;
@@ -124,7 +124,7 @@ piece({
   keys_ar: 'الخروج من الحقل يرتّب القيمتين.',
   keys_en: 'Leaving the field orders the two values.',
   build: function(stage){
-    var el = mk('<div class="drg"><label class="drg-w"><span class="drg-l">من</span><input class="drg-a" type="text" inputmode="numeric" dir="ltr" aria-label="من"></label><label class="drg-w"><span class="drg-l">إلى</span><input class="drg-b" type="text" inputmode="numeric" dir="ltr" aria-label="إلى"></label><span class="drg-s" role="status" aria-live="polite"></span></div>');
+    var el = mk('<div class="drg"><label class="drg-w"><span class="drg-l">' + T('من', 'From') + '</span><input class="drg-a" type="text" inputmode="numeric" dir="ltr" aria-label="' + TA('من', 'From') + '"></label><label class="drg-w"><span class="drg-l">' + T('إلى', 'To') + '</span><input class="drg-b" type="text" inputmode="numeric" dir="ltr" aria-label="' + TA('إلى', 'To') + '"></label><span class="drg-s" role="status" aria-live="polite"></span></div>');
     var a = q(el,'.drg-a'), b = q(el,'.drg-b'), s = q(el,'.drg-s');
     function check(){
       var x = parseFloat(a.value), y = parseFloat(b.value);
@@ -150,7 +150,7 @@ piece({
   keys_ar: 'Enter يختار أول اسم في القائمة.',
   keys_en: 'Enter picks the first name in the list.',
   build: function(stage){
-    var el = mk('<div class="dmn2"><label class="dmn2-w"><textarea class="dmn2-i" rows="2" aria-label="تعليق" placeholder="اكتب @ لتنادي زميلًا"></textarea></label><ul class="dmn2-l" role="listbox" hidden></ul><span class="dmn2-s" role="status" aria-live="polite"></span></div>');
+    var el = mk('<div class="dmn2"><label class="dmn2-w"><textarea class="dmn2-i" rows="2" aria-label="' + TA('تعليق', 'Comment') + '" placeholder="اكتب @ لتنادي زميلًا"></textarea></label><ul class="dmn2-l" role="listbox" hidden></ul><span class="dmn2-s" role="status" aria-live="polite"></span></div>');
     var i = q(el,'.dmn2-i'), l = q(el,'.dmn2-l'), s = q(el,'.dmn2-s');
     var names = ['سارة منصور','أحمد فتحي','ليلى حسن'];
     function open(v){

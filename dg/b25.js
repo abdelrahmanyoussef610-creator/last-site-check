@@ -164,7 +164,7 @@ piece({
     var n = 0;
     function paint(){
       el.setAttribute('data-n', String(n));
-      badge.textContent = n > 9 ? '٩+' : ar(n);
+      say(badge, n > 9 ? '٩+' : ar(n), n > 9 ? '9+' : String(n));
       badge.setAttribute('data-zero', n ? '0' : '1');
       say(w, n ? 'في السلة ' + (n > 9 ? 'أكثر من تسعة' : ar(n)) : 'السلة فارغة', n ? (n > 9 ? 'More than nine in the basket' : n + ' in the basket') : 'The basket is empty');
       clr.disabled = n === 0;

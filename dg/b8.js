@@ -117,12 +117,12 @@ piece({
   keys_en: 'Enter deletes, then Enter on "Undo" restores the line.',
   build: function(stage){
     var el = mk('<div class="d-panel bun">' +
-      '<ul class="bun-l"><li>تقرير-مارس.pdf</li><li class="bun-x">مسودة-قديمة.pdf</li><li>صور-المعرض.zip</li></ul>' +
+      '<ul class="bun-l"><li>' + T('تقرير-مارس.pdf','march-report.pdf') + '</li><li class="bun-x">' + T('مسودة-قديمة.pdf','old-draft.pdf') + '</li><li>' + T('صور-المعرض.zip','gallery-photos.zip') + '</li></ul>' +
       '<div class="bun-bar" hidden><span class="bun-c"></span><button class="bun-u" type="button"></button></div>' +
       '<button class="bun-d" type="button"></button></div>');
     var list = q(el, '.bun-l'), bar = q(el, '.bun-bar'), cd = q(el, '.bun-c'), u = q(el, '.bun-u'),
         d = q(el, '.bun-d'), row = q(el, '.bun-x'), left = 0, tick = null;
-    say(u, 'تراجع', 'Undo'); say(d, 'احذف مسودة-قديمة.pdf', 'Delete مسودة-قديمة.pdf');
+    say(u, 'تراجع', 'Undo'); say(d, 'احذف مسودة-قديمة.pdf', 'Delete old-draft.pdf');
     function start(){
       left = 5; row.setAttribute('hidden', ''); bar.removeAttribute('hidden'); d.setAttribute('hidden', '');
       say(cd, left + ' ث', left + 's');

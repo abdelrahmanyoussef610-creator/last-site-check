@@ -23,7 +23,7 @@ piece({
   keys_ar: 'الأسهم تحرّك المقبض، و Tab ينقل إلى الخانة.',
   keys_en: 'Arrows move the handle, and Tab moves to the field.',
   build: function(stage){
-    var el = mk('<div class="dty"><div class="dty-r"><div class="dty-t"><span class="dty-f" aria-hidden="true"></span><span class="dty-k" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="43" aria-label="النسبة"></span></div><input class="dty-n" type="text" inputmode="numeric" dir="ltr" value="43" aria-label="النسبة بالأرقام"></div><span class="dty-s" role="status" aria-live="polite"></span></div>');
+    var el = mk('<div class="dty"><div class="dty-r"><div class="dty-t"><span class="dty-f" aria-hidden="true"></span><span class="dty-k" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="43" aria-label="' + TA('النسبة', 'Percent') + '"></span></div><input class="dty-n" type="text" inputmode="numeric" dir="ltr" value="43" aria-label="النسبة بالأرقام"></div><span class="dty-s" role="status" aria-live="polite"></span></div>');
     var t = q(el,'.dty-t'), f = q(el,'.dty-f'), k = q(el,'.dty-k'), n = q(el,'.dty-n'), s = q(el,'.dty-s'), v = 43;
     function paint(quiet){
       f.style.width = v + '%'; k.style.insetInlineStart = v + '%'; k.setAttribute('aria-valuenow', Math.round(v));
@@ -79,7 +79,7 @@ piece({
   keys_ar: 'الأسهم تنقل، والزرّ يعيد القيمة السابقة.',
   keys_en: 'Arrows move it, and the button restores the previous value.',
   build: function(stage){
-    var el = mk('<div class="dru"><div class="dru-r"><div class="dru-t"><span class="dru-f" aria-hidden="true"></span><span class="dru-k" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55" aria-label="القيمة"></span></div><button type="button" class="dru-b">' + TA('رجوع','Back') + '</button></div><span class="dru-s" role="status" aria-live="polite"></span></div>');
+    var el = mk('<div class="dru"><div class="dru-r"><div class="dru-t"><span class="dru-f" aria-hidden="true"></span><span class="dru-k" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55" aria-label="' + TA('القيمة', 'Value') + '"></span></div><button type="button" class="dru-b">' + TA('رجوع','Back') + '</button></div><span class="dru-s" role="status" aria-live="polite"></span></div>');
     var t = q(el,'.dru-t'), f = q(el,'.dru-f'), k = q(el,'.dru-k'), b = q(el,'.dru-b'), s = q(el,'.dru-s');
     var v = 55, settled = 55, hist = [];
     function paint(){
@@ -149,7 +149,7 @@ piece({
   keys_ar: 'الأسهم تنقل يومًا واحدًا.',
   keys_en: 'Arrows move one day.',
   build: function(stage){
-    var el = mk('<div class="ddt"><div class="ddt-t"><span class="ddt-f" aria-hidden="true"></span><span class="ddt-k" role="slider" tabindex="0" aria-valuemin="1" aria-valuemax="31" aria-valuenow="14" aria-label="اليوم"></span></div><div class="ddt-e"><span dir="ltr">1 Dec</span><span dir="ltr">31 Dec</span></div><span class="ddt-v" dir="ltr"></span><span class="ddt-s" role="status" aria-live="polite"></span></div>');
+    var el = mk('<div class="ddt"><div class="ddt-t"><span class="ddt-f" aria-hidden="true"></span><span class="ddt-k" role="slider" tabindex="0" aria-valuemin="1" aria-valuemax="31" aria-valuenow="14" aria-label="' + TA('اليوم', 'Day') + '"></span></div><div class="ddt-e"><span dir="ltr">' + T('١ ديسمبر', '1 Dec') + '</span><span dir="ltr">' + T('٣١ ديسمبر', '31 Dec') + '</span></div><span class="ddt-v" dir="ltr"></span><span class="ddt-s" role="status" aria-live="polite"></span></div>');
     var t = q(el,'.ddt-t'), f = q(el,'.ddt-f'), k = q(el,'.ddt-k'), v = q(el,'.ddt-v'), s = q(el,'.ddt-s');
     var monthsAr = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
     var d = 14;

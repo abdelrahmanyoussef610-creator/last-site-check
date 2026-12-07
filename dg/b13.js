@@ -45,11 +45,11 @@ piece({
   build: function(stage){
     var el = mk('<div class="dbk"><ul class="dbk-l"></ul><button class="dbk-b" type="button"><span class="dbk-t"></span></button><span class="dbk-s" role="status" aria-live="polite"></span></div>');
     var ul = q(el,'.dbk-l'), b = q(el,'.dbk-b'), t = q(el,'.dbk-t'), s = q(el,'.dbk-s');
-    var names = ['ملف العقد', 'صورة الواجهة', 'جدول الأسعار'];
+    var names = [['ملف العقد','The contract'], ['صورة الواجهة','The cover shot'], ['جدول الأسعار','The price table']];
     var picked = [];
     names.forEach(function(nm){
       var li = mk('<li><button class="dbk-i" type="button" aria-pressed="false"><span class="dbk-x" aria-hidden="true"></span><span class="dbk-n"></span></button></li>');
-      say(q(li,'.dbk-n'), nm, nm);
+      say(q(li,'.dbk-n'), nm[0], nm[1]);
       var ib = q(li,'.dbk-i');
       on(ib,'click',function(){
         var i = picked.indexOf(nm);
@@ -109,11 +109,11 @@ piece({
   keys_ar: 'Enter على أي زر يغيّر العدد، والحدّ يُعلن.',
   keys_en: 'Enter on either button changes the count, and the limit is announced.',
   build: function(stage){
-    var el = mk('<div class="dqt"><button class="dqt-m" type="button" aria-label="أنقص"><span aria-hidden="true">−</span></button><span class="dqt-v" aria-live="polite">١</span><button class="dqt-p" type="button" aria-label="زد"><span aria-hidden="true">+</span></button><span class="dqt-s" role="status" aria-live="polite"></span></div>');
+    var el = mk('<div class="dqt"><button class="dqt-m" type="button" aria-label="' + TA('أنقص', 'Decrease') + '"><span aria-hidden="true">−</span></button><span class="dqt-v" aria-live="polite"></span><button class="dqt-p" type="button" aria-label="' + TA('زد', 'Increase') + '"><span aria-hidden="true">+</span></button><span class="dqt-s" role="status" aria-live="polite"></span></div>');
     var mi = q(el,'.dqt-m'), pl = q(el,'.dqt-p'), v = q(el,'.dqt-v'), s = q(el,'.dqt-s'), n = 1;
     var AR = ['٠','١','٢','٣','٤','٥'];
     function paint(){
-      v.textContent = AR[n];
+      say(v, AR[n], String(n));
       mi.disabled = n <= 1; pl.disabled = n >= 5;
       el.setAttribute('data-n', String(n));
     }

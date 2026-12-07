@@ -15,7 +15,7 @@ piece({
   keys_ar: 'أرقام فقط، والتقريب يقع عند الخروج.',
   keys_en: 'Digits only, and the rounding happens on leaving.',
   build: function(stage){
-    var el = mk('<div class="dtm2"><label class="dtm2-w"><input class="dtm2-i" type="text" inputmode="numeric" dir="ltr" maxlength="4" aria-label="الوقت" placeholder="1437"></label><span class="dtm2-s" role="status" aria-live="polite"></span></div>');
+    var el = mk('<div class="dtm2"><label class="dtm2-w"><input class="dtm2-i" type="text" inputmode="numeric" dir="ltr" maxlength="4" aria-label="' + TA('الوقت', 'Time') + '" placeholder="1437"></label><span class="dtm2-s" role="status" aria-live="polite"></span></div>');
     var i = q(el,'.dtm2-i'), s = q(el,'.dtm2-s');
     function snap(){
       var d = i.value.replace(/\D/g,'');
@@ -46,7 +46,7 @@ piece({
   keys_ar: 'Enter ينسخ ويعلن.',
   keys_en: 'Enter copies and announces it.',
   build: function(stage){
-    var el = mk('<div class="dcp2"><div class="dcp2-w"><span class="dcp2-v" dir="ltr">LS-2026-004183</span><button class="dcp2-b" type="button" aria-label="انسخ الرقم"><span aria-hidden="true">⧉</span></button></div><span class="dcp2-s" role="status" aria-live="polite"></span></div>');
+    var el = mk('<div class="dcp2"><div class="dcp2-w"><span class="dcp2-v" dir="ltr">LS-2026-004183</span><button class="dcp2-b" type="button" aria-label="' + TA('انسخ الرقم', 'Copy the number') + '"><span aria-hidden="true">⧉</span></button></div><span class="dcp2-s" role="status" aria-live="polite"></span></div>');
     var b = q(el,'.dcp2-b'), s = q(el,'.dcp2-s'), v = q(el,'.dcp2-v');
     on(b,'click',function(){
       var t = v.textContent.trim();
@@ -67,7 +67,7 @@ piece({
   keys_ar: 'الكتابة تحدّث الشريط، والخروج يقصّ الزائد.',
   keys_en: 'Typing updates the bar, and leaving cuts the excess.',
   build: function(stage){
-    var el = mk('<div class="dpc"><label class="dpc-w"><input class="dpc-i" type="text" inputmode="numeric" dir="ltr" aria-label="النسبة" value="40"><span class="dpc-u">٪</span></label><span class="dpc-b" aria-hidden="true"><i></i></span><span class="dpc-s" role="status" aria-live="polite"></span></div>');
+    var el = mk('<div class="dpc"><label class="dpc-w"><input class="dpc-i" type="text" inputmode="numeric" dir="ltr" aria-label="' + TA('النسبة', 'Percent') + '" value="40"><span class="dpc-u">' + T('٪', '%') + '</span></label><span class="dpc-b" aria-hidden="true"><i></i></span><span class="dpc-s" role="status" aria-live="polite"></span></div>');
     var i = q(el,'.dpc-i'), bar = q(el,'.dpc-b i'), s = q(el,'.dpc-s');
     function paint(clamp){
       var v = parseInt(i.value.replace(/\D/g,''),10);
@@ -93,7 +93,7 @@ piece({
   keys_ar: 'خمسة أرقام تُعلن المدينة.',
   keys_en: 'Five digits announce the city.',
   build: function(stage){
-    var el = mk('<div class="dpk"><label class="dpk-w"><input class="dpk-i" type="text" inputmode="numeric" dir="ltr" maxlength="5" aria-label="الرمز البريدي" placeholder="35511"></label><span class="dpk-c"></span><span class="dpk-s" role="status" aria-live="polite"></span></div>');
+    var el = mk('<div class="dpk"><label class="dpk-w"><input class="dpk-i" type="text" inputmode="numeric" dir="ltr" maxlength="5" aria-label="' + TA('الرمز البريدي', 'Postcode') + '" placeholder="35511"></label><span class="dpk-c"></span><span class="dpk-s" role="status" aria-live="polite"></span></div>');
     var i = q(el,'.dpk-i'), c = q(el,'.dpk-c'), s = q(el,'.dpk-s');
     var zones = {'35511':['المنصورة','Mansoura'],'11511':['القاهرة','Cairo'],'21500':['الإسكندرية','Alexandria'],'84511':['أسوان','Aswan']};
     on(i,'input',function(){
@@ -116,7 +116,7 @@ piece({
   keys_ar: 'الكتابة تحدّث العدّ.',
   keys_en: 'Typing updates the count.',
   build: function(stage){
-    var el = mk('<div class="dwd"><label class="dwd-w"><textarea class="dwd-i" rows="3" aria-label="نص"></textarea></label><span class="dwd-s" role="status" aria-live="polite"></span></div>');
+    var el = mk('<div class="dwd"><label class="dwd-w"><textarea class="dwd-i" rows="3" aria-label="' + TA('نص', 'Text') + '"></textarea></label><span class="dwd-s" role="status" aria-live="polite"></span></div>');
     var i = q(el,'.dwd-i'), s = q(el,'.dwd-s');
     function paint(){
       var t = i.value.trim();

@@ -15,10 +15,10 @@ piece({
   keys_ar: 'Enter يقلب، والأسهم تسحب المقبض.',
   keys_en: 'Enter flips it, and the arrow keys drag the knob.',
   build: function(stage){
-    var el = mk('<div class="dsl"><div class="dsl-w"><span class="dsl-h" role="switch" aria-checked="false" tabindex="0" aria-label="الوضع الليلي"><span class="dsl-k"></span></span><span class="dsl-l"></span></div><span class="dsl-s" role="status" aria-live="polite"></span></div>');
+    var el = mk('<div class="dsl"><div class="dsl-w"><span class="dsl-h" role="switch" aria-checked="false" tabindex="0" aria-label="' + TA('الوضع الليلي', 'Dark mode') + '"><span class="dsl-k"></span></span><span class="dsl-l"></span></div><span class="dsl-s" role="status" aria-live="polite"></span></div>');
     var h = q(el,'.dsl-h'), k = q(el,'.dsl-k'), l = q(el,'.dsl-l'), s = q(el,'.dsl-s');
     var on1 = false, drag = false, x0 = 0, w = 0, p = 0, rtl = false;
-    function paint(){ l.textContent = on1 ? 'مفعّل' : 'متوقف'; h.setAttribute('aria-checked', on1 ? 'true' : 'false'); el.setAttribute('data-on', on1 ? '1' : '0'); }
+    function paint(){ say(l, on1 ? 'مفعّل' : 'متوقف', on1 ? 'On' : 'Off'); h.setAttribute('aria-checked', on1 ? 'true' : 'false'); el.setAttribute('data-on', on1 ? '1' : '0'); }
     function pos(v){ p = Math.max(0, Math.min(1, v)); k.style.transform = 'translateX(' + (rtl ? -1 : 1) * p * (w - 22) + 'px)'; }
     function measure(){ rtl = getComputedStyle(el).direction === 'rtl'; w = h.offsetWidth; pos(on1 ? 1 : 0); }
     paint(); measure(); setTimeout(measure, 60);
@@ -44,7 +44,7 @@ piece({
   keys_ar: 'الأسهم تنقل الاختيار، و Enter يثبته.',
   keys_en: 'Arrows move the choice, and Enter settles it.',
   build: function(stage){
-    var el = mk('<div class="dsg"><div class="dsg-g" role="radiogroup" aria-label="التنبيهات"><button class="dsg-o" type="button" role="radio" aria-checked="false">إيقاف</button><button class="dsg-o" type="button" role="radio" aria-checked="true">تلقائي</button><button class="dsg-o" type="button" role="radio" aria-checked="false">تشغيل</button><span class="dsg-i" aria-hidden="true"></span></div><span class="dsg-s" role="status" aria-live="polite"></span></div>');
+    var el = mk('<div class="dsg"><div class="dsg-g" role="radiogroup" aria-label="' + TA('التنبيهات', 'Alerts') + '"><button class="dsg-o" type="button" role="radio" aria-checked="false">' + T('إيقاف', 'Off') + '</button><button class="dsg-o" type="button" role="radio" aria-checked="true">' + T('تلقائي', 'Auto') + '</button><button class="dsg-o" type="button" role="radio" aria-checked="false">' + T('تشغيل', 'On') + '</button><span class="dsg-i" aria-hidden="true"></span></div><span class="dsg-s" role="status" aria-live="polite"></span></div>');
     var g = q(el,'.dsg-g'), ind = q(el,'.dsg-i'), s = q(el,'.dsg-s');
     var os = g.querySelectorAll('.dsg-o'), pick = 1;
     function paint(){
@@ -101,7 +101,7 @@ piece({
   build: function(stage){
     var el = mk('<div class="dbk2"><button class="dbk2-h" type="button" aria-pressed="false"><span class="dbk2-t"></span></button><ul class="dbk2-l"></ul><span class="dbk2-s" role="status" aria-live="polite"></span></div>');
     var h = q(el,'.dbk2-h'), t = q(el,'.dbk2-t'), ul = q(el,'.dbk2-l'), s = q(el,'.dbk2-s');
-    var names = ['البريد','الرسائل','التقارير','التنبيهات','العروض'];
+    var names = [['البريد','Email'], ['الرسائل','Messages'], ['التقارير','Reports'], ['التنبيهات','Alerts'], ['العروض','Offers']];
     var st = [1,1,0,0,1];
     function paint(){
       var n = st.filter(Boolean).length;
@@ -110,7 +110,7 @@ piece({
       ul.innerHTML = '';
       names.forEach(function(nm, i){
         var li = mk('<li><span class="dbk2-n"></span><span class="dbk2-v" aria-hidden="true"></span></li>');
-        say(q(li,'.dbk2-n'), nm, nm);
+        say(q(li,'.dbk2-n'), nm[0], nm[1]);
         li.setAttribute('data-on', st[i] ? '1' : '0');
         ul.appendChild(li);
       });
@@ -135,7 +135,7 @@ piece({
   keys_ar: 'التركيز يظهر السبب.',
   keys_en: 'Focus reveals the reason.',
   build: function(stage){
-    var el = mk('<div class="dlk2"><div class="dlk2-w"><span class="dlk2-h" role="switch" aria-checked="false" aria-disabled="true" tabindex="0" aria-label="النسخ الاحتياطي"><span class="dlk2-k"></span></span><span class="dlk2-l">النسخ الاحتياطي</span></div><p class="dlk2-r"></p><span class="dlk2-s" role="status" aria-live="polite"></span></div>');
+    var el = mk('<div class="dlk2"><div class="dlk2-w"><span class="dlk2-h" role="switch" aria-checked="false" aria-disabled="true" tabindex="0" aria-label="' + TA('النسخ الاحتياطي', 'Backup') + '"><span class="dlk2-k"></span></span><span class="dlk2-l">' + T('النسخ الاحتياطي', 'Backup') + '</span></div><p class="dlk2-r"></p><span class="dlk2-s" role="status" aria-live="polite"></span></div>');
     var h = q(el,'.dlk2-h'), r = q(el,'.dlk2-r'), s = q(el,'.dlk2-s');
     say(r, 'متاح في الخطة الأعلى.', 'Available on the higher plan.');
     function show(){ el.setAttribute('data-r','1'); say(s, 'مقفل: متاح في الخطة الأعلى.', 'Locked: available on the higher plan.'); }
@@ -154,7 +154,7 @@ piece({
   keys_ar: 'Enter يسأل عند الإطفاء، و Escape يتراجع.',
   keys_en: 'Enter asks on the way off, and Escape backs out.',
   build: function(stage){
-    var el = mk('<div class="dak"><div class="dak-w"><span class="dak-h" role="switch" aria-checked="true" tabindex="0" aria-label="المزامنة"><span class="dak-k"></span></span><span class="dak-l">المزامنة</span></div><div class="dak-q" hidden><span class="dak-qt">ستتوقف المزامنة. متأكد؟</span><button class="dak-y" type="button">أوقف</button><button class="dak-n" type="button">أبقها</button></div><span class="dak-s" role="status" aria-live="polite"></span></div>');
+    var el = mk('<div class="dak"><div class="dak-w"><span class="dak-h" role="switch" aria-checked="true" tabindex="0" aria-label="' + TA('المزامنة', 'Sync') + '"><span class="dak-k"></span></span><span class="dak-l">' + T('المزامنة', 'Sync') + '</span></div><div class="dak-q" hidden><span class="dak-qt">ستتوقف المزامنة. متأكد؟</span><button class="dak-y" type="button">أوقف</button><button class="dak-n" type="button">أبقها</button></div><span class="dak-s" role="status" aria-live="polite"></span></div>');
     var h = q(el,'.dak-h'), qs = q(el,'.dak-q'), y = q(el,'.dak-y'), n = q(el,'.dak-n'), s = q(el,'.dak-s'), on1 = true;
     function paint(){ h.setAttribute('aria-checked', on1 ? 'true' : 'false'); el.setAttribute('data-on', on1 ? '1' : '0'); }
     paint();
@@ -176,7 +176,7 @@ piece({
   keys_ar: 'التركيز يكشف الأثر قبل الضغط.',
   keys_en: 'Focus reveals the effect before the press.',
   build: function(stage){
-    var el = mk('<div class="dpv"><div class="dpv-w"><span class="dpv-h" role="switch" aria-checked="false" tabindex="0" aria-label="التنبيهات"><span class="dpv-k"></span></span><span class="dpv-l">التنبيهات</span></div><p class="dpv-e"></p><span class="dpv-s" role="status" aria-live="polite"></span></div>');
+    var el = mk('<div class="dpv"><div class="dpv-w"><span class="dpv-h" role="switch" aria-checked="false" tabindex="0" aria-label="' + TA('التنبيهات', 'Alerts') + '"><span class="dpv-k"></span></span><span class="dpv-l">' + T('التنبيهات', 'Alerts') + '</span></div><p class="dpv-e"></p><span class="dpv-s" role="status" aria-live="polite"></span></div>');
     var h = q(el,'.dpv-h'), e = q(el,'.dpv-e'), s = q(el,'.dpv-s'), on1 = false;
     say(e, 'سيُوقف ٣ تنبيهات.', 'This will stop 3 alerts.');
     function paint(){ h.setAttribute('aria-checked', on1 ? 'true' : 'false'); el.setAttribute('data-on', on1 ? '1' : '0');

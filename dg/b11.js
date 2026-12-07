@@ -16,7 +16,7 @@ piece({
   keys_en: 'Enter flips the language and announces it to a screen reader.',
   build: function(stage){
     var el = mk('<div class="dln"><button class="dln-b" type="button" lang="ar"><span class="dln-t"></span></button><span class="dln-s" role="status" aria-live="polite"></span></div>');
-    var b = q(el,'.dln-b'), t = q(el,'.dln-t'), s = q(el,'.dln-s'), ar = true;
+    var b = q(el,'.dln-b'), t = q(el,'.dln-t'), s = q(el,'.dln-s'), ar = document.documentElement.getAttribute('data-lang') !== 'en';
     function paint(){
       el.setAttribute('dir', ar ? 'rtl' : 'ltr');
       b.setAttribute('lang', ar ? 'ar' : 'en');
@@ -97,7 +97,7 @@ piece({
   build: function(stage){
     var el = mk('<div class="drp"><button class="drp-b" type="button"><span class="drp-m" aria-hidden="true">+</span><span class="drp-t"></span></button><span class="drp-s" role="status" aria-live="polite"></span></div>');
     var b = q(el,'.drp-b'), t = q(el,'.drp-t'), s = q(el,'.drp-s'), n = 0, id = null, gap = 380;
-    function paint(){ say(t, ar(n), ar(n)); }
+    function paint(){ say(t, ar(n), String(n)); }
     paint();
     function bump(){ n++; paint(); if (n % 5 === 0) say(s, 'وصلت إلى ' + n + '.', 'You are at ' + n + '.'); }
     function step(){ bump(); gap = Math.max(70, gap - 40); id = setTimeout(step, gap); }
@@ -143,19 +143,19 @@ piece({
   build: function(stage){
     var el = mk('<div class="dmv"><ul class="dmv-l"></ul><span class="dmv-s" role="status" aria-live="polite"></span></div>');
     var ul = q(el,'.dmv-l'), s = q(el,'.dmv-s');
-    var items = ['المقدمة', 'الأسعار', 'الشروط', 'الملحق'];
+    var items = [['المقدمة','Intro'], ['الأسعار','Pricing'], ['الشروط','Terms'], ['الملحق','Appendix']];
     function paint(){
       ul.innerHTML = '';
       items.forEach(function(name, i){
         var li = mk('<li class="dmv-r"><span class="dmv-n"></span><button class="dmv-u" type="button"><span aria-hidden="true">↑</span></button></li>');
-        say(q(li,'.dmv-n'), name, name);
+        say(q(li,'.dmv-n'), name[0], name[1]);
         var b = q(li,'.dmv-u');
         b.disabled = i === 0;
-        b.setAttribute('aria-label', 'قدّم ' + name);
+        b.setAttribute('aria-label', TA('قدّم ' + name[0], 'Move ' + name[1] + ' up'));
         on(b,'click',function(){
           if (i === 0) return;
           items.splice(i,1); items.splice(i-1,0,name); paint();
-          say(s, 'انتقل ' + name + ' إلى الموضع ' + i + '.', name + ' moved to position ' + i + '.');
+          say(s, 'انتقل ' + name[0] + ' إلى الموضع ' + i + '.', name[1] + ' moved to position ' + i + '.');
         });
         ul.appendChild(li);
       });
@@ -178,7 +178,7 @@ piece({
     var b = q(el,'.dtl-b'), t = q(el,'.dtl-t'), s = q(el,'.dtl-s'), n = 0, price = 45;
     function paint(){
       if (!n) say(t, 'أضف إلى الطلب', 'Add to the order');
-      else say(t, 'أضف · ' + n + ' · ' + (n*price) + ' ج.م', 'Add · ' + n + ' · EGP ' + (n*price));
+      else say(t, 'أضف · ' + ar(n) + ' · ' + ar(n*price) + ' ج.م', 'Add · ' + n + ' · EGP ' + (n*price));
     }
     paint();
     on(b,'click',function(){ n++; paint(); el.setAttribute('data-n', n > 0 ? '1' : '0');
@@ -196,7 +196,8 @@ piece({
   keys_ar: 'Enter ينزل أو يصعد، والحالة تُعلن.',
   keys_en: 'Enter goes down or up, and the state is announced.',
   build: function(stage){
-    var el = mk('<div class="dsc"><div class="dsc-v"><div class="dsc-i">١</div><div class="dsc-i">٢</div><div class="dsc-i">٣</div><div class="dsc-i">٤</div><div class="dsc-i">٥</div><div class="dsc-i">٦</div><div class="dsc-i">٧</div></div><button class="dsc-b" type="button"><span class="dsc-t"></span></button></div>');
+    var el = mk('<div class="dsc"><div class="dsc-v"><div class="dsc-i"></div><div class="dsc-i"></div><div class="dsc-i"></div><div class="dsc-i"></div><div class="dsc-i"></div><div class="dsc-i"></div><div class="dsc-i"></div></div><button class="dsc-b" type="button"><span class="dsc-t"></span></button></div>');
+    [].slice.call(el.querySelectorAll('.dsc-i')).forEach(function(d,i){ say(d, ar(i+1), String(i+1)); });
     var v = q(el,'.dsc-v'), b = q(el,'.dsc-b'), t = q(el,'.dsc-t'), atEnd = false;
     say(t, 'إلى الأسفل', 'To the bottom');
     on(b,'click',function(){

@@ -15,7 +15,7 @@ piece({
   keys_ar: 'أرقام فقط، والفاصلة والأعشار تُضاف وحدها.',
   keys_en: 'Digits only, and the comma and decimals add themselves.',
   build: function(stage){
-    var el = mk('<div class="dmn"><label class="dmn-w"><input class="dmn-i" type="text" inputmode="numeric" dir="ltr" aria-label="المبلغ"><span class="dmn-u">ج.م</span></label><span class="dmn-s" role="status" aria-live="polite"></span></div>');
+    var el = mk('<div class="dmn"><label class="dmn-w"><input class="dmn-i" type="text" inputmode="numeric" dir="ltr" aria-label="' + TA('المبلغ', 'Amount') + '"><span class="dmn-u">' + T('ج.م', 'EGP') + '</span></label><span class="dmn-s" role="status" aria-live="polite"></span></div>');
     var i = q(el,'.dmn-i'), s = q(el,'.dmn-s');
     on(i,'input',function(){
       var d = i.value.replace(/\D/g,'').slice(0,9);
@@ -38,7 +38,7 @@ piece({
   keys_ar: 'Enter يقبل التصحيح المعروض.',
   keys_en: 'Enter accepts the offered correction.',
   build: function(stage){
-    var el = mk('<div class="dem"><label class="dem-w"><input class="dem-i" type="email" dir="ltr" autocomplete="off" aria-label="البريد الإلكتروني" placeholder="name@example.com"></label><span class="dem-f" hidden><span class="dem-ft"></span><button class="dem-b" type="button"></button></span><span class="dem-s" role="status" aria-live="polite"></span></div>');
+    var el = mk('<div class="dem"><label class="dem-w"><input class="dem-i" type="email" dir="ltr" autocomplete="off" aria-label="' + TA('البريد الإلكتروني', 'Email address') + '" placeholder="name@example.com"></label><span class="dem-f" hidden><span class="dem-ft"></span><button class="dem-b" type="button"></button></span><span class="dem-s" role="status" aria-live="polite"></span></div>');
     var i = q(el,'.dem-i'), f = q(el,'.dem-f'), ft = q(el,'.dem-ft'), b = q(el,'.dem-b'), s = q(el,'.dem-s');
     var typos = {'gmial.com':'gmail.com','gmail.co':'gmail.com','hotmial.com':'hotmail.com','yahoo.co':'yahoo.com','outlok.com':'outlook.com'};
     var fix = null;
@@ -75,7 +75,7 @@ piece({
   keys_ar: 'أرقام فقط، ويُعلن نوع البطاقة وصحتها.',
   keys_en: 'Digits only, and the card type and validity are announced.',
   build: function(stage){
-    var el = mk('<div class="dcd2"><label class="dcd2-w"><input class="dcd2-i" type="text" inputmode="numeric" dir="ltr" maxlength="19" autocomplete="cc-number" aria-label="رقم البطاقة"><span class="dcd2-t" aria-hidden="true"></span></label><span class="dcd2-s" role="status" aria-live="polite"></span></div>');
+    var el = mk('<div class="dcd2"><label class="dcd2-w"><input class="dcd2-i" type="text" inputmode="numeric" dir="ltr" maxlength="19" autocomplete="cc-number" aria-label="' + TA('رقم البطاقة', 'Card number') + '"><span class="dcd2-t" aria-hidden="true"></span></label><span class="dcd2-s" role="status" aria-live="polite"></span></div>');
     var i = q(el,'.dcd2-i'), t = q(el,'.dcd2-t'), s = q(el,'.dcd2-s');
     function luhn(d){
       var sum = 0, alt = false;
@@ -106,7 +106,7 @@ piece({
   keys_ar: 'Enter على الوحدة يبدّلها ويحوّل الرقم.',
   keys_en: 'Enter on the unit switches it and converts the number.',
   build: function(stage){
-    var el = mk('<div class="dun2"><label class="dun2-w"><input class="dun2-i" type="text" inputmode="decimal" dir="ltr" aria-label="القيمة" value="2"><button class="dun2-u" type="button">متر</button></label><span class="dun2-s" role="status" aria-live="polite"></span></div>');
+    var el = mk('<div class="dun2"><label class="dun2-w"><input class="dun2-i" type="text" inputmode="decimal" dir="ltr" aria-label="' + TA('القيمة', 'Value') + '" value="2"><button class="dun2-u" type="button">' + T('متر', 'm') + '</button></label><span class="dun2-s" role="status" aria-live="polite"></span></div>');
     var i = q(el,'.dun2-i'), u = q(el,'.dun2-u'), s = q(el,'.dun2-s'), cm = false;
     on(u,'click',function(){
       var v = parseFloat(i.value.replace(/[^\d.]/g,'')) || 0;
@@ -130,7 +130,7 @@ piece({
   keys_ar: 'Enter يرسل، فإن نقص شيء انتقل التركيز إليه.',
   keys_en: 'Enter submits, and if something is missing focus moves to it.',
   build: function(stage){
-    var el = mk('<div class="drq"><label class="drq-w"><span class="drq-l">الاسم</span><input class="drq-i" type="text" aria-label="الاسم"></label><label class="drq-w"><span class="drq-l">البريد</span><input class="drq-i" type="email" dir="ltr" aria-label="البريد"></label><button class="drq-b" type="button">أرسل</button><span class="drq-s" role="status" aria-live="polite"></span></div>');
+    var el = mk('<div class="drq"><label class="drq-w"><span class="drq-l">' + T('الاسم', 'Name') + '</span><input class="drq-i" type="text" aria-label="' + TA('الاسم', 'Name') + '"></label><label class="drq-w"><span class="drq-l">' + T('البريد', 'Email') + '</span><input class="drq-i" type="email" dir="ltr" aria-label="' + TA('البريد', 'Email') + '"></label><button class="drq-b" type="button">' + T('أرسل', 'Send') + '</button><span class="drq-s" role="status" aria-live="polite"></span></div>');
     var ins = el.querySelectorAll('.drq-i'), b = q(el,'.drq-b'), s = q(el,'.drq-s');
     on(b,'click',function(){
       var missing = [];
@@ -153,7 +153,7 @@ piece({
   keys_ar: 'الخروج من الحقل ينظّف ويعلن.',
   keys_en: 'Leaving the field cleans it and announces it.',
   build: function(stage){
-    var el = mk('<div class="dtr"><label class="dtr-w"><input class="dtr-i" type="text" aria-label="اسم المستخدم" value="  عبدالرحمن  "></label><span class="dtr-s" role="status" aria-live="polite"></span></div>');
+    var el = mk('<div class="dtr"><label class="dtr-w"><input class="dtr-i" type="text" aria-label="' + TA('اسم المستخدم', 'Username') + '" value="  عبدالرحمن  "></label><span class="dtr-s" role="status" aria-live="polite"></span></div>');
     var i = q(el,'.dtr-i'), s = q(el,'.dtr-s');
     say(s, 'فيه مسافات زائدة في الطرفين.', 'It has extra spaces at both ends.');
     on(i,'blur',function(){

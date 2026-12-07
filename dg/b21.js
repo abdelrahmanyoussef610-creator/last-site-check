@@ -29,7 +29,7 @@ piece({
   keys_ar: 'الأسهم تحرّك الحد، والرقمان يُعلنان.',
   keys_en: 'Arrow keys move the line, and both numbers are announced.',
   build: function(stage){
-    var el = mk('<div class="drp3"><div class="drp3-t"><span class="drp3-a" aria-hidden="true"></span><span class="drp3-b" aria-hidden="true"></span><span class="drp3-k" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-label="الحد الفاصل"></span></div><span class="drp3-s" role="status" aria-live="polite"></span></div>');
+    var el = mk('<div class="drp3"><div class="drp3-t"><span class="drp3-a" aria-hidden="true"></span><span class="drp3-b" aria-hidden="true"></span><span class="drp3-k" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-label="' + TA('الحد الفاصل', 'Threshold') + '"></span></div><span class="drp3-s" role="status" aria-live="polite"></span></div>');
     var t = q(el,'.drp3-t'), a = q(el,'.drp3-a'), b = q(el,'.drp3-b'), k = q(el,'.drp3-k'), s = q(el,'.drp3-s'), p = 60, total = 3000;
     function paint(){
       a.style.width = p + '%'; b.style.width = (100-p) + '%';
@@ -54,7 +54,7 @@ piece({
   keys_ar: 'الأسهم تنقل بين الوقفات.',
   keys_en: 'Arrow keys move between the stops.',
   build: function(stage){
-    var el = mk('<div class="drw"><div class="drw-t"><span class="drw-f" aria-hidden="true"></span><span class="drw-k" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="3" aria-valuenow="1" aria-label="السرعة"></span></div><span class="drw-v"></span><span class="drw-s" role="status" aria-live="polite"></span></div>');
+    var el = mk('<div class="drw"><div class="drw-t"><span class="drw-f" aria-hidden="true"></span><span class="drw-k" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="3" aria-valuenow="1" aria-label="' + TA('السرعة', 'Speed') + '"></span></div><span class="drw-v"></span><span class="drw-s" role="status" aria-live="polite"></span></div>');
     var t = q(el,'.drw-t'), f = q(el,'.drw-f'), k = q(el,'.drw-k'), v = q(el,'.drw-v'), s = q(el,'.drw-s'), i = 1;
     var words = [['هادئ','Quiet'],['عادي','Normal'],['سريع','Fast'],['أقصى','Maximum']];
     function paint(){
@@ -80,7 +80,7 @@ piece({
   keys_ar: 'الأسهم تنقل عشر ثوانٍ.',
   keys_en: 'Arrow keys move ten seconds.',
   build: function(stage){
-    var el = mk('<div class="dsc2"><div class="dsc2-t"><span class="dsc2-buf" aria-hidden="true"></span><span class="dsc2-f" aria-hidden="true"></span><span class="dsc2-k" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35" aria-label="موضع التشغيل"></span></div><span class="dsc2-v" dir="ltr"></span><span class="dsc2-s" role="status" aria-live="polite"></span></div>');
+    var el = mk('<div class="dsc2"><div class="dsc2-t"><span class="dsc2-buf" aria-hidden="true"></span><span class="dsc2-f" aria-hidden="true"></span><span class="dsc2-k" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35" aria-label="' + TA('موضع التشغيل', 'Playhead') + '"></span></div><span class="dsc2-v" dir="ltr"></span><span class="dsc2-s" role="status" aria-live="polite"></span></div>');
     var t = q(el,'.dsc2-t'), buf = q(el,'.dsc2-buf'), f = q(el,'.dsc2-f'), k = q(el,'.dsc2-k'), v = q(el,'.dsc2-v'), s = q(el,'.dsc2-s');
     var dur = 214, p = 35;
     function mmss(sec){ var m = Math.floor(sec/60), x = Math.floor(sec%60); return m + ':' + (x<10?'0':'')+x; }

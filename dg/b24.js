@@ -47,7 +47,7 @@ piece({
   build: function(stage){
     var namesAr = ['عمر','منى','سلمى','نادر','هدى','طارق','ياسمين'];
     var namesEn = ['Omar','Mona','Salma','Nader','Hoda','Tarek','Yasmin'];
-    var heads = '<span class="cav-a" style="background:#1F4A44">ع</span><span class="cav-a" style="background:#6B4A1F">م</span><span class="cav-a" style="background:#4A2A4A">س</span><span class="cav-a" style="background:#2A3A5A">ن</span>';
+    var heads = '<span class="cav-a" style="background:#1F4A44">' + T('ع','O') + '</span><span class="cav-a" style="background:#6B4A1F">' + T('م','M') + '</span><span class="cav-a" style="background:#4A2A4A">' + T('س','S') + '</span><span class="cav-a" style="background:#2A3A5A">' + T('ن','N') + '</span>';
     var rows = namesAr.map(function(n, i){ return '<li><span class="cav-i">' + ar(i+1) + '</span>' + T(n, namesEn[i]) + '</li>'; }).join('');
     var el = mk('<div class="d-panel cav">' +
       '<b class="cav-t">' + T('ورشة الخميس', 'Thursday workshop') + '</b>' +
@@ -79,7 +79,7 @@ piece({
   build: function(stage){
     var el = mk('<div class="d-panel crt">' +
       '<b class="crt-t">' + T('كيف كان الاجتماع؟', 'How was the meeting?') + '</b>' +
-      '<div class="crt-r">' + [1,2,3,4,5].map(function(n){ return '<button type="button" class="crt-o" aria-pressed="false" aria-label="' + TA('الدرجة ' + ar(n), 'Step ' + n) + '">' + ar(n) + '</button>'; }).join('') + '</div>' +
+      '<div class="crt-r">' + [1,2,3,4,5].map(function(n){ return '<button type="button" class="crt-o" aria-pressed="false" aria-label="' + TA('الدرجة ' + ar(n), 'Step ' + n) + '">' + T(ar(n), String(n)) + '</button>'; }).join('') + '</div>' +
       '<span class="crt-s" role="status" aria-live="polite"></span>' +
     '</div>');
     var os = [].slice.call(el.querySelectorAll('.crt-o')), s = q(el,'.crt-s'), done = false;

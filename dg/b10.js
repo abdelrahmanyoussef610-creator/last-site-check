@@ -14,12 +14,16 @@ piece({
   keys_ar: 'Enter يفتح ويغلق، والتركيز ينتقل إلى أول فعل.',
   keys_en: 'Enter opens and closes, and focus moves to the first action.',
   build: function(stage){
-    var el = mk('<div class="dfb"><button class="dfb-b" type="button" aria-expanded="false" aria-label="أفعال"><span class="dfb-i" aria-hidden="true"></span></button><button class="dfb-x dfb-x1" type="button" tabindex="-1">نسخ</button><button class="dfb-x dfb-x2" type="button" tabindex="-1">مشاركة</button><span class="dfb-s" role="status" aria-live="polite"></span></div>');
+    var el = mk('<div class="dfb"><button class="dfb-b" type="button" aria-expanded="false" aria-label="' + TA('أفعال', 'Actions') + '"><span class="dfb-i" aria-hidden="true"></span></button><button class="dfb-x dfb-x1" type="button" tabindex="-1"></button><button class="dfb-x dfb-x2" type="button" tabindex="-1"></button><span class="dfb-s" role="status" aria-live="polite"></span></div>');
     var b = q(el,'.dfb-b'), s = q(el,'.dfb-s'), xs = [q(el,'.dfb-x1'), q(el,'.dfb-x2')];
+    say(xs[0], 'نسخ', 'Copy'); say(xs[1], 'مشاركة', 'Share');
     function open(v){ el.setAttribute('data-open', v ? '1' : '0'); b.setAttribute('aria-expanded', v ? 'true' : 'false');
       xs.forEach(function(x){ x.tabIndex = v ? 0 : -1; }); if (v) xs[0].focus(); }
     on(b,'click',function(){ open(el.getAttribute('data-open') !== '1'); });
-    xs.forEach(function(x){ on(x,'click',function(){ say(s, 'اخترت: ' + x.textContent + '.', 'You chose: ' + x.textContent + '.'); open(false); b.focus(); }); });
+    xs.forEach(function(x){ on(x,'click',function(){
+      var en = document.documentElement.getAttribute('data-lang') === 'en';
+      var lab = x.getAttribute(en ? 'data-en' : 'data-ar') || x.textContent;
+      say(s, 'اخترت: ' + lab + '.', 'You chose: ' + lab + '.'); open(false); b.focus(); }); });
     on(el,'keydown',function(e){ if (e.key === 'Escape') { open(false); b.focus(); } });
     stage.appendChild(el);
   }

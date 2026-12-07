@@ -15,7 +15,7 @@ piece({
   keys_ar: 'Enter يقلب ويحدّث السطر باسمك.',
   keys_en: 'Enter flips it and updates the line with your name.',
   build: function(stage){
-    var el = mk('<div class="dat"><div class="dat-row"><span class="dat-h" role="switch" aria-checked="true" tabindex="0" aria-label="المشاركة الخارجية"><span class="dat-k"></span></span><span class="dat-l">المشاركة الخارجية</span></div><p class="dat-h2"></p><span class="dat-s" role="status" aria-live="polite"></span></div>');
+    var el = mk('<div class="dat"><div class="dat-row"><span class="dat-h" role="switch" aria-checked="true" tabindex="0" aria-label="' + TA('المشاركة الخارجية', 'External sharing') + '"><span class="dat-k"></span></span><span class="dat-l">' + T('المشاركة الخارجية', 'External sharing') + '</span></div><p class="dat-h2"></p><span class="dat-s" role="status" aria-live="polite"></span></div>');
     var h = q(el,'.dat-h'), line = q(el,'.dat-h2'), s = q(el,'.dat-s'), on1 = true;
     function stamp(){ var d = new Date(); var hh = d.getHours(), mm = d.getMinutes(); return (hh<10?'0':'')+hh+':'+(mm<10?'0':'')+mm; }
     function paint(){ h.setAttribute('aria-checked', on1 ? 'true' : 'false'); el.setAttribute('data-on', on1 ? '1' : '0'); }
@@ -41,7 +41,7 @@ piece({
   keys_ar: 'Shift + N يقلبه من أي مكان.',
   keys_en: 'Shift + N flips it from anywhere.',
   build: function(stage){
-    var el = mk('<div class="dks"><div class="dks-row"><span class="dks-h" role="switch" aria-checked="false" tabindex="0" aria-label="الوضع الليلي"><span class="dks-k"></span></span><span class="dks-l">الوضع الليلي</span><kbd class="dks-kb" dir="ltr">Shift N</kbd></div><span class="dks-s" role="status" aria-live="polite"></span></div>');
+    var el = mk('<div class="dks"><div class="dks-row"><span class="dks-h" role="switch" aria-checked="false" tabindex="0" aria-label="' + TA('الوضع الليلي', 'Dark mode') + '"><span class="dks-k"></span></span><span class="dks-l">' + T('الوضع الليلي', 'Dark mode') + '</span><kbd class="dks-kb" dir="ltr">Shift N</kbd></div><span class="dks-s" role="status" aria-live="polite"></span></div>');
     var h = q(el,'.dks-h'), kb = q(el,'.dks-kb'), s = q(el,'.dks-s'), on1 = false;
     function paint(){ h.setAttribute('aria-checked', on1 ? 'true' : 'false'); el.setAttribute('data-on', on1 ? '1' : '0'); }
     paint();
@@ -62,7 +62,7 @@ piece({
   keys_ar: 'Enter يقلب، والعدد يبهت مع الإغلاق.',
   keys_en: 'Enter flips it, and the count dims when it goes off.',
   build: function(stage){
-    var el = mk('<div class="dbg2"><button class="dbg2-b" type="button"><span class="dbg2-k" aria-hidden="true"></span><span class="dbg2-t">التنبيهات</span><span class="dbg2-c">١٢</span></button><span class="dbg2-s" role="status" aria-live="polite"></span></div>');
+    var el = mk('<div class="dbg2"><button class="dbg2-b" type="button"><span class="dbg2-k" aria-hidden="true"></span><span class="dbg2-t">' + T('التنبيهات', 'Alerts') + '</span><span class="dbg2-c">' + T('١٢','12') + '</span></button><span class="dbg2-s" role="status" aria-live="polite"></span></div>');
     var b = q(el,'.dbg2-b'), s = q(el,'.dbg2-s'), on1 = true;
     function paint(){ el.setAttribute('data-on', on1 ? '1' : '0'); b.setAttribute('aria-pressed', on1 ? 'true' : 'false'); }
     paint();
@@ -80,7 +80,7 @@ piece({
   keys_ar: 'Enter يفتح المفتاح وتفاصيله معًا.',
   keys_en: 'Enter opens the switch and its details together.',
   build: function(stage){
-    var el = mk('<div class="drv2"><div class="drv2-row"><span class="drv2-h" role="switch" aria-checked="true" tabindex="0" aria-label="التقارير الأسبوعية"><span class="drv2-k"></span></span><span class="drv2-l">التقارير الأسبوعية</span></div><div class="drv2-b"><label class="drv2-o"><input type="radio" name="drv2" checked> صباح الاثنين</label><label class="drv2-o"><input type="radio" name="drv2"> صباح الخميس</label></div><span class="drv2-s" role="status" aria-live="polite"></span></div>');
+    var el = mk('<div class="drv2"><div class="drv2-row"><span class="drv2-h" role="switch" aria-checked="true" tabindex="0" aria-label="' + TA('التقارير الأسبوعية', 'Weekly reports') + '"><span class="drv2-k"></span></span><span class="drv2-l">' + T('التقارير الأسبوعية', 'Weekly reports') + '</span></div><div class="drv2-b"><label class="drv2-o"><input type="radio" name="drv2" checked> صباح الاثنين</label><label class="drv2-o"><input type="radio" name="drv2"> صباح الخميس</label></div><span class="drv2-s" role="status" aria-live="polite"></span></div>');
     var h = q(el,'.drv2-h'), b = q(el,'.drv2-b'), s = q(el,'.drv2-s'), on1 = true;
     function paint(){ h.setAttribute('aria-checked', on1 ? 'true' : 'false'); el.setAttribute('data-on', on1 ? '1' : '0'); }
     paint();
@@ -100,7 +100,7 @@ piece({
   keys_ar: 'Enter يقلب، والتحذير يبقى ما دام مفتوحًا.',
   keys_en: 'Enter flips it, and the warning stays while it is on.',
   build: function(stage){
-    var el = mk('<div class="dwn"><div class="dwn-row"><span class="dwn-h" role="switch" aria-checked="true" tabindex="0" aria-label="الوصول من أي شبكة"><span class="dwn-k"></span></span><span class="dwn-l">الوصول من أي شبكة</span></div><p class="dwn-w">مفتوح لأي شبكة. أغلقه إن لم تكن في مكان موثوق.</p><span class="dwn-s" role="status" aria-live="polite"></span></div>');
+    var el = mk('<div class="dwn"><div class="dwn-row"><span class="dwn-h" role="switch" aria-checked="true" tabindex="0" aria-label="' + TA('الوصول من أي شبكة', 'Access from any network') + '"><span class="dwn-k"></span></span><span class="dwn-l">' + T('الوصول من أي شبكة', 'Access from any network') + '</span></div><p class="dwn-w">' + T('مفتوح لأي شبكة. أغلقه إن لم تكن في مكان موثوق.', 'Open to any network. Close it unless you are somewhere trusted.') + '</p><span class="dwn-s" role="status" aria-live="polite"></span></div>');
     var h = q(el,'.dwn-h'), w = q(el,'.dwn-w'), s = q(el,'.dwn-s'), on1 = true;
     function paint(){ h.setAttribute('aria-checked', on1 ? 'true' : 'false'); el.setAttribute('data-on', on1 ? '1' : '0'); }
     paint();

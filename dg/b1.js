@@ -4,6 +4,7 @@
 var K = window.DGK, T = K.T, TA = K.TA, mk = K.mk, q = K.q, qa = K.qa, on = K.on, clamp = K.clamp,
     say = K.say, loop = K.loop, later = K.later, lang = K.lang;
 var P = window.DGP;
+function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
 function piece(o){ P.push(o); }
 
 /* --- buttons ------------------------------------------------------------ */
@@ -336,7 +337,7 @@ piece({
   keys_en: 'Type digits; up and down arrows move it by a hundred.',
   build: function(stage){
     var el = mk('<div class="d-panel fa">' +
-      '<div class="x-hd"><span class="x-t">' + T('المبلغ', 'Amount') + '</span><span class="x-k">EGP</span></div>' +
+      '<div class="x-hd"><span class="x-t">' + T('المبلغ', 'Amount') + '</span><span class="x-k">' + T('ج.م', 'EGP') + '</span></div>' +
       '<div class="fa-r">' +
         '<button class="fa-s" type="button" data-d="-100" aria-label="' + TA('أنقص مئة', 'Minus a hundred') + '">−</button>' +
         '<div class="fa-w"><input class="fa-i" type="text" inputmode="numeric" value="1250" aria-label="' + TA('المبلغ', 'Amount') + '"><span class="fa-u">' + T('ج.م', 'EGP') + '</span></div>' +
@@ -354,7 +355,7 @@ piece({
       fill.style.width = (p * 100).toFixed(1) + '%';
       el.setAttribute('data-over', v > BUD ? '1' : '0');
       var left = BUD - v;
-      say(echo, v > BUD ? 'تجاوزت الميزانية بـ ' + Math.abs(left).toLocaleString('en-US') + ' ج.م.' : 'بقي ' + left.toLocaleString('en-US') + ' ج.م من ' + BUD.toLocaleString('en-US') + '.',
+      say(echo, v > BUD ? 'تجاوزت الميزانية بـ ' + ar(Math.abs(left).toLocaleString('en-US')) + ' ج.م.' : 'بقي ' + ar(left.toLocaleString('en-US')) + ' ج.م من ' + ar(BUD.toLocaleString('en-US')) + '.',
         v > BUD ? 'Over budget by ' + Math.abs(left).toLocaleString('en-US') + ' EGP.' : left.toLocaleString('en-US') + ' EGP left of ' + BUD.toLocaleString('en-US') + '.');
     }
     on(inp, 'input', paint);

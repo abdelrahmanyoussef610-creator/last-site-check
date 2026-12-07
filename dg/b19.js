@@ -15,7 +15,7 @@ piece({
   keys_ar: 'Enter يخالف الرئيسي، و Enter على الرئيسي يعيد الجميع.',
   keys_en: 'Enter differs from the parent, and Enter on the parent resets the rest.',
   build: function(stage){
-    var el = mk('<div class="dih"><div class="dih-row"><span class="dih-h" role="switch" aria-checked="true" tabindex="0" aria-label="المزامنة"><span class="dih-k"></span></span><span class="dih-l">المزامنة</span></div><div class="dih-row dih-sub"><span class="dih-h2" role="switch" aria-checked="true" tabindex="0" aria-label="الصور"><span class="dih-k2"></span></span><span class="dih-l2">الصور</span><span class="dih-tag"></span></div><span class="dih-s" role="status" aria-live="polite"></span></div>');
+    var el = mk('<div class="dih"><div class="dih-row"><span class="dih-h" role="switch" aria-checked="true" tabindex="0" aria-label="' + TA('المزامنة', 'Sync') + '"><span class="dih-k"></span></span><span class="dih-l">' + T('المزامنة', 'Sync') + '</span></div><div class="dih-row dih-sub"><span class="dih-h2" role="switch" aria-checked="true" tabindex="0" aria-label="' + TA('الصور', 'Photos') + '"><span class="dih-k2"></span></span><span class="dih-l2">' + T('الصور', 'Photos') + '</span><span class="dih-tag"></span></div><span class="dih-s" role="status" aria-live="polite"></span></div>');
     var h = q(el,'.dih-h'), h2 = q(el,'.dih-h2'), tag = q(el,'.dih-tag'), s = q(el,'.dih-s');
     var parent = true, child = true, override = false;
     function paint(){
@@ -46,7 +46,7 @@ piece({
   keys_ar: 'Enter يفتح ويبدأ العدّ، و Enter ثانية يطفئ.',
   keys_en: 'Enter opens and starts the count, and Enter again closes it.',
   build: function(stage){
-    var el = mk('<div class="dtt"><div class="dtt-w"><span class="dtt-h" role="switch" aria-checked="false" tabindex="0" aria-label="الوضع المؤقت"><span class="dtt-k"></span></span><span class="dtt-l"></span></div><span class="dtt-s" role="status" aria-live="polite"></span></div>');
+    var el = mk('<div class="dtt"><div class="dtt-w"><span class="dtt-h" role="switch" aria-checked="false" tabindex="0" aria-label="' + TA('الوضع المؤقت', 'Temporary mode') + '"><span class="dtt-k"></span></span><span class="dtt-l"></span></div><span class="dtt-s" role="status" aria-live="polite"></span></div>');
     var h = q(el,'.dtt-h'), l = q(el,'.dtt-l'), s = q(el,'.dtt-s'), on1 = false, left = 0, iv = null;
     function paint(){
       h.setAttribute('aria-checked', on1 ? 'true' : 'false'); el.setAttribute('data-on', on1 ? '1' : '0');
@@ -74,7 +74,7 @@ piece({
   keys_ar: 'Enter يشغّل واحدًا ويطفئ الآخر.',
   keys_en: 'Enter turns one on and the other off.',
   build: function(stage){
-    var el = mk('<div class="dex"><div class="dex-row"><span class="dex-h" role="switch" aria-checked="true" tabindex="0" aria-label="سريع"><span class="dex-k"></span></span><span class="dex-l">سريع</span></div><div class="dex-row"><span class="dex-h2" role="switch" aria-checked="false" tabindex="0" aria-label="دقيق"><span class="dex-k2"></span></span><span class="dex-l2">دقيق</span></div><span class="dex-s" role="status" aria-live="polite"></span></div>');
+    var el = mk('<div class="dex"><div class="dex-row"><span class="dex-h" role="switch" aria-checked="true" tabindex="0" aria-label="' + TA('سريع', 'Fast') + '"><span class="dex-k"></span></span><span class="dex-l">' + T('سريع', 'Fast') + '</span></div><div class="dex-row"><span class="dex-h2" role="switch" aria-checked="false" tabindex="0" aria-label="' + TA('دقيق', 'Accurate') + '"><span class="dex-k2"></span></span><span class="dex-l2">' + T('دقيق', 'Accurate') + '</span></div><span class="dex-s" role="status" aria-live="polite"></span></div>');
     var a = q(el,'.dex-h'), b = q(el,'.dex-h2'), s = q(el,'.dex-s'), fast = true;
     function paint(){
       a.setAttribute('aria-checked', fast ? 'true' : 'false');
@@ -99,7 +99,7 @@ piece({
   keys_ar: 'اكتب الاسم فيُفتح المفتاح.',
   keys_en: 'Type the name and the switch opens.',
   build: function(stage){
-    var el = mk('<div class="dut"><label class="dut-w"><input class="dut-i" type="text" aria-label="اسم الشبكة" placeholder="اسم الشبكة"></label><div class="dut-row"><span class="dut-h" role="switch" aria-checked="false" aria-disabled="true" tabindex="0" aria-label="النشر"><span class="dut-k"></span></span><span class="dut-l">النشر</span></div><span class="dut-s" role="status" aria-live="polite"></span></div>');
+    var el = mk('<div class="dut"><label class="dut-w"><input class="dut-i" type="text" aria-label="' + TA('اسم الشبكة', 'Network name') + '" placeholder="' + TA('اسم الشبكة', 'Network name') + '"></label><div class="dut-row"><span class="dut-h" role="switch" aria-checked="false" aria-disabled="true" tabindex="0" aria-label="' + TA('النشر', 'Publishing') + '"><span class="dut-k"></span></span><span class="dut-l">' + T('النشر', 'Publishing') + '</span></div><span class="dut-s" role="status" aria-live="polite"></span></div>');
     var i = q(el,'.dut-i'), h = q(el,'.dut-h'), s = q(el,'.dut-s'), open = false, ready = false;
     say(s, 'اكتب اسمًا أولًا ليفتح المفتاح.', 'Type a name first and the switch will open.');
     on(i,'input',function(){
@@ -128,7 +128,7 @@ piece({
   keys_ar: 'Enter يقلب الصف أيضًا.',
   keys_en: 'Enter flips the row as well.',
   build: function(stage){
-    var el = mk('<div class="dsw"><div class="dsw-r"><span class="dsw-bg dsw-off" aria-hidden="true">إيقاف</span><span class="dsw-bg dsw-on" aria-hidden="true">تشغيل</span><span class="dsw-k" tabindex="0" role="switch" aria-checked="false" aria-label="الإشعارات"><span class="dsw-t">الإشعارات</span></span></div><span class="dsw-s" role="status" aria-live="polite"></span></div>');
+    var el = mk('<div class="dsw"><div class="dsw-r"><span class="dsw-bg dsw-off" aria-hidden="true">' + T('إيقاف', 'Off') + '</span><span class="dsw-bg dsw-on" aria-hidden="true">' + T('تشغيل', 'On') + '</span><span class="dsw-k" tabindex="0" role="switch" aria-checked="false" aria-label="' + TA('الإشعارات', 'Notifications') + '"><span class="dsw-t">' + T('الإشعارات', 'Notifications') + '</span></span></div><span class="dsw-s" role="status" aria-live="polite"></span></div>');
     var r = q(el,'.dsw-r'), k = q(el,'.dsw-k'), s = q(el,'.dsw-s'), on1 = false, x0 = 0, drag = false, rtl = false, w = 0;
     function paint(){ k.setAttribute('aria-checked', on1 ? 'true' : 'false'); el.setAttribute('data-on', on1 ? '1' : '0'); }
     function measure(){ rtl = getComputedStyle(el).direction === 'rtl'; w = r.offsetWidth - k.offsetWidth - 4; }
