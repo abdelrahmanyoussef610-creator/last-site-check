@@ -41,8 +41,7 @@ async function record(request, env) {
   if (request.cf && request.cf.botManagement && request.cf.botManagement.verifiedBot) return;
   const ip = request.headers.get('cf-connecting-ip') || '';
   const now = new Date();
-  const day = now.toISOString().slice(0, 10);
-  const visitor = (await sha256hex(ip + '|' + ua + '|' + day + '|' + env.SALT)).slice(0, 32);
+  const visitor = (await sha256hex(ip + '|' + ua + '|' + env.SALT)).slice(0, 32);
   const country = (request.cf && request.cf.country) || null;
   const path = new URL(request.url).pathname;
   await env.DB.prepare(
