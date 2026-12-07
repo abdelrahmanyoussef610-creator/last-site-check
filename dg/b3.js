@@ -245,7 +245,7 @@ piece({
 
 /* --- shape -------------------------------------------------------------- */
 piece({
-  id: 'shape-blob', cat: 'shape', accent: 'teal', form: 'round',
+  id: 'shape-blob', cat: 'shape', accent: 'teal', form: 'bare',
   ar: 'شكل يتنفّس', en: 'A shape that breathes',
   ar_note: 'ليس مستطيلًا مستديرًا: أربع زوايا بنسب مختلفة، والجرّ يغيّرها كلها معًا. النقرة العشوائية تعطي هيئة أخرى، لا لونًا آخر.',
   en_note: 'Not a rounded rectangle: four corners at different radii, and a drag moves them together. The random tap gives another body rather than another colour.',
@@ -254,7 +254,7 @@ piece({
   keys_en: 'The arrows open and close it; Enter gives another body.',
   build: function(stage){
     var el = mk('<div class="d-panel sb">' +
-      '<div class="sb-s" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="50" aria-valuenow="34" aria-label="' + TA('الاستدارة', 'Roundness') + '"></div>' +
+      '<div class="sb-r"><div class="sb-s" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="50" aria-valuenow="34" aria-label="' + TA('الاستدارة', 'Roundness') + '"></div></div>' +
       '<p class="sb-n">34%</p>' +
     '</div>');
     var sh = q(el, '.sb-s'), n = q(el, '.sb-n');
@@ -262,7 +262,10 @@ piece({
     function paint(){
       var r = [v * seed[0], v * seed[1], v * seed[2], v * seed[3]];
       sh.style.borderRadius = r.map(function(x){ return Math.min(50, Math.round(x)) + '%'; }).join(' ');
-      n.textContent = Math.round(v) + '%';
+      var rr = r.map(function(x){ return Math.min(50, Math.round(x)); });
+      var wide = rr.indexOf(Math.max.apply(null, rr)) + 1, narrow = rr.indexOf(Math.min.apply(null, rr)) + 1;
+      n.textContent = TA(ar(Math.round(v)) + '٪ · ' + rr.map(function(x){ return ar(x); }).join(' · '),
+                         Math.round(v) + '% · ' + rr.join(' · '));
       sh.setAttribute('aria-valuenow', Math.round(v));
     }
     function set(x){ v = clamp(x, 0, 50); paint(); }
@@ -290,15 +293,18 @@ piece({
     var el = mk('<div class="d-panel sc">' +
       '<div class="sc-s" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="50" aria-valuenow="18" aria-label="' + TA('مقدار القصّ', 'Cut size') + '"><span class="sc-e" aria-hidden="true"></span></div>' +
       '<div class="sc-r"><span class="sc-l">' + T('القصّ', 'Cut') + '</span><span class="sc-n">18%</span></div>' +
+      '<p class="sc-t" role="status" aria-live="polite"></p>' +
     '</div>');
-    var sh = q(el, '.sc-s'), n = q(el, '.sc-n'), edge = q(el, '.sc-e');
+    var sh = q(el, '.sc-s'), n = q(el, '.sc-n'), edge = q(el, '.sc-e'), st = q(el, '.sc-t');
     var v = 18;
     function paint(){
       var p = v;
       sh.style.clipPath = 'polygon(0 0, calc(100% - ' + p + '%) 0, 100% ' + p + '%, 100% 100%, 0 100%)';
       edge.style.clipPath = 'polygon(0 0, 100% 100%, 0 100%)';
-      n.textContent = Math.round(v) + '%';
+      n.textContent = TA(ar(Math.round(v)) + '٪', Math.round(v) + '%');
       sh.setAttribute('aria-valuenow', Math.round(v));
+      say(st, p >= 50 ? 'عند ٥٠٪ يصير مثلثًا، ولا يزيد القصّ بعدها.' : 'القصّ ' + ar(Math.round(p)) + '٪، ويبقى مربعًا حتى ٥٠٪.',
+              p >= 50 ? 'At 50 per cent it is a triangle, and the cut stops there.' : 'The cut is ' + Math.round(p) + ' per cent, and the square holds until 50.');
     }
     function set(x){ v = clamp(x, 0, 50); paint(); }
     drag(sh, { down: function(e, p){ set(p.f * 100); }, move: function(e, p){ set(p.f * 100); } });
@@ -312,25 +318,43 @@ piece({
 });
 
 piece({
-  id: 'shape-dots', cat: 'shape', accent: 'olive', form: 'bare',
-  ar: 'شبكة تنتبه للمؤشر', en: 'A grid that notices the pointer',
-  ar_note: 'خمس وأربعون نقطة، والقريبة من مؤشرك تُلوَّن. لا صندوق حولها ولا عنوان فوقها: النقاط هي التصميم كله.',
-  en_note: 'Forty five dots, and the ones near your pointer take the ink. No box around them and no title above: the dots are the whole design.',
-  tags: 'shape dots grid pointer hover mask',
-  keys_ar: 'لا مفاتيح هنا؛ هذا التصميم للمؤشر واللمس.',
-  keys_en: 'No keys here; this one is for the pointer and the finger.',
+  id: 'shape-dots', cat: 'shape', accent: 'plum', form: 'bare',
+  ar: 'شبكة نقاط تقول عددها وفراغها',
+  en: 'A dot field that says its count and its gap',
+  ar_note: 'الفراغ هو المتحكّم: كلّما ضاق دخل صفّ آخر، فيتغيّر العدد أمامك. السطر يقول العدد والصفوف والفراغ، وعند أضيق فراغ يقول إن الشبكة بلغت حدّها.',
+  en_note: 'The gap is the control: the tighter it gets, the more rows fit, so the count changes as you drag. The line gives the count, the rows and the gap, and at the tightest gap it says the field has hit its limit.',
+  tags: 'shape dots grid spacing count rows limit density field',
+  keys_ar: 'الأسهم تضيّق الفراغ وتوسّعه، وHome وEnd إلى الطرفين.',
+  keys_en: 'The arrows tighten or widen the gap, and Home and End go to the ends.',
   build: function(stage){
-    var el = mk('<div class="sd"><span class="sd-g" aria-hidden="true"></span><span class="sd-hi" aria-hidden="true"></span></div>');
-    var hi = q(el, '.sd-hi');
-    function move(e){
-      var r = el.getBoundingClientRect();
-      hi.style.setProperty('--x', (e.clientX - r.left) + 'px');
-      hi.style.setProperty('--y', (e.clientY - r.top) + 'px');
-      hi.setAttribute('data-on', '1');
+    var el = mk('<div class="sdc"><div class="sdc-g" tabindex="0" role="slider" aria-valuemin="2" aria-valuemax="10" aria-valuenow="6" aria-label="' + TA('الفراغ', 'Gap') + '"></div>' +
+      '<p class="sdc-n" role="status" aria-live="polite"></p></div>');
+    var g = q(el, '.sdc-g'), n = q(el, '.sdc-n');
+    var DOT = 9, BOX = 110, v = 6;
+    function paint(){
+      var cols = Math.max(2, Math.floor((BOX + v) / (DOT + v)));
+      var total = cols * cols;
+      if (g.children.length !== total){
+        var html = '';
+        for (var i = 0; i < total; i++) html += '<i></i>';
+        g.innerHTML = html;
+      }
+      g.style.gridTemplateColumns = 'repeat(' + cols + ', ' + DOT + 'px)';
+      g.style.gap = v + 'px';
+      g.setAttribute('aria-valuenow', v);
+      var tight = v <= 2;
+      say(n, (tight ? 'أضيق فراغ: ' : '') + ar(total) + ' نقطة في ' + ar(cols) + ' صفوف، والفراغ ' + ar(v) + ' بكسل' + (tight ? '، ولا يضيق أكثر.' : '.'),
+             (tight ? 'Tightest gap: ' : '') + total + ' dots in ' + cols + ' rows, ' + v + ' pixels apart' + (tight ? ', and it goes no tighter.' : '.'));
     }
-    on(el, 'pointermove', move);
-    on(el, 'pointerdown', move);
-    on(el, 'pointerleave', function(){ hi.removeAttribute('data-on'); });
+    function set(x){ v = clamp(Math.round(x), 2, 10); paint(); }
+    drag(g, { down: function(e, p){ set(2 + p.f * 8); }, move: function(e, p){ set(2 + p.f * 8); } });
+    on(g, 'keydown', function(e){
+      if (e.key === 'ArrowRight' || e.key === 'ArrowUp'){ e.preventDefault(); set(v + 1); }
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown'){ e.preventDefault(); set(v - 1); }
+      else if (e.key === 'Home'){ e.preventDefault(); set(2); }
+      else if (e.key === 'End'){ e.preventDefault(); set(10); }
+    });
+    paint();
     stage.appendChild(el);
   }
 });
@@ -349,8 +373,9 @@ piece({
         '<span class="sr-r r1"></span><span class="sr-r r2"></span><span class="sr-r r3"></span>' +
       '</div>' +
       '<div class="sr-f"><span class="sr-l">' + T('الفجوة', 'Gap') + '</span><span class="sr-n">11</span></div>' +
+      '<p class="sr-t" role="status" aria-live="polite"></p>' +
     '</div>');
-    var box = q(el, '.sr-b'), rings = qa(el, '.sr-r'), n = q(el, '.sr-n');
+    var box = q(el, '.sr-b'), rings = qa(el, '.sr-r'), n = q(el, '.sr-n'), st = q(el, '.sr-t');
     var v = 11;
     function paint(){
       rings.forEach(function(r, i){
@@ -359,8 +384,11 @@ piece({
         r.style.height = Math.max(10, d) + 'px';
         r.style.opacity = String(1 - i * 0.22);
       });
-      n.textContent = String(Math.round(v));
+      n.textContent = TA(ar(Math.round(v)), String(Math.round(v)));
       box.setAttribute('aria-valuenow', Math.round(v));
+      var inner = Math.max(10, Math.round(128 - 2 * (v * 2 + 6) * 1.35));
+      say(st, 'الفجوة ' + ar(Math.round(v)) + ' بين ثلاث حلقات، والداخلية ' + ar(inner) + ' بكسل.',
+              'A gap of ' + Math.round(v) + ' between three rings, and the inner one is ' + inner + ' pixels.');
     }
     function set(x){ v = clamp(x, 3, 20); paint(); }
     drag(box, { down: function(e, p){ set(3 + p.f * 17); }, move: function(e, p){ set(3 + p.f * 17); } });
@@ -386,11 +414,16 @@ piece({
       '<div class="so-b" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40" aria-label="' + TA('السرعة', 'Speed') + '">' +
         '<span class="so-c"></span><span class="so-o o1"></span><span class="so-o o2"></span><span class="so-o o3"></span>' +
       '</div>' +
-      '<span class="so-n">40</span>' +
+      '<span class="so-n">40</span><p class="so-t" role="status" aria-live="polite"></p>' +
     '</div>');
-    var box = q(el, '.so-b'), n = q(el, '.so-n'), orbits = qa(el, '.so-o');
+    var box = q(el, '.so-b'), n = q(el, '.so-n'), orbits = qa(el, '.so-o'), st = q(el, '.so-t');
     var v = 40, t = 0, r = K.reduce;
-    function paint(){ n.textContent = String(Math.round(v)); box.setAttribute('aria-valuenow', Math.round(v)); }
+    function paint(){
+      n.textContent = TA(ar(Math.round(v)), String(Math.round(v)));
+      box.setAttribute('aria-valuenow', Math.round(v));
+      say(st, r ? 'السرعة ' + ar(Math.round(v)) + '٪، والحركة متوقفة لأن النظام طلب تقليلها.' : 'السرعة ' + ar(Math.round(v)) + '٪ على ثلاثة مدارات، ولكل مدار سرعته.',
+              r ? 'Speed ' + Math.round(v) + ', and the orbits hold still because the system asked for less motion.' : 'Speed ' + Math.round(v) + ' across three orbits, each at its own rate.');
+    }
     function set(x){ v = clamp(x, 0, 100); paint(); }
     drag(box, { down: function(e, p){ set(p.f * 100); }, move: function(e, p){ set(p.f * 100); } });
     on(box, 'keydown', function(e){
