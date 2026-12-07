@@ -22,6 +22,8 @@
   }
   document.querySelectorAll('input[name="mode"]').forEach(function(r){ r.addEventListener('change', sync); });
 
+  var note = L.fileNote(nameEl);
+
   function pick(f){
     file = f || null;
     if (file && !(file.type === 'application/pdf' || /\.pdf$/i.test(file.name))) {
@@ -29,7 +31,7 @@
       L.status(st, 'err', t('هذا الملف ليس PDF.', 'That file is not a PDF.'));
     } else { L.status(st, '', ''); }
     out.textContent = '';
-    nameEl.textContent = file ? (file.name + ' · ' + L.bytes(file.size)) : t('لم يتم اختيار ملف', 'No file chosen');
+    note(file ? file.name + ' · ' + L.bytes(file.size) : '');
     go.disabled = !file;
   }
   input.addEventListener('change', function(){ pick(input.files && input.files[0]); });

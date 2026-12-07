@@ -11,8 +11,9 @@
   var pagesEl = document.getElementById('pages');
   var file = null;
 
+  var note = L.fileNote(nameEl);
   function show(){
-    nameEl.textContent = file ? (file.name + ' · ' + L.bytes(file.size)) : t('لم يتم اختيار ملف', 'No file chosen');
+    note(file ? file.name + ' · ' + L.bytes(file.size) : '');
     go.disabled = !file;
   }
   function pick(f){

@@ -14,13 +14,14 @@
   var file = null;
   var MAX_PAGES = 100;
 
+  var note = L.fileNote(nameEl);
   function pick(f){
     file = f || null;
     if (file && !(file.type === 'application/pdf' || /\.pdf$/i.test(file.name))) {
       file = null;
       L.status(st, 'err', t('هذا الملف ليس PDF.', 'That file is not a PDF.'));
     } else { L.status(st, '', ''); }
-    nameEl.textContent = file ? (file.name + ' · ' + L.bytes(file.size)) : t('لم يتم اختيار ملف', 'No file chosen');
+    note(file ? file.name + ' · ' + L.bytes(file.size) : '');
     go.disabled = !file;
     out.textContent = ''; prev.textContent = '';
   }

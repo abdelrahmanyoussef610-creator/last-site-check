@@ -200,13 +200,10 @@
   function pick(opts){
     var input = opts.input, drop = opts.drop, nameEl = opts.name, goEl = opts.go;
     var file = null, onFile = opts.onFile || function(){};
+    var note = L.fileNote(nameEl);
     function set(f){
       file = f || null;
-      if (nameEl){
-        nameEl.textContent = file
-          ? file.name + ' · ' + L.bytes(file.size)
-          : L.t('لم يتم اختيار ملف', 'No file chosen');
-      }
+      if (nameEl) note(file ? file.name + ' · ' + L.bytes(file.size) : '');
       if (goEl) goEl.disabled = !file;
       onFile(file);
     }

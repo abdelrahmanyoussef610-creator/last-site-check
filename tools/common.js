@@ -153,6 +153,18 @@
   }
 
   /* A file list with order controls, used by the PDF tools. */
+  /* The "no file chosen" line is bilingual markup, so keep a copy of it and put it back
+     rather than writing one language over both. The copy follows the language switch by itself. */
+  function fileNote(el){
+    if (!el) return function(){};
+    var keep = el.cloneNode(true);
+    return function(text){
+      if (text){ el.textContent = text; return; }
+      el.textContent = '';
+      for (var i = 0; i < keep.childNodes.length; i++) el.appendChild(keep.childNodes[i].cloneNode(true));
+    };
+  }
+
   function fileList(opts){
     var items = [];
     var listEl = opts.list, goEl = opts.go;
@@ -219,6 +231,6 @@
   window.LSC = {
     lang: lang, t: t, onLang: onLang, load: load, save: save, bytes: bytes,
     status: status, el: el, copy: copy, copyBtn: copyBtn, zip: zip, fileList: fileList,
-    parsePages: parsePages, localizeOptions: localizeOptions
+    parsePages: parsePages, localizeOptions: localizeOptions, fileNote: fileNote
   };
 })();

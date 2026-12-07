@@ -111,13 +111,14 @@
       L.status(st, 'err', t('تعذّر حساب البصمات. تأكد أن المتصفح يسمح بذلك على اتصال آمن.', 'Could not compute the hashes in this browser.'));
     });
   });
+  var note = L.fileNote(fname);
   fileEl.addEventListener('change', function(){
     var f = fileEl.files && fileEl.files[0];
-    fname.textContent = f ? (f.name + ' · ' + L.bytes(f.size)) : t('لم يتم اختيار ملف', 'No file chosen');
+    note(f ? f.name + ' · ' + L.bytes(f.size) : '');
   });
   document.getElementById('clearfile').addEventListener('click', function(){
     fileEl.value = '';
-    fname.textContent = t('لم يتم اختيار ملف', 'No file chosen');
+    note('');
   });
   L.onLang(render);
 })();

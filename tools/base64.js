@@ -65,9 +65,10 @@
       else L.status(st, 'err', t('هذا ليس Base64 صحيحًا. تأكد من النص وأنه كامل.', 'That is not valid Base64. Check the text and that it is complete.'));
     }
   });
+  var note = L.fileNote(fname);
   fileEl.addEventListener('change', function(){
     var f = fileEl.files && fileEl.files[0];
-    fname.textContent = f ? (f.name + ' · ' + L.bytes(f.size)) : t('لم يتم اختيار ملف', 'No file chosen');
+    note(f ? f.name + ' · ' + L.bytes(f.size) : '');
   });
   var copy = document.getElementById('copy');
   copy.addEventListener('click', function(){ L.copy(outEl.value, copy); });
