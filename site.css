@@ -406,3 +406,41 @@ html[lang="ar"] .themebtn{font-size:12.5px}
 
 .ftr-credit{grid-column:1/-1;color:var(--faint);font-size:var(--f-xs);margin:2px 0 0}
 .ftr-credit a{color:var(--dim);text-decoration:underline}
+
+/* the tick on each issue the fix pack can build */
+.chk .pick{grid-column:1/-1;justify-self:start;display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;font-weight:700;color:#dfe4f5;cursor:pointer;user-select:none;background:rgba(255,255,255,.05);border:1px solid var(--line2);border-radius:10px;padding:7px 12px;width:max-content;max-width:100%;white-space:nowrap}
+.chk .pick input{width:18px;height:18px;accent-color:#FFD54A;margin:0;flex:0 0 auto}
+.chk:has(.pickbox:checked){border-color:rgba(255,213,74,.55);box-shadow:0 0 0 1px rgba(255,213,74,.35) inset}
+.pick-manual{grid-column:1/-1;margin-top:8px;font-size:12px;font-weight:700;color:var(--faint)}
+.fixbar{position:sticky;bottom:10px;z-index:5;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:var(--u5) 0 0;padding:10px 12px;border-radius:14px;background:rgba(12,17,34,.94);border:1px solid var(--line2);box-shadow:0 18px 40px -20px rgba(0,0,0,.9)}
+.fixbar-t{font-size:13px;color:var(--body);font-weight:700}
+.fixbar-t b{color:#FFD54A;font-size:16px}
+.fixbar #fixall{margin-inline-start:auto}
+@media(max-width:520px){.fixbar{gap:8px}.fixbar .btn{flex:1 1 auto}}
+
+/* the fix page */
+.fx-top{display:flex;gap:16px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin:0 0 18px}
+.fx-top h2{margin:0 0 4px;font-size:clamp(20px,5vw,26px);font-weight:800;word-break:break-word;overflow-wrap:anywhere}
+.fx-top p{margin:0;color:var(--body);font-size:14px;line-height:1.8;max-width:62ch}
+.fx-counts{display:flex;gap:8px;flex-wrap:wrap}
+.fx-note{margin:14px 0;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--line);color:var(--body);font-size:14px;line-height:1.8}
+.fx-note.warn{background:rgba(255,199,102,.08);border-color:rgba(255,199,102,.3);color:#FFE0A8}
+.fx-card{margin:16px 0}
+.fx-card h3{font-size:var(--f-md);margin:0 0 10px}
+.fx-sub{margin:0 0 10px;color:var(--dim);font-size:13px;line-height:1.7}
+.fx-list{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.fx-list li{display:flex;gap:10px;font-size:14px;line-height:1.85;color:var(--body)}
+.fx-list.num{display:block}
+.fx-list.num li{display:list-item;margin-inline-start:22px;list-style:decimal}
+.fx-list b{color:var(--txt)}
+.fx-ok{color:var(--pass);font-weight:900;flex:0 0 auto}
+.fx-no{color:var(--dim);flex:0 0 auto}
+.fx-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 10px}
+.fx-hint{font-size:13px;color:var(--dim)}
+.fx-file{margin:14px 0;padding:0;overflow:hidden}
+.fx-fh{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+.fx-fh b{font-size:15px}
+.fx-path{display:block;font-size:11.5px;color:var(--faint);margin-top:2px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.fx-btns{display:flex;gap:8px}
+.fx-note-in{margin:0;padding:10px 16px;font-size:13px;color:var(--dim);line-height:1.7;border-bottom:1px solid var(--line)}
+.fx-code{margin:0;max-height:360px;overflow:auto;padding:14px 16px;background:#050814;color:#dfe4f5;font:12px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;tab-size:2;direction:ltr;text-align:left}
