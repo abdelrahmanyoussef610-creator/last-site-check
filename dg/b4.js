@@ -25,9 +25,10 @@ piece({
         '<circle class="mc-d" r="4"/>' +
       '</svg>' +
       '<div class="mc-r"><code class="mc-v">0.42, 0, 0.58, 1</code><button class="mc-b" type="button">' + T('أعد', 'Again') + '</button></div>' +
+      '<p class="mc-t" role="status" aria-live="polite"></p>' +
     '</div>');
     var svg = q(el, '.mc-s'), path = q(el, '.mc-c'), l1 = q(el, '.mc-l1'), l2 = q(el, '.mc-l2'),
-        dot = q(el, '.mc-d'), val = q(el, '.mc-v'), hs = qa(el, '.mc-h'), b = q(el, '.mc-b');
+        dot = q(el, '.mc-d'), val = q(el, '.mc-v'), hs = qa(el, '.mc-h'), b = q(el, '.mc-b'), st = q(el, '.mc-t');
     var p1 = {x: .42, y: 0}, p2 = {x: .58, y: 1}, which = 1, t0 = 0, playing = false;
     function X(x){ return 10 + x * 180; }
     function Y(y){ return 114 - y * 104; }
@@ -38,6 +39,13 @@ piece({
       hs[0].setAttribute('cx', X(p1.x)); hs[0].setAttribute('cy', Y(p1.y));
       hs[1].setAttribute('cx', X(p2.x)); hs[1].setAttribute('cy', Y(p2.y));
       val.textContent = p1.x.toFixed(2) + ', ' + p1.y.toFixed(2) + ', ' + p2.x.toFixed(2) + ', ' + p2.y.toFixed(2);
+      var gap = Math.round((p2.y - p1.y) * 100), flat = Math.abs(gap) < 3;
+      say(st, flat ? 'سرعة ثابتة: المقبضان على ارتفاع واحد، والمنحنى خطّ مستقيم.'
+                   : gap > 0 ? 'تبدأ بطيئة وتنتهي سريعة، والفرق ' + ar(Math.abs(gap)) + '٪.'
+                             : 'تبدأ سريعة وتنتهي بطيئة، والفرق ' + ar(Math.abs(gap)) + '٪.',
+              flat ? 'Steady speed: both handles sit at the same height, so the curve is a straight line.'
+                   : gap > 0 ? 'Starts slow and ends fast, a gap of ' + Math.abs(gap) + ' per cent.'
+                             : 'Starts fast and ends slow, a gap of ' + Math.abs(gap) + ' per cent.');
     }
     function run(){ t0 = 0; playing = true; }
     function at(px){
@@ -92,7 +100,7 @@ piece({
   keys_en: 'Space or Enter flips the state; the arrows set the gap.',
   build: function(stage){
     var el = mk('<div class="d-panel ms">' +
-      '<div class="x-hd"><span class="x-t">' + T('تتابع', 'Stagger') + '</span><span class="x-k"><span class="ms-n">40</span> ms</span></div>' +
+      '<div class="x-hd"><span class="x-t">' + T('تتابع', 'Stagger') + '</span><span class="x-k ms-n" role="status" aria-live="polite">40</span></div>' +
       '<div class="ms-g"></div>' +
       '<div class="ms-r"><input class="ms-i" type="range" min="0" max="140" step="10" value="40" aria-label="' + TA('الفارق', 'Gap') + '"><button class="ms-b" type="button" aria-pressed="true">' + T('اقلب', 'Flip') + '</button></div>' +
     '</div>');
@@ -101,7 +109,12 @@ piece({
     for (i = 0; i < 8; i++){ var s = document.createElement('i'); s.className = 'ms-b2'; s.style.height = (34 + (i % 4) * 12) + '%'; grid.appendChild(s); bars.push(s); }
     function paint(){
       var d = parseInt(inp.value, 10);
-      n.textContent = String(d);
+      say(n, slow ? 'التسلسل موقوف · معًا'
+                 : d === 0 ? 'أضيق فارق · الثمانية معًا'
+                           : ar(d) + ' ملّي · آخرها ' + ar(d * 7),
+             slow ? 'Stagger off · together'
+                  : d === 0 ? 'Tightest gap · all eight at once'
+                            : d + ' ms · last at ' + (d * 7));
       bars.forEach(function(x, k){
         x.style.transitionDelay = slow ? '0ms' : (k * d) + 'ms';
         x.style.transform = up ? 'translateY(0) scaleY(1)' : 'translateY(12px) scaleY(.55)';
@@ -116,7 +129,7 @@ piece({
 });
 
 piece({
-  id: 'motion-flip', cat: 'motion', accent: 'plum', form: 'round',
+  id: 'motion-flip', cat: 'motion', accent: 'plum', form: 'square',
   ar: 'بطاقة تنقلب', en: 'A card that turns over',
   ar_note: 'الوجهان موجودان قبل النقرة، والنقرة تدير البطاقة في العمق لا تبدّل صورة. الوجه الخلفي لا يقرأه قارئ الشاشة إلا بعد أن يصير أمامك.',
   en_note: 'Both faces exist before the tap, and the tap turns the card in depth rather than swapping an image. The back is only read by a screen reader once it faces you.',
@@ -131,14 +144,19 @@ piece({
           '<span class="mf-k" aria-hidden="true"><b>' + T('الظهر', 'Back') + '</b><i>' + T('الحالة الأخرى', 'The other side') + '</i></span>' +
         '</span>' +
       '</button>' +
+      '<p class="mf-t" role="status" aria-live="polite"></p>' +
     '</div>');
-    var b = q(el, '.mf-c'), back = q(el, '.mf-k'), flipped = false;
+    var b = q(el, '.mf-c'), back = q(el, '.mf-k'), st = q(el, '.mf-t'), flipped = false;
     on(b, 'click', function(){
       flipped = !flipped;
       b.setAttribute('aria-pressed', flipped ? 'true' : 'false');
       el.setAttribute('data-flip', flipped ? '1' : '0');
       back.setAttribute('aria-hidden', flipped ? 'false' : 'true');
+      say(st, flipped ? 'الظهر ظاهر، وقارئ الشاشة يقرأه الآن.' : 'الوجه ظاهر، والظهر مخفي عن قارئ الشاشة حتى يواجهك.',
+             flipped ? 'The back is facing you, and the reader reads it now.' : 'The front is showing, and the back stays hidden from the reader until it faces you.');
     });
+    say(st, 'الوجه ظاهر، والظهر مخفي عن قارئ الشاشة حتى يواجهك.',
+           'The front is showing, and the back stays hidden from the reader until it faces you.');
     stage.appendChild(el);
   }
 });
@@ -152,8 +170,10 @@ piece({
   keys_ar: 'حرّك المؤشر فوق المساحة، أو المس بإصبعك.',
   keys_en: 'Move the pointer across the area, or use a finger.',
   build: function(stage){
-    var el = mk('<div class="mt"><span class="mt-t">' + T('مرّر هنا', 'Move here') + '</span></div>');
-    var dots = [], i, tx = 0, ty = 0, started = false, hint = q(el, '.mt-t');
+    var el = mk('<div class="mt"><span class="mt-t">' + T('مرّر هنا', 'Move here') + '</span>' +
+      '<div class="mt-r"><input class="mt-i" type="range" min="8" max="60" step="4" value="32" aria-label="' + TA('التتبّع', 'Follow') + '"><span class="mt-n" role="status" aria-live="polite"></span></div></div>');
+    var dots = [], i, tx = 0, ty = 0, started = false, hint = q(el, '.mt-t'),
+        inp = q(el, '.mt-i'), n = q(el, '.mt-n'), follow = 0.32;
     for (i = 0; i < 9; i++){
       var d = document.createElement('i');
       d.className = 'mt-d';
@@ -168,12 +188,20 @@ piece({
     }
     on(el, 'pointermove', move);
     on(el, 'pointerdown', move);
+    function report(){
+      follow = parseInt(inp.value, 10) / 100;
+      var loose = follow >= 0.6;
+      say(n, (loose ? 'أقصى تتبّع: ' : '') + ar(9) + ' نقاط، وكل واحدة تلحق التي قبلها بسرعة ' + ar(Math.round(follow * 100)) + '٪' + (loose ? '، والنقاط تكاد تتلاصق.' : '.'),
+             (loose ? 'Widest follow: ' : '') + '9 dots, each one catching the one before at ' + Math.round(follow * 100) + ' per cent' + (loose ? ', and the dots nearly touch.' : '.'));
+    }
+    on(inp, 'input', report);
+    report();
     loop(el, function(){
       if (!started) return;
       var px = tx, py = ty;
       dots.forEach(function(o){
-        o.x = lerp(o.x, px, 0.32);
-        o.y = lerp(o.y, py, 0.32);
+        o.x = lerp(o.x, px, follow);
+        o.y = lerp(o.y, py, follow);
         o.el.style.transform = 'translate(' + (o.x - 5) + 'px,' + (o.y - 5) + 'px)';
         px = o.x; py = o.y;
       });
@@ -196,7 +224,7 @@ piece({
         '<span class="mk-img"></span>' +
         '<span class="mk-l w1"></span><span class="mk-l w2"></span><span class="mk-l w3"></span>' +
       '</div>' +
-      '<div class="mk-r"><button class="mk-go" type="button" aria-pressed="false"></button><span class="mk-s"></span></div>' +
+      '<div class="mk-r"><button class="mk-go" type="button" aria-pressed="false"></button><span class="mk-s" role="status" aria-live="polite"></span></div>' +
     '</div>');
     var b = q(el, '.mk-go'), s = q(el, '.mk-s'), box = q(el, '.mk-b'), loaded = false;
     function paint(){
@@ -206,11 +234,13 @@ piece({
         : '<span class="mk-img"></span><span class="mk-l w1"></span><span class="mk-l w2"></span><span class="mk-l w3"></span>';
       b.setAttribute('aria-pressed', loaded ? 'true' : 'false');
       say(b, loaded ? 'أعد الانتظار' : 'أوصل المحتوى', loaded ? 'Back to waiting' : 'Deliver the content');
-      say(s, loaded ? 'المحتوى وصل في مكانه.' : 'الهيكل ينتظر.', loaded ? 'The content arrived in place.' : 'The skeleton is waiting.');
+      var h = Math.round(box.getBoundingClientRect().height);
+      say(s, loaded ? 'المحتوى وصل في مكانه، والارتفاع ' + ar(h) + ' بكسل كما كان.' : 'الهيكل ينتظر، والارتفاع ' + ar(h) + ' بكسل محفوظ له.',
+             loaded ? 'The content arrived in place, and the height held at ' + h + ' pixels.' : 'The skeleton is waiting, with ' + h + ' pixels kept for it.');
     }
     on(b, 'click', function(){ loaded = !loaded; paint(); });
-    paint();
     stage.appendChild(el);
+    paint();
   }
 });
 

@@ -320,7 +320,7 @@ piece({
 piece({
   id: 'shape-dots', cat: 'shape', accent: 'plum', form: 'bare',
   ar: 'شبكة نقاط تقول عددها وفراغها',
-  en: 'A dot field that says its count and its gap',
+  en: 'A dot field that counts its own rows',
   ar_note: 'الفراغ هو المتحكّم: كلّما ضاق دخل صفّ آخر، فيتغيّر العدد أمامك. السطر يقول العدد والصفوف والفراغ، وعند أضيق فراغ يقول إن الشبكة بلغت حدّها.',
   en_note: 'The gap is the control: the tighter it gets, the more rows fit, so the count changes as you drag. The line gives the count, the rows and the gap, and at the tightest gap it says the field has hit its limit.',
   tags: 'shape dots grid spacing count rows limit density field',
