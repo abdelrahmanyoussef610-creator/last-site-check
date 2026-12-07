@@ -6,6 +6,8 @@
   var go = document.getElementById('go');
   var widthEl = document.getElementById('width');
   var file = null, info = null;
+  function setPh(){ widthEl.placeholder = t('نفس الفيديو', 'Same as video'); }
+  setPh(); L.onLang(setPh);
 
   function fail(err){
     var m = String(err && err.message || err);
