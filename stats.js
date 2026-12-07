@@ -99,6 +99,106 @@
   }
   function showErr(code){out.innerHTML='<div class="sc-err">'+esc(errMsg(code))+'</div>'}
 
+  /* The grade: a judgement on the numbers this page already has - speed, size,
+     requests, redirects, HTTPS and the certificate. It says nothing about security;
+     the check page does that. The bands read like a school report. */
+  var BANDS=[['ممتاز','Excellent'],['جيد جدًا','Very good'],['جيد','Good'],['مقبول','Acceptable'],['سيئ','Poor']];
+  var BANDKEYS=['excellent','verygood','good','acceptable','poor'];
+  function mb(v){var m=Number(v)/1048576;return m>=10?m.toFixed(0):m.toFixed(1)}
+  /* Arabic counts agree with the number: 2 dual, 3-10 plural, 11 and up singular accusative. */
+  function arDays(n){
+    n=Math.floor(n);
+    if(n===1)return 'يوم واحد';
+    if(n===2)return 'يومين';
+    return n+' '+(n<=10?'أيام':'يومًا');
+  }
+  function arHops(n){
+    n=Math.floor(n);
+    if(n===2)return 'بتحويلين';
+    return 'بـ'+n+' '+(n<=10?'تحويلات':'تحويلًا');
+  }
+  function gradeOf(d){
+    var https=!!d.https, capped=d.sizeBytesCapped===true;
+    var tls=(d.tls&&typeof d.tls==='object')?d.tls:null;
+    var st=has(d.status)?Number(d.status):null;
+    var parts=[];
+
+    var ms=Number(d.elapsedMs);
+    if(has(d.elapsedMs)&&!isNaN(ms)){
+      var tp=ms<=200?25:ms<=500?20:ms<=1000?14:ms<=2000?7:0;
+      parts.push({k:'time',p:tp,loss:25-tp,n:ms});
+    } else parts.push({k:'time',p:25,loss:0});
+
+    var b=Number(d.sizeBytes);
+    if(has(d.sizeBytes)&&!isNaN(b)){
+      var sp=b<=307200?20:b<=819200?15:b<=1572864?10:b<=3145728?5:0;
+      parts.push({k:'size',p:sp,loss:20-sp,n:b});
+    } else parts.push({k:'size',p:20,loss:0});
+
+    var rc=Number(d.requestCount);
+    if(has(d.requestCount)&&!isNaN(rc)){
+      var rp=rc<=30?20:rc<=60?15:rc<=100?9:rc<=150?4:0;
+      parts.push({k:'requests',p:rp,loss:20-rp,n:rc});
+    } else parts.push({k:'requests',p:20,loss:0});
+
+    var rd=Number(d.redirects);
+    if(has(d.redirects)&&!isNaN(rd)){
+      var dp=rd===0?5:rd===1?3:0;
+      parts.push({k:'redirects',p:dp,loss:5-dp,n:rd});
+    } else parts.push({k:'redirects',p:5,loss:0});
+
+    parts.push({k:'https',p:https?20:0,loss:https?0:20});
+
+    /* A missing certificate is unknown, not bad: it keeps half the points. */
+    var cert={k:'cert',p:5,loss:5,why:'unknown'};
+    if(tls&&has(tls.expiresAt)){
+      var exp=new Date(tls.expiresAt);
+      if(!isNaN(exp.getTime())){
+        var days=(exp.getTime()-Date.now())/86400000;
+        if(days<0)cert={k:'cert',p:0,loss:10,why:'expired'};
+        else if(days>30)cert={k:'cert',p:10,loss:0};
+        else cert={k:'cert',p:5,loss:5,why:'soon',n:days};
+      }
+    }
+    parts.push(cert);
+
+    var score=0; parts.forEach(function(x){score+=x.p});
+    if(st!==null&&st>=400)score=0;
+
+    var bi=score>=90?0:score>=80?1:score>=65?2:score>=50?3:4;
+    if(!https&&bi<3)bi=3;
+
+    var worst=null;
+    parts.forEach(function(x){if(x.loss>0&&(!worst||x.loss>worst.loss))worst=x});
+
+    var line;
+    if(st!==null&&st>=400){
+      line=T('أهم نقص: الخادم رد بحالة '+st+'.','Biggest gap: the server answered with status '+st+'.');
+    } else if(!worst){
+      line=T('لا خصم: كل عنصر مقيس في أفضل نطاق.','No deduction: every measured item is in the best band.');
+    } else if(worst.k==='time'){
+      line=T('أبطأ عنصر: زمن استجابة الخادم '+Math.round(worst.n)+' مللي ثانية.','Slowest item: server response time '+Math.round(worst.n)+' ms.');
+    } else if(worst.k==='size'){
+      line=capped
+        ?T('أثقل عنصر: حجم صفحة HTML يتجاوز '+mb(worst.n)+' ميغابايت.','Heaviest item: HTML page size above '+mb(worst.n)+' MB.')
+        :T('أثقل عنصر: حجم صفحة HTML '+mb(worst.n)+' ميغابايت.','Heaviest item: HTML page size '+mb(worst.n)+' MB.');
+    } else if(worst.k==='requests'){
+      line=T('أكبر عدد: الصفحة تطلب '+worst.n+' ملفًا.','Highest count: the page requests '+worst.n+' files.');
+    } else if(worst.k==='https'){
+      line=T('أهم نقص: الموقع لا يستخدم HTTPS.','Biggest gap: the site does not use HTTPS.');
+    } else if(worst.k==='cert'){
+      if(worst.why==='expired')line=T('أهم نقص: شهادة الموقع منتهية.','Biggest gap: the site\'s certificate has expired.');
+      else if(worst.why==='soon'){
+        line=worst.n<1
+          ?T('أهم نقص: شهادة الموقع تنتهي خلال أقل من يوم.','Biggest gap: the site\'s certificate expires in less than a day.')
+          :T('أهم نقص: شهادة الموقع تنتهي خلال '+arDays(worst.n)+'.','Biggest gap: the site\'s certificate expires in '+Math.floor(worst.n)+' days.');
+      } else line=T('أهم نقص: تعذّر التحقق من شهادة الموقع.','Biggest gap: the site\'s certificate could not be verified.');
+    } else {
+      line=T('أهم نقص: الصفحة تمر '+arHops(worst.n)+' قبل الوصول.','Biggest gap: the page goes through '+worst.n+' redirects before it arrives.');
+    }
+    return {score:Math.floor(score),band:T(BANDS[bi][0],BANDS[bi][1]),key:BANDKEYS[bi],deduct:line};
+  }
+
   function render(d){
     last=d;
     var host=hostOf(d), https=!!d.https, res=(d.resources&&typeof d.resources==='object')?d.resources:{};
@@ -113,6 +213,13 @@
        '</div>'+
        (d.finalUrl&&String(d.finalUrl).indexOf('//'+host)<0?'<p class="st-final">'+esc(T('ينتهي إلى ','Ends at '))+' '+ltr(d.finalUrl)+'</p>':'')+
        '</div>';
+
+    var g=gradeOf(d);
+    h+='<div class="st-grade" data-band="'+g.key+'"><div class="st-grade-main">'+
+       '<span class="st-grade-band">'+esc(g.band)+'</span>'+
+       '<span class="st-grade-score"><bdi dir="ltr">'+g.score+' / 100</bdi></span>'+
+       '</div><p class="st-grade-deduct">'+esc(g.deduct)+'</p></div>'+
+       '<p class="st-grade-note">'+esc(T('التقييم على السرعة وحجم الصفحة وعدد الطلبات والشهادة، وليس على الأمان. الأمان في صفحة الفحص.','This grade is about speed, page size, request count and the certificate, not security. Security is on the check page.'))+'</p>';
 
     h+='<div class="st-facts">'+
       fact(T('حجم صفحة HTML','HTML page size'),bytes(d.sizeBytes,capped),note(d,'sizeBytes'))+
