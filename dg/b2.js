@@ -1,6 +1,7 @@
 /* Toggles and sliders. */
 (function(){
 'use strict';
+function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
 var K = window.DGK, T = K.T, TA = K.TA, mk = K.mk, q = K.q, qa = K.qa, on = K.on, clamp = K.clamp,
     say = K.say, loop = K.loop, later = K.later, drag = K.drag, arrows = K.arrows;
 var P = window.DGP;
@@ -308,7 +309,7 @@ piece({
       var h = at + 12;
       n.textContent = String(h > 12 ? h - 12 : h);
       say(u, h < 12 ? 'صباحًا' : (h === 12 ? 'ظهرًا' : 'مساءً'), h < 12 ? 'AM' : (h === 12 ? 'noon' : 'PM'));
-      say(s, 'سيرنّ المنبّه في الساعة ' + h + '.', 'The alarm rings at ' + h + '.');
+      say(s, 'سيرنّ المنبّه في الساعة ' + ar(h) + '.', 'The alarm rings at ' + h + '.');
     }
     function set(v){ at = clamp(Math.round(v), 0, N - 1); paint(); }
     drag(tr, { down: function(e, p){ set(p.f * (N - 1)); }, move: function(e, p){ set(p.f * (N - 1)); } });
@@ -433,7 +434,7 @@ piece({
         ns[k].textContent = (v > 0 ? '+' : '') + v;
       });
       var b = parseInt(ins[0].value, 10), t = parseInt(ins[1].value, 10);
-      say(s, 'الجهير ' + b + ' والحاد ' + t + ' ديسيبل.', 'Bass ' + b + ' and treble ' + t + ' decibels.');
+      say(s, 'الجهير ' + ar(b) + ' والحاد ' + ar(t) + ' ديسيبل.', 'Bass ' + b + ' and treble ' + t + ' decibels.');
     }
     ins.forEach(function(i){ on(i, 'input', paint); });
     paint();
