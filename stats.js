@@ -27,7 +27,8 @@
     requestCount:['محسوبة من HTML الذي أرجعه الخادم، لا مما يحمّله المتصفح فعلًا.','counted from the HTML the server returned, not what a browser actually loads'],
     elapsedMs:['زمن استجابة الخادم حتى أول بايت من المستند، مقيسًا من حافة Cloudflare.','server response time to first byte of the document, measured from the Cloudflare edge'],
     country:['موقع حافة Cloudflare التي نفّذت الطلب، وليس موقع سيرفر الموقع.','the Cloudflare edge location that ran the lookup, not the site server location'],
-    tls:['من سجلات شفافية الشهادات العامة (crt.sh، أو Cert Spotter عند تعذّر crt.sh)، وليست من الاتصال المباشر.','from public certificate transparency logs (crt.sh, or Cert Spotter when crt.sh is down), not from the live handshake']
+    tls:['مقروءة من سجلات الشهادات العامة، لا من اتصال الزائر بالموقع؛ وحين لا يتوفر سجل تُترك الجهة والتاريخ فارغين.','from public certificate records, not from the connection the visitor makes to the site; when no record is available the issuer and the date are left empty'],
+    lastModified:['التاريخ الذي تعلنه الصفحة نفسها، ولا دليل على وقت تغيّرها فعلًا؛ فقد يذكر الخادم تاريخًا غير دقيق.','the date the page itself declares, not proof of when it really changed: a server can claim any date']
   };
   function note(d,k){
     var n=NOTES[k], worker=d&&d.notes&&typeof d.notes[k]==='string'?d.notes[k]:'';
@@ -56,6 +57,28 @@
     var left=Math.round((d.getTime()-Date.now())/86400000);
     var rel=isNaN(left)?'':(left>=0?T('بعد '+left+' يومًا','in '+left+' days'):T('انتهت منذ '+Math.abs(left)+' يومًا','expired '+Math.abs(left)+' days ago'));
     return ltr(s)+(rel?' <span class="st-fact-s">'+esc(rel)+'</span>':'');
+  }
+  /* A declared date, with how long ago it was. The row shows the claim, not a fact. */
+  function arUnit(n,one,two,few,many){n=Math.floor(n);if(n===1)return one;if(n===2)return two;return n+' '+(n<=10?few:many)}
+  function when(v){
+    if(!has(v))return NA();
+    var d=new Date(v); if(isNaN(d.getTime()))return ltr(v);
+    var s; try{s=d.toISOString().slice(0,10)}catch(e){return ltr(v)}
+    var ms=Date.now()-d.getTime(), a=Math.abs(ms), past=ms>=0, rel;
+    if(a<3600000){
+      var m=Math.max(1,Math.round(a/60000));
+      rel=past?T('قبل '+arUnit(m,'دقيقة واحدة','دقيقتين','دقائق','دقيقة'),m===1?'1 minute ago':m+' minutes ago')
+              :T('بعد '+arUnit(m,'دقيقة واحدة','دقيقتين','دقائق','دقيقة'),m===1?'in 1 minute':'in '+m+' minutes');
+    } else if(a<86400000){
+      var hh=Math.round(a/3600000);
+      rel=past?T('قبل '+arUnit(hh,'ساعة واحدة','ساعتين','ساعات','ساعة'),hh===1?'1 hour ago':hh+' hours ago')
+              :T('بعد '+arUnit(hh,'ساعة واحدة','ساعتين','ساعات','ساعة'),hh===1?'in 1 hour':'in '+hh+' hours');
+    } else {
+      var n=Math.round(a/86400000);
+      rel=past?T('قبل '+arDays(n),n===1?'1 day ago':n+' days ago')
+              :T('بعد '+arDays(n),n===1?'in 1 day':'in '+n+' days');
+    }
+    return ltr(s)+' <span class="st-fact-s">'+esc(rel)+'</span>';
   }
   function hostOf(d){
     var raw=String(d.finalUrl||d.url||'');
@@ -251,14 +274,15 @@
     var tls=(d.tls&&typeof d.tls==='object')?d.tls:null;
     h+='<h2 class="sc-sec-h">'+esc(T('السيرفر والشهادة','Server and certificate'))+'</h2><div class="st-rows">'+
        row(T('السيرفر','Server'),has(d.server)?ltr(d.server):NA())+
-       row(T('المنصة','Platform'),has(d.platform)?ltr(d.platform):(has(d.poweredBy)?ltr(d.poweredBy):NA()));
+       row(T('المنصة','Platform'),has(d.platform)?ltr(d.platform):(has(d.poweredBy)?ltr(d.poweredBy):NA()),note(d,'platform'))+
+       row(T('آخر تعديل','Last modified'),when(d.lastModified),note(d,'lastModified'))+
+       (has(d.lastModified)?row(T('مصدر التاريخ','Date source'),'<span class="st-quiet">'+esc(T('إعلان الصفحة نفسها','the page\'s own declaration'))+'</span>'):'');
     h+=row(T('جهة إصدار الشهادة','Certificate issuer'),has(tls&&tls.issuer)?ltr(tls.issuer):NA())+
        row(T('تاريخ الانتهاء','Expires on'),has(tls&&tls.expiresAt)?day(tls.expiresAt):NA());
     if(tls&&has(tls.source))h+=row(T('مصدر التاريخ','Date source'),'<span class="st-quiet" dir="ltr">'+esc(tls.source)+'</span>');
     h+='</div>';
     if(tls){
-      h+='<p class="st-note">'+esc(note(d,'tls')||T('من سجلات شفافية الشهادات العامة، وليست من الاتصال المباشر.','From public certificate transparency logs, not from the live handshake.'))+
-         (has(tls.issuer)?'':' '+esc(T('وجهة الإصدار غير متاحة لأن الفاحص لا يقرأ شهادة الاتصال.','The issuer is not available because the checker cannot read the handshake certificate.')))+'</p>';
+      h+='<p class="st-note">'+esc(note(d,'tls'))+'</p>';
     } else {
       h+='<p class="st-note">'+esc(T('لم تُرجِع الخدمة بيانات الشهادة لهذا الموقع، فلا نحكم عليها.','The service returned no certificate data for this site, so we do not judge it.'))+'</p>';
     }
