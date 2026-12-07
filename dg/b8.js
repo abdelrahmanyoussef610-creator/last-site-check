@@ -154,13 +154,16 @@ piece({
   keys_ar: 'Tab يوصلك إليه فيظهر اسمه، وEnter ينفّذ.',
   keys_en: 'Tab reaches it and reveals the name; Enter activates.',
   build: function(stage){
-    var el = mk('<div class="d-panel brv"><button class="brv-b" type="button">' +
+    var el = mk('<div class="d-panel brv"><span class="brv-w"><button class="brv-b" type="button">' +
       '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h11"/><path d="M11 8l4 4-4 4"/><path d="M20 5v14"/></svg>' +
-      '<span class="brv-t"></span></button><span class="brv-s" role="status" aria-live="polite"></span></div>');
+      '<span class="brv-t"></span></button></span><span class="brv-s" role="status" aria-live="polite"></span></div>');
     var b = q(el, '.brv-b'), t = q(el, '.brv-t'), s = q(el, '.brv-s');
     say(t, 'نزّل الملف', 'Download'); b.setAttribute('aria-label', TA('نزّل الملف', 'Download'));
     function report(isOpen){
+      el.setAttribute('data-open', isOpen ? '1' : '0');
+      var t0 = b.style.transition; b.style.transition = 'none';
       var w = Math.round(b.getBoundingClientRect().width);
+      b.style.transition = t0;
       say(s, isOpen ? 'الاسم ظاهر، والزر ' + ar(w) + ' بكسل.' : 'الأيقونة وحدها، والزر ' + ar(w) + ' بكسل.',
              isOpen ? 'The name is showing, and the button is ' + w + ' pixels.' : 'The icon alone, and the button is ' + w + ' pixels.');
     }
