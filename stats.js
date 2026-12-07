@@ -28,7 +28,8 @@
     elapsedMs:['زمن استجابة الخادم حتى أول بايت من المستند، مقيسًا من حافة Cloudflare.','server response time to first byte of the document, measured from the Cloudflare edge'],
     country:['موقع حافة Cloudflare التي نفّذت الطلب، وليس موقع سيرفر الموقع.','the Cloudflare edge location that ran the lookup, not the site server location'],
     tls:['مقروءة من سجلات الشهادات العامة، لا من اتصال الزائر بالموقع؛ وحين لا يتوفر سجل تُترك الجهة والتاريخ فارغين.','from public certificate records, not from the connection the visitor makes to the site; when no record is available the issuer and the date are left empty'],
-    lastModified:['التاريخ الذي تعلنه الصفحة نفسها، ولا دليل على وقت تغيّرها فعلًا؛ فقد يذكر الخادم تاريخًا غير دقيق.','the date the page itself declares, not proof of when it really changed: a server can claim any date']
+    lastModified:['التاريخ الذي تعلنه الصفحة نفسها، ولا دليل على وقت تغيّرها فعلًا؛ فقد يذكر الخادم تاريخًا غير دقيق.','the date the page itself declares, not proof of when it really changed: a server can claim any date'],
+    platform:['تُستنتج من عنوان الموقع وما أرجعه، وتُترك فارغة حين لا يذكر الموقع منصّته.','worked out from the site address and what the site sent back; empty when the site does not say which platform it uses']
   };
   function note(d,k){
     var n=NOTES[k], worker=d&&d.notes&&typeof d.notes[k]==='string'?d.notes[k]:'';
