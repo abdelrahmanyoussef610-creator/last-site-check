@@ -117,7 +117,7 @@ piece({
   keys_en: 'Enter deletes, then Enter on "Undo" restores the line.',
   build: function(stage){
     var el = mk('<div class="d-panel bun">' +
-      '<ul class="bun-l"><li>تقرير-آذار.pdf</li><li class="bun-x">مسودة-قديمة.pdf</li><li>صور-المعرض.zip</li></ul>' +
+      '<ul class="bun-l"><li>تقرير-مارس.pdf</li><li class="bun-x">مسودة-قديمة.pdf</li><li>صور-المعرض.zip</li></ul>' +
       '<div class="bun-bar" hidden><span class="bun-c"></span><button class="bun-u" type="button"></button></div>' +
       '<button class="bun-d" type="button"></button></div>');
     var list = q(el, '.bun-l'), bar = q(el, '.bun-bar'), cd = q(el, '.bun-c'), u = q(el, '.bun-u'),
