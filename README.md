@@ -72,6 +72,17 @@ browser against real files before it ships.
 | `tools/color` | HEX/RGB/HSL, plus contrast against white and black | none |
 | `tools/diff` | line diff, optionally ignoring spaces or case | none |
 
+`designs.html` - six interactive UI pieces with their own stylesheet (`designs.css`) and script
+(`designs.js`); no library and no outside file.
+| `tools/audio-trim` | keep part of an audio clip, MP3 or WAV out | none (browser decoder) |
+| `tools/audio-convert` | any readable audio or video into MP3 or WAV | lamejs for MP3 |
+| `tools/audio-speed` | 0.5x to 2x, pitch moves with speed | none |
+| `tools/video-audio` | the audio track of a video, as MP3 or WAV | lamejs |
+| `tools/video-trim` | keep one part, copying the stream when it can | MediaBunny |
+| `tools/video-compress` | re-encode at a lower bitrate | MediaBunny + WebCodecs |
+| `tools/video-resize` | new width, height follows the shape | MediaBunny + WebCodecs |
+| `tools/video-mute` | drop the audio track, keep the picture | MediaBunny |
+
 The heavy engines load only when a tool is first used, so a tool page costs about 8 KB until
 then: pdf-lib is 525 KB, pdf.js is 320 KB plus a 1.06 MB worker. Audio and video tools are not
 built yet; they need a media engine (ffmpeg.wasm, roughly 30 MB) and that is a product decision

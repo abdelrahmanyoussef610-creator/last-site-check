@@ -1,7 +1,7 @@
 # Vendored libraries
 
-Both are served from this site as plain files so the page keeps its `script-src 'self'`
-policy and never calls a CDN. Neither is modified.
+All of them are served from this site as plain files so the pages keep their `script-src 'self'`
+policy and never call a CDN. None is modified.
 
 ## pdf-lib 1.17.1 - MIT
 
@@ -35,3 +35,20 @@ SOFTWARE.
 `pdf.min.js` (320 KB) and `pdf.worker.min.js` (1.06 MB). Renders PDF pages onto a canvas so
 "PDF to images" can produce real images. Source: https://github.com/mozilla/pdf.js
 The full licence is in `LICENSE-pdfjs.txt`; the minified files keep their licence header.
+
+## MediaBunny 1.66.5 - MPL-2.0
+
+`mediabunny.min.mjs`, 760 KB (197 KB gzipped). Reads and writes media containers on top of the
+browser's own WebCodecs encoders and decoders: trimming, compressing, resizing and stripping
+audio from video. Loaded by dynamic import, only on the video tool pages.
+Source: https://github.com/Vanilagy/mediabunny
+License: Mozilla Public License 2.0, full text in `LICENSE-mediabunny.txt`. The file is shipped
+unmodified; if you edit it, that file's changes stay under the MPL.
+
+## lamejs 1.2.1 - LGPL-3.0
+
+`lame.min.js`, 156 KB (55 KB gzipped). The MP3 encoder used by the audio tools. Loaded only when
+someone asks for an MP3.
+Source: https://github.com/zhuker/lamejs
+License: LGPL-3.0, notes in `LICENSE-lamejs.txt`. The file is shipped unmodified and its source is
+available at the URL above, which is what the LGPL asks for when the library is not modified.

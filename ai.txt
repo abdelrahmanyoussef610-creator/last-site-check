@@ -10,3 +10,6 @@ Languages: ar, en
 Free: yes
 Login required: no
 Data stored: none
+- [Trim audio](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/audio-trim), [Convert audio](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/audio-convert), [Audio speed](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/audio-speed), [Audio from video](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/video-audio)
+- [Trim video](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/video-trim), [Compress video](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/video-compress), [Resize video](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/video-resize), [Mute video](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/video-mute)
+- [Interactive designs](https://last-site-check.pages.dev/abdelrahmanyoussef610/designs)

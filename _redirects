@@ -11,6 +11,7 @@
 /terms  /terms.html  200
 /stats  /stats.html  200
 /check  /check.html  200
+/designs  /designs.html  200
 /tools/merge  /tools/merge.html  200
 /tools/split  /tools/split.html  200
 /tools/rotate  /tools/rotate.html  200
@@ -24,3 +25,11 @@
 /tools/uuid  /tools/uuid.html  200
 /tools/color  /tools/color.html  200
 /tools/diff  /tools/diff.html  200
+/tools/audio-trim  /tools/audio-trim.html  200
+/tools/audio-convert  /tools/audio-convert.html  200
+/tools/audio-speed  /tools/audio-speed.html  200
+/tools/video-audio  /tools/video-audio.html  200
+/tools/video-trim  /tools/video-trim.html  200
+/tools/video-compress  /tools/video-compress.html  200
+/tools/video-resize  /tools/video-resize.html  200
+/tools/video-mute  /tools/video-mute.html  200
