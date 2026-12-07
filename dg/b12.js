@@ -19,7 +19,18 @@ piece({
     var t = q(el,'.ddr-t'), h = q(el,'.ddr-h'), l = q(el,'.ddr-l'), s = q(el,'.ddr-s');
     var rtl = false, w = 0, x0 = 0, p = 0, drag = false, done = false;
     say(l, 'اسحب للحذف', 'Drag to delete');
-    function paint(v){ p = Math.max(0, Math.min(100, v)); h.style.insetInlineStart = p * 0.01 * (w - h.offsetWidth) + 'px'; h.setAttribute('aria-valuenow', Math.round(p)); }
+    function paint(v){
+      p = Math.max(0, Math.min(100, v));
+      h.style.insetInlineStart = p * 0.01 * (w - h.offsetWidth) + 'px';
+      h.setAttribute('aria-valuenow', Math.round(p));
+      if (drag && !done){
+        var n = Math.round(p);
+        el.setAttribute('data-drag','1');
+        s.setAttribute('aria-live','off');
+        if (n >= 82){ el.setAttribute('data-armed','1'); say(s, 'أفلت المقبض ليُحذف، ' + ar(n) + ' من ١٠٠.', 'Release to delete: ' + n + ' of 100.'); }
+        else { el.removeAttribute('data-armed'); say(s, 'سُحب ' + ar(n) + ' من ١٠٠.', 'Dragged ' + n + ' of 100.'); }
+      }
+    }
     function finish(){
       if (done) return; done = true; el.setAttribute('data-done','1'); paint(100);
       say(l, 'حُذف', 'Deleted'); say(s, 'تم الحذف.', 'Deleted.');
@@ -27,11 +38,11 @@ piece({
     function measure(){ rtl = getComputedStyle(el).direction === 'rtl'; w = t.offsetWidth; paint(p); }
     on(h,'pointerdown',function(e){ if (done) return; measure(); drag = true; x0 = e.clientX; h.setPointerCapture(e.pointerId); });
     on(h,'pointermove',function(e){ if (!drag || done) return; var dx = (e.clientX - x0) * (rtl ? -1 : 1); paint(dx / Math.max(1, w - h.offsetWidth) * 100); });
-    on(h,'pointerup',function(){ if (!drag) return; drag = false; if (p > 82) finish(); else paint(0); });
+    on(h,'pointerup',function(){ if (!drag) return; drag = false; el.removeAttribute('data-drag'); el.removeAttribute('data-armed'); s.setAttribute('aria-live','polite');
+      if (p > 82) finish(); else { paint(0); say(s, 'عاد المقبض إلى أوله، ولم يُحذف شيء.', 'The handle went back to the start, and nothing was deleted.'); } });
     on(h,'keydown',function(e){
       if (done) return;
-      if (e.key === 'Enter' || e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); measure(); paint(p + 25); if (p >= 100) finish(); }
-      if (e.key === ' ') { e.preventDefault(); finish(); }
+      if (e.key === 'Enter' || e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); measure(); paint(p + 25); if (p >= 100) finish(); else say(s, 'المقبض عند ' + ar(Math.round(p)) + ' من ١٠٠.', 'The handle is at ' + Math.round(p) + ' of 100.'); }      if (e.key === ' ') { e.preventDefault(); finish(); }
     });
     measure(); setTimeout(measure, 60);
     stage.appendChild(el);

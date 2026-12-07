@@ -119,16 +119,33 @@ piece({
   keys_ar: 'Enter لا يفعل شيئًا، والتركيز يظهر السبب.',
   keys_en: 'Enter does nothing, and focus reveals the reason.',
   build: function(stage){
-    var el = mk('<div class="dlk"><button class="dlk-b" type="button" aria-disabled="true" tabindex="0"><span class="dlk-t"></span></button><p class="dlk-r"></p></div>');
-    var b = q(el,'.dlk-b'), t = q(el,'.dlk-t'), r = q(el,'.dlk-r');
+    var el = mk('<div class="dlk">' +
+      '<input class="dlk-i" type="text" autocomplete="off" aria-label="' + TA('العنوان', 'Address') + '" placeholder="' + TA('العنوان', 'Address') + '">' +
+      '<button class="dlk-b" type="button" aria-disabled="true" tabindex="0"><span class="dlk-t"></span></button>' +
+      '<p class="dlk-r" role="status" aria-live="polite"></p></div>');
+    var b = q(el,'.dlk-b'), t = q(el,'.dlk-t'), r = q(el,'.dlk-r'), inp = q(el,'.dlk-i');
+    var NEED = 6, done = 0;
     say(t, 'أكمل الشراء', 'Complete the purchase');
-    say(r, 'املأ العنوان أولًا.', 'Fill in the address first.');
-    on(b,'click',function(e){ e.preventDefault(); el.setAttribute('data-shake','1'); later(function(){ el.removeAttribute('data-shake'); }, 400); });
+    function paint(){
+      var n = inp.value.trim().length, ok = n >= NEED;
+      b.setAttribute('aria-disabled', ok ? 'false' : 'true');
+      el.setAttribute('data-ok', ok ? '1' : '0');
+      say(r, ok ? 'العنوان جاهز (' + ar(n) + ' حرفًا)، والزر يعمل الآن.' : 'العنوان ' + ar(n) + ' من ' + ar(NEED) + ' أحرف، والزر معطّل حتى يكتمل.',
+             ok ? 'The address is set (' + n + ' characters), and the button works now.' : 'The address has ' + n + ' of ' + NEED + ' characters, so the button stays off.');
+    }
+    on(inp,'input', function(){ el.setAttribute('data-r','1'); paint(); });
+    on(b,'click',function(e){
+      if (inp.value.trim().length < NEED){ e.preventDefault(); el.setAttribute('data-shake','1'); later(function(){ el.removeAttribute('data-shake'); }, 400); paint(); return; }
+      done++;
+      say(t, done === 1 ? 'تم الشراء' : 'تم الشراء · ' + ar(done), done === 1 ? 'Order placed' : 'Order placed · ' + done);
+      say(r, 'تم الطلب بعنوان من ' + ar(inp.value.trim().length) + ' أحرف.', 'Ordered to an address of ' + inp.value.trim().length + ' characters.');
+    });
     on(b,'focus',function(){ el.setAttribute('data-r','1'); });
-    on(b,'blur',function(){ el.removeAttribute('data-r'); });
+    on(b,'blur',function(){ if (!inp.value) el.removeAttribute('data-r'); });
     on(el,'pointerenter',function(){ el.setAttribute('data-r','1'); });
-    on(el,'pointerleave',function(){ el.removeAttribute('data-r'); });
+    on(el,'pointerleave',function(){ if (!inp.value) el.removeAttribute('data-r'); });
     stage.appendChild(el);
+    paint();
   }
 });
 
