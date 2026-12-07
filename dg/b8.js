@@ -7,6 +7,7 @@ var mk = window.DGK.mk, q = window.DGK.q, on = window.DGK.on, say = window.DGK.s
     later = window.DGK.later, TA = window.DGK.TA, T = window.DGK.T;
 var P = window.DGP;
 function piece(o){ P.push(o); }
+function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
 
 piece({
   id: 'btn-copy', cat: 'btn', accent: 'teal', form: 'pill',
@@ -56,13 +57,16 @@ piece({
       '<span class="bmg-s" role="status" aria-live="polite"></span></div>');
     var b = q(el, '.bmg-b'), s = q(el, '.bmg-s'), n = 0;
     on(el, 'pointermove', function(e){
-      if (window.DGK.reduce()) return;
+      if (!isFinite(e.clientX)) return;
+      if (window.DGK.reduce){ say(s, 'الحركة موقوفة بناءً على طلب النظام، والزر ثابت.', 'Motion is off at the system request, so the button stays put.'); return; }
       var r = b.getBoundingClientRect();
       var dx = (e.clientX - (r.left + r.width / 2)) / r.width;
       var dy = (e.clientY - (r.top + r.height / 2)) / r.height;
       b.style.transform = 'translate(' + (dx * 14).toFixed(1) + 'px,' + (dy * 10).toFixed(1) + 'px)';
+      var px = Math.round(Math.min(7, Math.abs(dx * 14)));
+      say(s, 'انزاح ' + ar(px) + ' من ' + ar(7) + ' بكسل.', 'Moved ' + px + ' of 7 pixels.');
     });
-    on(el, 'pointerleave', function(){ b.style.transform = ''; });
+    on(el, 'pointerleave', function(){ b.style.transform = ''; say(s, 'رجع إلى مكانه، والحدّ ' + ar(7) + ' بكسل.', 'Back in place; the cap is 7 pixels.'); });
     on(b, 'click', function(){ n++; say(s, 'ضغطة ' + n, n + (n === 1 ? ' press' : ' presses')); });
     stage.appendChild(el);
   }
@@ -155,8 +159,18 @@ piece({
       '<span class="brv-t"></span></button><span class="brv-s" role="status" aria-live="polite"></span></div>');
     var b = q(el, '.brv-b'), t = q(el, '.brv-t'), s = q(el, '.brv-s');
     say(t, 'نزّل الملف', 'Download'); b.setAttribute('aria-label', TA('نزّل الملف', 'Download'));
+    function report(isOpen){
+      var w = Math.round(b.getBoundingClientRect().width);
+      say(s, isOpen ? 'الاسم ظاهر، والزر ' + ar(w) + ' بكسل.' : 'الأيقونة وحدها، والزر ' + ar(w) + ' بكسل.',
+             isOpen ? 'The name is showing, and the button is ' + w + ' pixels.' : 'The icon alone, and the button is ' + w + ' pixels.');
+    }
+    on(b, 'pointerenter', function(){ report(true); });
+    on(b, 'focus', function(){ report(true); });
+    on(b, 'pointerleave', function(){ report(false); });
+    on(b, 'blur', function(){ report(false); });
     on(b, 'click', function(){ say(s, 'بدأ التنزيل.', 'Download started.'); });
     stage.appendChild(el);
+    report(false);
   }
 });
 

@@ -207,6 +207,12 @@ piece({
       });
     });
     stage.appendChild(el);
+    var w0 = el.clientWidth || 300, h0 = el.clientHeight || 152;
+    dots.forEach(function(o, k){
+      o.x = 18 + k * (w0 - 36) / 8;
+      o.y = h0 * 0.40 + Math.sin(k * 0.55) * 16;
+      o.el.style.transform = 'translate(' + (o.x - 5) + 'px,' + (o.y - 5) + 'px)';
+    });
   }
 });
 
