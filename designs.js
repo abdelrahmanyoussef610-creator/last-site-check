@@ -14,18 +14,31 @@ var MOUNT_ALL = /[?&]mount=all/.test(location.search);
 var MAXMOUNT = MOUNT_ALL ? 999 : 34, cards = [], byId = {}, mounted = [], queue = [], draining = false, cat = 'all';
 
 /* ---- saved pieces, and the copy choice ---------------------------------- */
-var SKEY = 'dg-saved', CKEY = 'dg-copy-mode';
+var SKEY = 'dg-saved', CKEY = 'dg-copy-mode', shownN = 0;
 function readList(k){ try { var v = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(v) ? v : []; } catch(e){ return []; } }
 var SAVED = readList(SKEY), copyMode = 'link';
 try { var cm = localStorage.getItem(CKEY); if (cm === 'code' || cm === 'link') copyMode = cm; } catch(e){}
 function isSaved(id){ return SAVED.indexOf(id) > -1; }
 function persistSaved(){ try { localStorage.setItem(SKEY, JSON.stringify(SAVED)); } catch(e){} }
-function savedCount(){ var b = chips.querySelector('.dg-chip-saved b'); if (b) b.textContent = String(SAVED.length); }
+function num(n){
+  var s = String(n);
+  return K.lang() === 'en' ? s : s.replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; });
+}
+function numEl(el, n){
+  el.textContent = num(n);
+  if (K.lang() === 'en') el.removeAttribute('data-num'); else el.setAttribute('data-num', '1');
+}
+function saveLabel(on){
+  var en = K.lang() === 'en';
+  if (en) return on ? 'Saved, press to remove' : 'Save this piece';
+  return on ? 'محفوظة، اضغط للإزالة' : 'احفظ هذا التصميم';
+}
+function savedCount(){ var b = chips.querySelector('.dg-chip-saved b'); if (b){ b.setAttribute('data-n', String(SAVED.length)); numEl(b, SAVED.length); } }
 function markCard(card){
   var id = card.getAttribute('data-id'), on = isSaved(id);
   card.setAttribute('data-saved', on ? '1' : '0');
   var b = card.querySelector('.dg-save');
-  if (b) b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  if (b){ b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.setAttribute('aria-label', saveLabel(on)); }
   var f = card.querySelector('.dg-sflag');
   if (f) f.innerHTML = on ? K.T('محفوظة', 'Saved') : '';
 }
@@ -56,12 +69,12 @@ ALL.forEach(function(p, n){
   var card = K.mk('<article class="dg-card" data-id="' + p.id + '" data-cat="' + p.cat + '" data-s="' + (c[3] || 'ink') + '" data-a="' + (p.accent || 'graphite') + '" data-f="' + (p.form || 'frame') + '">' +
     '<div class="dg-stage"><span class="dg-hold" aria-hidden="true"></span></div>' +
     '<div class="dg-tools">' +
-      '<button class="dg-tb dg-save" type="button" aria-pressed="false" aria-label="' + K.TA('احفظ هذا التصميم', 'Save this piece') + '">' +
+      '<button class="dg-tb dg-save" type="button" aria-pressed="false" data-la="save">' +
         '<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M7 4.6h10v15l-5-3.6-5 3.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>' +
       '</button>' +
       '<span class="dg-cw">' +
-        '<button class="dg-tb dg-copy" type="button" aria-label="' + K.TA('انسخ', 'Copy') + '"><span class="dg-cl"></span></button>' +
-        '<button class="dg-tb dg-chev" type="button" aria-expanded="false" aria-haspopup="menu" aria-label="' + K.TA('خيارات النسخ', 'Copy options') + '">' +
+        '<button class="dg-tb dg-copy" type="button" data-la="copy"><span class="dg-cl"></span></button>' +
+        '<button class="dg-tb dg-chev" type="button" aria-expanded="false" aria-haspopup="menu" data-la="chev">' +
           '<svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
         '</button>' +
         '<span class="dg-menu" role="menu" hidden>' +
@@ -99,14 +112,14 @@ if (MOUNT_ALL) cards.forEach(function(c){ c.classList.add('is-live'); mount(c); 
   var counts = {};
   ALL.forEach(function(p){ counts[p.cat] = (counts[p.cat] || 0) + 1; });
   var html = '<button class="dg-chip" type="button" data-cat="all" aria-pressed="true">' +
-             K.T('الكل', 'All') + '<b>' + ALL.length + '</b></button>';
+             K.T('الكل', 'All') + '<b data-n="' + ALL.length + '"' + (K.lang() === 'en' ? '' : ' data-num="1"') + '>' + num(ALL.length) + '</b></button>';
   CATS.forEach(function(c){
     if (!counts[c[0]]) return;
     html += '<button class="dg-chip" type="button" data-cat="' + c[0] + '" aria-pressed="false">' +
-            K.T(c[1], c[2]) + '<b>' + counts[c[0]] + '</b></button>';
+            K.T(c[1], c[2]) + '<b data-n="' + counts[c[0]] + '"' + (K.lang() === 'en' ? '' : ' data-num="1"') + '>' + num(counts[c[0]]) + '</b></button>';
   });
   html += '<button class="dg-chip dg-chip-saved" type="button" data-cat="__saved" aria-pressed="false">' +
-          K.T('محفوظة', 'Saved') + '<b>' + SAVED.length + '</b></button>';
+          K.T('محفوظة', 'Saved') + '<b data-n="' + SAVED.length + '"' + (K.lang() === 'en' ? '' : ' data-num="1"') + '>' + num(SAVED.length) + '</b></button>';
   chips.innerHTML = html;
   chips.addEventListener('click', function(e){
     var b = e.target.closest ? e.target.closest('.dg-chip') : null;
@@ -238,7 +251,9 @@ function apply(){
     c.hidden = !ok;
     if (ok) shown++;
   }
-  countEl.textContent = shown + ' / ' + cards.length;
+  shownN = shown;
+  countEl.textContent = num(shown) + ' / ' + num(cards.length);
+  if (K.lang() === 'en') countEl.removeAttribute('data-num'); else countEl.setAttribute('data-num', '1');
   emptyEl.hidden = shown > 0;
   if (shown === 0 && cat === '__saved'){
     emptyEl.innerHTML = K.T('لا شيء محفوظ بعد. احفظ تصميمًا بالعلامة في زاويته.', 'Nothing saved yet. Save a piece with the bookmark in its corner.');
@@ -386,6 +401,17 @@ function localize(){
   }
   if (search) search.placeholder = en ? search.getAttribute('data-ph-en') : search.getAttribute('data-ph-ar');
   countEl.setAttribute('aria-label', en ? 'shown out of total' : 'المعروض من الإجمالي');
+  var tb = grid.querySelectorAll('.dg-tb[data-la]');
+  for (var j = 0; j < tb.length; j++){
+    var k = tb[j].getAttribute('data-la'), card2 = tb[j].closest('.dg-card');
+    var on2 = card2 ? isSaved(card2.getAttribute('data-id')) : false;
+    tb[j].setAttribute('aria-label', k === 'save' ? saveLabel(on2) : k === 'copy' ? (en ? 'Copy' : 'انسخ') : (en ? 'Copy options' : 'خيارات النسخ'));
+  }
+  savedCount();
+  var cb = chips.querySelectorAll('.dg-chip b[data-n]');
+  for (var m2 = 0; m2 < cb.length; m2++) numEl(cb[m2], +cb[m2].getAttribute('data-n') || 0);
+  countEl.textContent = num(shownN) + ' / ' + num(cards.length);
+  if (en) countEl.removeAttribute('data-num'); else countEl.setAttribute('data-num', '1');
 }
 try {
   new MutationObserver(function(){ localize(); })

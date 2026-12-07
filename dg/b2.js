@@ -224,56 +224,36 @@ piece({
 
 /* --- sliders ------------------------------------------------------------ */
 piece({
-  id: 'range-trim', cat: 'range', accent: 'teal', form: 'frame',
-  ar: 'شريط بنهايتين', en: 'A slider with two ends',
-  ar_note: 'المقبضان لا يتقاطعان: بينهما ثمانية على الأقل، فإن جررت أحدهما نحو الآخر توقّف عنده. الشريط الملوّن هو ما اخترته، لا ما تركته.',
-  en_note: 'The two handles cannot cross: eight points stay between them, so dragging one into the other stops it there. The coloured bar is what you chose, not what you left.',
-  tags: 'range slider dual handle min max trim filter',
-  keys_ar: 'كل مقبض يعمل بالسهمين، وHome وEnd يذهبان إلى الطرف.',
-  keys_en: 'Each handle takes the arrows; Home and End go to the ends.',
+  id: 'range-kept', cat: 'range', accent: 'vermilion', form: 'frame',
+  ar: 'شريط بنهايتين يقول ما أبقيت وما رميت',
+  en: 'A two-ended slider that says what you kept and what you dropped',
+  ar_note: 'الشريط يختار مدّة من شهر: النهايتان تحرّكان البداية والنهاية، والسطر تحته يقول ما أُبقي بالليالي وما خرج، لا الأرقام وحدها.',
+  en_note: 'The slider picks a span of a month: the two ends move the start and the finish, and the line under it says what was kept in nights and what fell outside, not just the two numbers.',
+  tags: 'range two handles span nights kept dropped start end',
+  keys_ar: 'الأسهم تحرّك المقبض المختار، وTab ينقل بين المقبضين.',
+  keys_en: 'The arrows move the focused handle, and Tab moves between them.',
   build: function(stage){
-    var el = mk('<div class="d-panel rt">' +
-      '<div class="x-hd"><span class="x-t">' + T('نطاق الميزانية', 'Budget range') + '</span><span class="x-k">' + T('فارق ٨', 'gap 8') + '</span></div>' +
-      '<div class="rt-tr">' +
-        '<span class="rt-bg" aria-hidden="true"></span><span class="rt-fill" aria-hidden="true"></span>' +
-        '<button class="rt-h" type="button" role="slider" data-h="0" aria-label="' + TA('الحد الأدنى', 'Lower bound') + '"></button>' +
-        '<button class="rt-h" type="button" role="slider" data-h="1" aria-label="' + TA('الحد الأعلى', 'Upper bound') + '"></button>' +
-      '</div>' +
-      '<div class="rt-l"><span class="rt-v0 x-n"></span><span class="rt-d">' + T('إلى', 'to') + '</span><span class="rt-v1 x-n"></span></div>' +
-    '</div>');
-    var tr = q(el, '.rt-tr'), fill = q(el, '.rt-fill'), hs = qa(el, '.rt-h'), v0 = q(el, '.rt-v0'), v1 = q(el, '.rt-v1');
-    var a = 20, b = 78, GAP = 8, which = 0;
+    var DAYS = 30, a = 8, b = 19;
+    var el = mk('<div class="d-panel rkp"><div class="x-hd"><span class="x-t">' + T('المدّة', 'The span') + '</span><span class="x-k rkp-k" dir="ltr"></span></div>' +
+      '<div class="rkp-w"><span class="rkp-f"></span>' +
+      '<input class="rkp-a" type="range" min="1" max="30" step="1" value="8" aria-label="' + TA('البداية', 'Start') + '">' +
+      '<input class="rkp-b" type="range" min="1" max="30" step="1" value="19" aria-label="' + TA('النهاية', 'End') + '"></div>' +
+      '<p class="rkp-s" role="status" aria-live="polite"></p></div>');
+    var ia = q(el, '.rkp-a'), ib = q(el, '.rkp-b'), f = q(el, '.rkp-f'), k = q(el, '.rkp-k'), s = q(el, '.rkp-s');
     function paint(){
-      hs[0].style.insetInlineStart = a + '%';
-      hs[1].style.insetInlineStart = b + '%';
-      fill.style.insetInlineStart = a + '%';
-      fill.style.width = (b - a) + '%';
-      v0.textContent = String(a);
-      v1.textContent = String(b);
-      hs[0].setAttribute('aria-valuenow', a); hs[0].setAttribute('aria-valuemin', 0); hs[0].setAttribute('aria-valuemax', b - GAP);
-      hs[1].setAttribute('aria-valuenow', b); hs[1].setAttribute('aria-valuemin', a + GAP); hs[1].setAttribute('aria-valuemax', 100);
+      a = Math.min(parseInt(ia.value, 10), parseInt(ib.value, 10) - 1);
+      b = Math.max(parseInt(ib.value, 10), a + 1);
+      ia.value = String(a); ib.value = String(b);
+      var nights = b - a, out = DAYS - nights;
+      f.style.insetInlineStart = ((a - 1) / DAYS * 100) + '%';
+      f.style.insetInlineEnd = ((DAYS - b) / DAYS * 100) + '%';
+      k.textContent = TA(ar(a) + '–' + ar(b), a + '–' + b);
+      el.setAttribute('data-nights', String(nights));
+      say(s, 'أبقيت ' + ar(nights) + ' ليلة، وخرج ' + ar(out) + '.', 'Kept ' + nights + (nights === 1 ? ' night' : ' nights') + ', and ' + out + ' fell outside.');
+      ia.setAttribute('aria-valuetext', TA('البداية ' + ar(a), 'Start ' + a));
+      ib.setAttribute('aria-valuetext', TA('النهاية ' + ar(b), 'End ' + b));
     }
-    function put(h, n){
-      n = Math.round(clamp(n, 0, 100));
-      if (h === 0) a = clamp(n, 0, b - GAP); else b = clamp(n, a + GAP, 100);
-      paint();
-    }
-    drag(tr, {
-      down: function(e, p){
-        which = Math.abs(p.f * 100 - a) <= Math.abs(p.f * 100 - b) ? 0 : 1;
-        put(which, p.f * 100);
-      },
-      move: function(e, p){ put(which, p.f * 100); }
-    });
-    hs.forEach(function(h, i){
-      on(h, 'keydown', function(e){
-        var step = e.shiftKey ? 10 : 1;
-        if (e.key === 'ArrowLeft' || e.key === 'ArrowDown'){ e.preventDefault(); put(i, (i ? b : a) - step); }
-        else if (e.key === 'ArrowRight' || e.key === 'ArrowUp'){ e.preventDefault(); put(i, (i ? b : a) + step); }
-        else if (e.key === 'Home'){ e.preventDefault(); put(i, i ? a + GAP : 0); }
-        else if (e.key === 'End'){ e.preventDefault(); put(i, i ? 100 : b - GAP); }
-      });
-    });
+    on(ia, 'input', paint); on(ib, 'input', paint);
     paint();
     stage.appendChild(el);
   }
@@ -362,39 +342,37 @@ piece({
 });
 
 piece({
-  id: 'range-bank', cat: 'range', accent: 'rose', form: 'pill',
-  ar: 'مستوى يُسحب عليه', en: 'A level you drag across',
-  ar_note: 'لا مقبض واحد بل أربعة عشر عمودًا: تمرّ بإصبعك عليها فتُضيء بالعدد الذي توقفت عنده. أسرع من مقبض حين تريد قيمة تقريبية.',
-  en_note: 'Not one handle but fourteen bars: run your finger across and they light up to where you stopped. Faster than a handle when you want a rough value.',
-  tags: 'level meter bars volume drag bank',
-  keys_ar: 'السهمان يزيدان وينقصان عمودًا.',
-  keys_en: 'The arrows move one bar.',
+  id: 'range-mixer', cat: 'range', accent: 'olive', form: 'pill',
+  ar: 'شريط يعرض أربع قنوات ويقول أيّها اخترت',
+  en: 'A slider that reads four channels and says which one you took',
+  ar_note: 'أربع قنوات، والاختيار يقع على واحدة منها لا بينها، والسطر يقول القناة وقيمتها ومتوسط الأربع، فيُقرأ الاختيار مقابل غيره لا وحده.',
+  en_note: 'Four channels, and the choice lands on one of them rather than between them, and the line gives the channel, its value and the average of all four, so the pick is read against the others.',
+  tags: 'range channels mixer levels average pick group',
+  keys_ar: 'الأسهم تنتقل بين القنوات، وHome وEnd إلى الطرفين.',
+  keys_en: 'The arrows move between the channels; Home and End go to the ends.',
   build: function(stage){
-    var N = 14;
-    var el = mk('<div class="d-panel rb">' +
-      '<span class="rb-l">' + T('مستوى', 'Level') + '</span>' +
-      '<div class="rb-b" tabindex="0" role="slider" aria-valuemin="1" aria-valuemax="14" aria-valuenow="9"></div>' +
-      '<span class="rb-n">9</span>' +
-    '</div>');
-    var box = q(el, '.rb-b'), n = q(el, '.rb-n'), bars = [], v = 9;
-    for (var i = 0; i < N; i++){
-      var b = document.createElement('i');
-      b.className = 'rb-i';
-      b.style.height = (34 + i * 4) + '%';
-      box.appendChild(b); bars.push(b);
-    }
-    function paint(){
-      bars.forEach(function(b, i){ b.setAttribute('data-on', i < v ? '1' : '0'); });
-      n.textContent = String(v);
-      box.setAttribute('aria-valuenow', v);
-      box.setAttribute('aria-valuetext', v + ' / ' + N);
-    }
-    function set(p){ v = clamp(Math.round(p * N), 1, N); paint(); }
-    drag(box, { down: function(e, p){ set(p.f); }, move: function(e, p){ set(p.f); } });
-    on(box, 'keydown', function(e){
-      if (e.key === 'ArrowLeft' || e.key === 'ArrowDown'){ e.preventDefault(); v = clamp(v - 1, 1, N); paint(); }
-      else if (e.key === 'ArrowRight' || e.key === 'ArrowUp'){ e.preventDefault(); v = clamp(v + 1, 1, N); paint(); }
+    var V = [62, 48, 74, 35], at = 0;
+    var el = mk('<div class="rmx"><div class="rmx-c" role="group" aria-label="' + TA('القنوات', 'Channels') + '"></div>' +
+      '<div class="rmx-h"><b class="rmx-v" dir="ltr"></b><span class="rmx-u">' + T('القناة', 'Channel') + ' <i class="rmx-i" dir="ltr"></i></span></div>' +
+      '<input class="rmx-r" type="range" min="0" max="3" step="1" value="0" aria-label="' + TA('اختر قناة', 'Pick a channel') + '">' +
+      '<p class="rmx-s" role="status" aria-live="polite"></p></div>');
+    var c = q(el, '.rmx-c'), v = q(el, '.rmx-v'), ix = q(el, '.rmx-i'), r = q(el, '.rmx-r'), s = q(el, '.rmx-s');
+    var bars = V.map(function(val, i){
+      var b = mk('<span class="rmx-b" data-on="' + (i === at ? '1' : '0') + '"><i style="height:' + val + '%"></i><b>' + T(ar(i + 1), String(i + 1)) + '</b></span>');
+      c.appendChild(b); return b;
     });
+    function paint(){
+      at = parseInt(r.value, 10);
+      bars.forEach(function(b, i){ b.setAttribute('data-on', i === at ? '1' : '0'); });
+      var avg = Math.round(V.reduce(function(x, y){ return x + y; }, 0) / V.length);
+      v.textContent = TA(ar(V[at]), String(V[at]));
+      ix.textContent = TA(ar(at + 1), String(at + 1));
+      el.setAttribute('data-at', String(at));
+      say(s, 'القناة ' + ar(at + 1) + ' عند ' + ar(V[at]) + '، والمتوسط ' + ar(avg) + '.', 'Channel ' + (at + 1) + ' at ' + V[at] + ', the average ' + avg + '.');
+      r.setAttribute('aria-valuetext', TA('القناة ' + ar(at + 1) + '، ' + ar(V[at]), 'Channel ' + (at + 1) + ', ' + V[at]));
+    }
+    on(r, 'input', paint);
+    bars.forEach(function(b, i){ on(b, 'click', function(){ r.value = String(i); paint(); }); });
     paint();
     stage.appendChild(el);
   }

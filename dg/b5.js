@@ -215,51 +215,52 @@ piece({
 });
 
 piece({
-  id: 'overlay-sheet', cat: 'overlay', accent: 'vermilion', form: 'frame',
-  ar: 'لوح يُسحب من الأسفل', en: 'A sheet you drag up',
-  ar_note: 'اللوح يقف على ثلاث وقفات لا في أي مكان، ويرتدّ إلى أقربها إذا تركته بينها. الورقة تحته تبقى مرئية، فتعرف أنك لم تغادر الصفحة.',
-  en_note: 'The sheet stops at three places rather than anywhere, and settles to the nearest when you let go between them. The page underneath stays visible, so you know you have not left it.',
-  tags: 'overlay sheet bottom drawer drag snap',
-  keys_ar: 'السهمان لأعلى وأسفل ينقلان اللوح بين الوقفات.',
-  keys_en: 'Up and down arrows move the sheet between stops.',
+  id: 'overlay-snap', cat: 'overlay', accent: 'teal', form: 'frame',
+  ar: 'لوح يُسحب ويقول عند أي ارتفاع استقرّ',
+  en: 'A sheet you drag that says where it settled',
+  ar_note: 'اللوح ثلاث وقفات: نظرة عند الثلث، نصف عند الثلثين، وكامل. السحب يختار أقرب وقفة، والعنوان يقول النسبة وما تعنيه، والزرّ يفتحه ويغلقه.',
+  en_note: 'The sheet has three stops: a peek at a third, a half at two thirds, and full. Dragging picks the nearest stop, the header gives the height and what it means, and the button opens and closes it.',
+  tags: 'overlay sheet drawer drag snap height stops peek half full',
+  keys_ar: 'الأسهم ترفع اللوح وتخفضه وقفة وقفة، وEnter يفتحه ويغلقه.',
+  keys_en: 'The arrows move the sheet a stop at a time, and Enter opens and closes it.',
   build: function(stage){
-    var el = mk('<div class="d-panel os2">' +
-      '<div class="os2-p"><span></span><span></span><span></span></div>' +
-      '<div class="os2-s" style="--y:100%">' +
-        '<button class="os2-h" type="button" aria-label="' + TA('اسحب اللوح', 'Drag the sheet') + '"><i></i></button>' +
-        '<p class="os2-t">' + T('لوح من الأسفل', 'A sheet from below') + '</p>' +
-        '<p class="os2-d">' + T('اسحبه لأعلى، أو استعمل السهمين.', 'Drag it up, or use the arrow keys.') + '</p>' +
-      '</div>' +
-    '</div>');
-    var sh = q(el, '.os2-s'), h = q(el, '.os2-h');
-    var stops = [100, 44, 6], at = 0, startY = 0, startAt = 0, cur = 100;
-    function paint(){
-      sh.style.setProperty('--y', stops[at] + '%');
-      sh.setAttribute('data-at', String(at));
-      h.setAttribute('aria-valuenow', String(100 - stops[at]));
+    var STOPS = [0, 34, 68, 100], at = 1;
+    var el = mk('<div class="osh"><div class="osh-s" data-at="1"><b class="osh-g" aria-hidden="true"></b>' +
+      '<span class="osh-t">' + T('التفاصيل', 'Details') + '</span></div>' +
+      '<div class="osh-r"><button class="osh-b" type="button" aria-expanded="true"></button>' +
+      '<span class="osh-v" dir="ltr"></span></div>' +
+      '<p class="osh-m" role="status" aria-live="polite"></p></div>');
+    var sh = q(el, '.osh-s'), b = q(el, '.osh-b'), v = q(el, '.osh-v'), m = q(el, '.osh-m');
+    function name(p){
+      if (!p) return ['مغلق', 'Closed', 'closed'];
+      if (p <= 40) return ['نظرة', 'A peek', 'peek'];
+      if (p <= 75) return ['نصف', 'Half', 'half'];
+      return ['كامل', 'Full', 'full'];
     }
-    function go(i){ at = clamp(i, 0, 2); paint(); }
-    on(h, 'pointerdown', function(e){
-      startY = e.clientY; startAt = at;
-      try { h.setPointerCapture(e.pointerId); } catch(err){}
-      h.setAttribute('data-grab', '1');
-      e.preventDefault();
-    });
-    on(h, 'pointermove', function(e){
-      if (h.getAttribute('data-grab') !== '1') return;
-      var box = el.getBoundingClientRect();
-      cur = clamp(stops[startAt] + ((e.clientY - startY) / box.height) * 100, 6, 100);
-      sh.style.setProperty('--y', cur + '%');
-    });
-    on(h, 'pointerup', function(){
-      h.removeAttribute('data-grab');
-      var best = 0;
-      stops.forEach(function(s2, i){ if (Math.abs(s2 - cur) < Math.abs(stops[best] - cur)) best = i; });
-      go(best);
-    });
-    on(el, 'keydown', function(e){
-      if (e.key === 'ArrowUp'){ e.preventDefault(); go(at + 1); }
-      else if (e.key === 'ArrowDown'){ e.preventDefault(); go(at - 1); }
+    function paint(){
+      var p = STOPS[at], nm = name(p);
+      sh.style.height = (p ? p : 0) + '%';
+      sh.setAttribute('data-at', String(at));
+      sh.setAttribute('aria-hidden', p ? 'false' : 'true');
+      v.textContent = TA(ar(p) + '٪', p + '%');
+      b.setAttribute('aria-expanded', p ? 'true' : 'false');
+      say(b, p ? 'أغلق اللوح' : 'افتح اللوح', p ? 'Close the sheet' : 'Open the sheet');
+      m.innerHTML = p ? T('الارتفاع ' + ar(p) + '٪، والوقفة ' + nm[0] + '.', p + ' per cent, the ' + nm[2] + ' stop.')
+                      : T('مغلق، ولا شيء ظاهر.', 'Closed, and nothing showing.');
+    }
+    on(b, 'click', function(){ at = at ? 0 : 1; paint(); });
+    on(sh, 'pointerdown', function(e){
+      var y0 = e.clientY, a0 = at, box = sh.parentNode.getBoundingClientRect();
+      function move(ev){
+        var d = (y0 - ev.clientY) / box.height * 100;
+        var want = a0 ? STOPS[a0] + d : 0;
+        var best = 0;
+        STOPS.forEach(function(s){ if (Math.abs(s - want) < Math.abs(STOPS[best] - want)) best = STOPS.indexOf(s); });
+        if (best !== at){ at = best; paint(); }
+      }
+      function up(){ document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', up); }
+      document.addEventListener('pointermove', move);
+      document.addEventListener('pointerup', up);
     });
     paint();
     stage.appendChild(el);
@@ -348,24 +349,33 @@ piece({
 });
 
 piece({
-  id: 'overlay-tip', cat: 'overlay', accent: 'olive', form: 'bare',
-  ar: 'تلميح يلتصق بالهدف', en: 'A tip that stays on its target',
-  ar_note: 'التلميح يخرج من الحافة القريبة من الهدف لا من مكان ثابت في الشاشة، وله سهم يقول من أين جاء. المس أو مرّر لتراه.',
-  en_note: 'The tip leaves from the edge nearest its target rather than from a fixed spot on the screen, and an arrow says where it came from. Touch or hover to see it.',
-  tags: 'overlay tooltip popover hover focus arrow',
-  keys_ar: 'Tab إلى الهدف يُظهر التلميح، وEsc يخفيه.',
-  keys_en: 'Tab to the target shows the tip; Escape hides it.',
+  id: 'overlay-delay', cat: 'overlay', accent: 'plum', form: 'square',
+  ar: 'تلميح يقول كم انتظر قبل أن يظهر وأين وقف',
+  en: 'A tip that says how long it waited and where it sat',
+  ar_note: 'التلميح لا يظهر في الحال: له مهلة تضبطها بالشريط، ويقول كم انتظر وأين وقف بالنسبة للهدف وبأي فراغ. مهلة طويلة تُقرأ كما هي، ولا تُخفى.',
+  en_note: 'The tip does not appear at once: it has a delay you set with the slider, and it says how long it waited, where it sat against the target, and with what gap. A long delay reads as it is, and is not hidden.',
+  tags: 'overlay tooltip delay wait placement gap ms hover',
+  keys_ar: 'مرّر على الزر أو ركّز عليه، والشريط يضبط المهلة.',
+  keys_en: 'Hover or focus the button; the slider sets the delay.',
   build: function(stage){
-    var el = mk('<div class="tp"><button class="tp-t" type="button" aria-describedby="tp-1">' + T('ما هذا؟', 'What is this?') + '</button>' +
-      '<span class="tp-p" id="tp-1" role="tooltip">' + T('تلميح قصير يشرح الشيء في سطر واحد.', 'A short tip that explains the thing in one line.') + '<i class="tp-a" aria-hidden="true"></i></span></div>');
-    var t = q(el, '.tp-t');
-    function show(v){ el.setAttribute('data-on', v ? '1' : '0'); }
-    on(t, 'pointerenter', function(){ show(true); });
-    on(t, 'pointerleave', function(){ show(false); });
-    on(t, 'focus', function(){ show(true); });
-    on(t, 'blur', function(){ show(false); });
-    on(t, 'click', function(){ show(el.getAttribute('data-on') !== '1'); });
-    on(el, 'keydown', function(e){ if (e.key === 'Escape') show(false); });
+    var el = mk('<div class="d-panel odl"><div class="odl-w"><button class="odl-b" type="button">' + T('مرّر عليّ', 'Hover me') + '</button>' +
+      '<span class="odl-t" role="tooltip" hidden>' + T('هذا هو التلميح', 'This is the tip') + '</span></div>' +
+      '<div class="odl-r"><input class="odl-i" type="range" min="0" max="1200" step="100" value="400" aria-label="' + TA('المهلة', 'Delay') + '"><span class="odl-n" dir="ltr"></span></div>' +
+      '<p class="odl-s" role="status" aria-live="polite"></p></div>');
+    var b = q(el, '.odl-b'), t = q(el, '.odl-t'), i = q(el, '.odl-i'), n = q(el, '.odl-n'), s = q(el, '.odl-s'), tm = 0;
+    function paint(){
+      var d = parseInt(i.value, 10);
+      n.textContent = TA(ar(d) + ' ملّي', d + ' ms');
+      el.setAttribute('data-gap', '8');
+      say(s, d ? 'ينتظر ' + ar(d) + ' ملّي ثانية قبل الظهور، ويقف فوق الزر بفراغ ' + ar(8) + '.' : 'يظهر في الحال، وفوق الزر بفراغ ' + ar(8) + '.',
+        d ? 'It waits ' + d + ' ms before showing, and sits 8 above the button.' : 'It shows at once, 8 above the button.');
+    }
+    function show(){ clearTimeout(tm); tm = setTimeout(function(){ t.hidden = false; el.setAttribute('data-shown', '1'); }, parseInt(i.value, 10)); }
+    function hide(){ clearTimeout(tm); t.hidden = true; el.setAttribute('data-shown', '0'); }
+    on(b, 'pointerenter', show); on(b, 'focus', show);
+    on(b, 'pointerleave', hide); on(b, 'blur', hide);
+    on(i, 'input', paint);
+    paint();
     stage.appendChild(el);
   }
 });
