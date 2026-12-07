@@ -273,14 +273,14 @@
          :'<p class="st-note">'+esc(T('لم تُرجِع الخدمة تقنية معروفة لهذا الموقع.','The service returned no known technology for this site.'))+'</p>');
 
     var tls=(d.tls&&typeof d.tls==='object')?d.tls:null;
-    h+='<h2 class="sc-sec-h">'+esc(T('السيرفر والشهادة','Server and certificate'))+'</h2><div class="st-rows">'+
+    h+='<h2 class="sc-sec-h">'+esc(T('السيرفر والملف والشهادة','Server, document and certificate'))+'</h2><div class="st-rows">'+
        row(T('السيرفر','Server'),has(d.server)?ltr(d.server):NA())+
        row(T('المنصة','Platform'),has(d.platform)?ltr(d.platform):(has(d.poweredBy)?ltr(d.poweredBy):NA()),note(d,'platform'))+
        row(T('آخر تعديل','Last modified'),when(d.lastModified),note(d,'lastModified'))+
        (has(d.lastModified)?row(T('مصدر التاريخ','Date source'),'<span class="st-quiet">'+esc(T('إعلان الصفحة نفسها','the page\'s own declaration'))+'</span>'):'');
     h+=row(T('جهة إصدار الشهادة','Certificate issuer'),has(tls&&tls.issuer)?ltr(tls.issuer):NA())+
        row(T('تاريخ الانتهاء','Expires on'),has(tls&&tls.expiresAt)?day(tls.expiresAt):NA());
-    if(tls&&has(tls.source))h+=row(T('مصدر التاريخ','Date source'),'<span class="st-quiet" dir="ltr">'+esc(tls.source)+'</span>');
+    if(tls&&has(tls.source))h+=row(T('مصدر تاريخ الشهادة','Certificate date source'),'<span class="st-quiet" dir="ltr">'+esc(tls.source)+'</span>');
     h+='</div>';
     if(tls){
       h+='<p class="st-note">'+esc(note(d,'tls'))+'</p>';
