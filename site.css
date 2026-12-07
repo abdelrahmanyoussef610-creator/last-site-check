@@ -350,3 +350,5 @@ html[lang="ar"] .st-sub{letter-spacing:0;text-transform:none;font-size:var(--f-s
   .badges .badge b{font-size:var(--f-lg)}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.ftr-credit{grid-column:1/-1;color:var(--faint);font-size:var(--f-xs);margin:2px 0 0}
+.ftr-credit a{color:var(--dim);text-decoration:underline}

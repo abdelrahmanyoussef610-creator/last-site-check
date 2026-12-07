@@ -50,5 +50,6 @@ unmodified; if you edit it, that file's changes stay under the MPL.
 `lame.min.js`, 156 KB (55 KB gzipped). The MP3 encoder used by the audio tools. Loaded only when
 someone asks for an MP3.
 Source: https://github.com/zhuker/lamejs
-License: LGPL-3.0, notes in `LICENSE-lamejs.txt`. The file is shipped unmodified and its source is
-available at the URL above, which is what the LGPL asks for when the library is not modified.
+License: GNU Lesser General Public License, version 3. The full licence text is in
+`LICENSE-lamejs.txt`. The file is shipped unmodified and its source is at the URL above. The site
+footer credits LAME and MediaBunny with links to both sources and to this file.
