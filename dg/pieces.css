@@ -1709,3 +1709,43 @@ html[dir="rtl"] .dbg2[data-on="1"] .dbg2-k::after{transform:translateX(-15px)}
 /* U+0660 is a dot; set tight it reads as a full stop. Only lines that carry
    Arabic-Indic digits take the extra tracking, so words stay as they were. */
 [data-num="1"]{letter-spacing:.06em}
+
+/* ---- cards, batch 2 ----------------------------------------------------- */
+.cex,.cav,.crt,.cdl,.cdr{max-width:250px;margin:0 auto;text-align:start;align-content:center}
+.cex-t,.cav-t,.crt-t,.cdl-t{display:block;font:800 13px/1.3 var(--font);color:var(--sf-txt);margin-bottom:6px}
+.cex-sum{margin:0 0 6px;font:600 11px/1.6 var(--font);color:var(--sf-dim)}
+.cex-body{overflow:hidden;max-height:0;transition:max-height .26s ease}
+.cex-body p{margin:0 0 8px;font:600 11px/1.7 var(--font);color:var(--sf-txt)}
+.cex-b,.cdl-b,.cdr-b{justify-self:start;padding:6px 12px;border-radius:5px;border:1px solid var(--a);background:transparent;
+  font:800 11px/1 var(--font);color:var(--a);cursor:pointer}
+.cex-b:hover,.cdl-b:hover,.cdr-b:hover{background:var(--a);color:var(--sf-bg)}
+.cav-r{display:flex;align-items:center;gap:0;margin-bottom:8px}
+.cav-a{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;
+  font:800 11px/1 var(--font);border:2px solid var(--sf-bg);margin-inline-start:-7px}
+.cav-a:first-child{margin-inline-start:0}
+.cav-m{margin-inline-start:8px;padding:4px 9px;border-radius:999px;border:1px solid var(--sf-ctl-line);
+  background:var(--sf-well);font:800 10.5px/1 var(--font);color:var(--sf-txt);cursor:pointer}
+.cav-l{list-style:none;margin:0;padding:0}
+.cav-l[hidden]{display:none}
+.cav-l li{display:flex;gap:7px;align-items:center;font:600 11px/1.9 var(--font);color:var(--sf-txt)}
+.cav-i{width:14px;font:800 9.5px/1 var(--font);color:var(--sf-dim)}
+.crt-r{display:flex;gap:6px;margin-bottom:7px}
+.crt-o{width:34px;height:30px;border-radius:5px;border:1px solid var(--sf-ctl-line);background:var(--sf-well);
+  font:800 12px/1 var(--font);color:var(--sf-txt);cursor:pointer}
+.crt-o[aria-pressed="true"]{background:var(--a);border-color:var(--a);color:#fff}
+.crt-o:disabled{opacity:.55;cursor:default}
+.crt[data-done="1"] .crt-o[aria-pressed="true"]{opacity:1}
+.cdl-c{display:block;text-align:start;font:800 22px/1 ui-monospace,Menlo,monospace;color:var(--sf-txt);margin-bottom:3px}
+.cdl-w{display:block;font:700 11px/1.6 var(--font);color:var(--ok);margin-bottom:7px}
+.cdl[data-state="closing"] .cdl-w{color:var(--a)}
+.cdl[data-state="closed"] .cdl-w{color:var(--bad)}
+.cdl-b:disabled{opacity:.5;border-color:var(--sf-ctl-line);color:var(--sf-dim);cursor:default}
+.cdl-b:disabled:hover{background:transparent;color:var(--sf-dim)}
+.cdr-v[hidden]{display:none}
+.cdr-r{display:flex;justify-content:space-between;align-items:center;width:100%;padding:7px 2px;
+  border:0;border-bottom:1px solid var(--sf-line);background:none;font:700 11.5px/1.4 var(--font);
+  color:var(--sf-txt);cursor:pointer;text-align:start}
+.cdr-r:hover{color:var(--a)}
+.cdr-h{display:block;font:800 13px/1.3 var(--font);color:var(--sf-txt);margin:7px 0 3px}
+.cdr-d{display:block;font:600 11px/1.6 var(--font);color:var(--sf-dim);margin-bottom:7px}
+.cex-s,.cav-s,.crt-s,.cdl-s,.cdr-s{display:block;margin-top:7px;font:600 11px/1.5 var(--font);color:var(--sf-dim);min-height:16px}
