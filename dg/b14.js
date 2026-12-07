@@ -3,6 +3,7 @@
 'use strict';
 var D = window.DGK, mk = D.mk, q = D.q, on = D.on, say = D.say, later = D.later, TA = D.TA, T = D.T;
 var P = window.DGP;
+function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
 function piece(o){ P.push(o); }
 
 piece({
@@ -23,7 +24,7 @@ piece({
       if (d.length > 7) out += ' ' + d.slice(7,11);
       i.value = out;
       if (d.length === 11) say(s, 'رقم كامل.', 'That is a full number.');
-      else if (d.length) say(s, 'بقي ' + (11-d.length) + ' أرقام.', (11-d.length) + ' digits to go.');
+      else if (d.length) say(s, 'بقي ' + ar(11-d.length) + ' أرقام.', (11-d.length) + ' digits to go.');
       else say(s, '', '');
     });
     stage.appendChild(el);
@@ -143,7 +144,7 @@ piece({
         var v = i.value.trim();
         if (!v) return;
         if (tags.length >= 5) { say(s, 'خمسة وسوم هو الحد.', 'Five tags is the limit.'); return; }
-        tags.push(v); i.value = ''; paint(); say(s, 'أُضيف وسم. ' + tags.length + ' من ٥.', 'Tag added. ' + tags.length + ' of 5.');
+        tags.push(v); i.value = ''; paint(); say(s, 'أُضيف وسم. ' + ar(tags.length) + ' من ٥.', 'Tag added. ' + tags.length + ' of 5.');
       }
       if (e.key === 'Backspace' && !i.value && tags.length) { tags.pop(); paint(); say(s, 'حُذف الأخير.', 'The last one was removed.'); }
     });
@@ -164,7 +165,7 @@ piece({
     var i = q(el,'.dfl2-i'), c = q(el,'.dfl2-c'), s = q(el,'.dfl2-s'), max = 90;
     function paint(){
       var left = max - i.value.length;
-      say(c, String(left) + ' باقية', String(left) + ' left');
+      say(c, ar(left) + ' باقية', String(left) + ' left');
       el.setAttribute('data-low', left <= 10 ? '1' : '0');
     }
     paint();
@@ -176,7 +177,7 @@ piece({
         e.preventDefault();
         i.value = (i.value + t.slice(0, Math.max(0, room))).slice(0, max);
         paint();
-        say(s, 'سقط ' + (t.length - room) + ' حرفًا فوق الحد.', (t.length - room) + ' characters were dropped over the limit.');
+        say(s, 'سقط ' + ar(t.length - room) + ' حرفًا فوق الحد.', (t.length - room) + ' characters were dropped over the limit.');
       }
     });
     stage.appendChild(el);
@@ -200,7 +201,7 @@ piece({
     function paint(){
       var sl = slug(i.value);
       u.textContent = 'last-site-check.pages.dev/' + (sl || '…');
-      say(s, sl ? 'رابط من ' + sl.length + ' حرفًا.' : 'اكتب عنوانًا.', sl ? 'A link of ' + sl.length + ' characters.' : 'Type a title.');
+      say(s, sl ? 'رابط من ' + ar(sl.length) + ' حرفًا.' : 'اكتب عنوانًا.', sl ? 'A link of ' + sl.length + ' characters.' : 'Type a title.');
     }
     paint();
     on(i,'input',paint);

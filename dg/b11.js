@@ -3,6 +3,7 @@
 'use strict';
 var D = window.DGK, mk = D.mk, q = D.q, on = D.on, say = D.say, later = D.later, TA = D.TA, T = D.T;
 var P = window.DGP;
+function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
 function piece(o){ P.push(o); }
 
 piece({
@@ -96,7 +97,7 @@ piece({
   build: function(stage){
     var el = mk('<div class="drp"><button class="drp-b" type="button"><span class="drp-m" aria-hidden="true">+</span><span class="drp-t"></span></button><span class="drp-s" role="status" aria-live="polite"></span></div>');
     var b = q(el,'.drp-b'), t = q(el,'.drp-t'), s = q(el,'.drp-s'), n = 0, id = null, gap = 380;
-    function paint(){ say(t, String(n), String(n)); }
+    function paint(){ say(t, ar(n), ar(n)); }
     paint();
     function bump(){ n++; paint(); if (n % 5 === 0) say(s, 'وصلت إلى ' + n + '.', 'You are at ' + n + '.'); }
     function step(){ bump(); gap = Math.max(70, gap - 40); id = setTimeout(step, gap); }

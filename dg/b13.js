@@ -3,6 +3,7 @@
 'use strict';
 var D = window.DGK, mk = D.mk, q = D.q, on = D.on, say = D.say, later = D.later, TA = D.TA, T = D.T;
 var P = window.DGP;
+function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
 function piece(o){ P.push(o); }
 
 piece({
@@ -62,14 +63,14 @@ piece({
     function paint(){
       b.disabled = picked.length === 0;
       if (!picked.length) say(t, 'احذف المحدَّد', 'Delete the selected');
-      else say(t, 'احذف ' + picked.length + ' من ٣', 'Delete ' + picked.length + ' of 3');
+      else say(t, 'احذف ' + ar(picked.length) + ' من ٣', 'Delete ' + picked.length + ' of 3');
     }
     paint();
     on(b,'click',function(){
       if (!picked.length) return;
       var n = picked.length; el.setAttribute('data-done','1'); b.disabled = true;
-      say(t, 'حُذف ' + n, 'Deleted ' + n);
-      say(s, 'حُذف ' + n + ' من العناصر.', n + ' items were deleted.');
+      say(t, 'حُذف ' + ar(n), 'Deleted ' + n);
+      say(s, 'حُذف ' + ar(n) + ' من العناصر.', n + ' items were deleted.');
     });
     stage.appendChild(el);
   }

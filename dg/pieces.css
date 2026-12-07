@@ -1343,3 +1343,59 @@ html[dir="rtl"] .dfd-i{padding:0 88px 0 10px}
 .dfr[data-ghost="1"] .dfr-g{opacity:1}
 .dfn-s,.dfs-s,.dfg-s,.dfd-s,.dft-s,.dfl2-s,.dsk-s,.dfr-s{display:block;margin-top:7px;font:600 11px/1.5 var(--font);
   color:var(--sf-dim);min-height:16px}
+
+/* ---- fields, batch 3 ---------------------------------------------------- */
+.dmn,.dem,.dcd2,.dun2,.drq,.dtr,.dzn{display:block;width:100%;max-width:260px;margin:0 auto;text-align:start}
+.dmn-w{display:flex;align-items:stretch;border:1px solid var(--sf-ctl-line);border-radius:3px;background:var(--sf-bg);overflow:hidden}
+.dmn-i{flex:1;min-width:0;height:40px;padding:0 10px;border:0;background:transparent;color:var(--sf-txt);
+  font:700 13px/1 var(--font);font-variant-numeric:tabular-nums;text-align:end}
+.dmn-u{display:grid;place-items:center;padding:0 10px;background:var(--sf-well);border-inline-start:1px solid var(--sf-line);
+  color:var(--sf-dim);font:700 11.5px/1 var(--font)}
+.dmn-i:focus{outline:2px solid var(--a-line);outline-offset:-2px}
+
+.dem-i{width:100%;height:40px;padding:0 10px;border:1px solid var(--sf-ctl-line);border-radius:3px;background:var(--sf-bg);
+  color:var(--sf-txt);font:600 12.5px/1 var(--font)}
+.dem-i:focus{outline:2px solid var(--a-line);outline-offset:0}
+.dem-f{display:flex;align-items:center;gap:6px;margin-top:7px;font:600 11.5px/1.4 var(--font);color:var(--sf-dim)}
+.dem-f[hidden]{display:none}
+.dem-b{border:1px solid var(--a-line);border-radius:2px;background:var(--a-soft);color:var(--a);
+  font:700 11.5px/1 var(--font);padding:5px 8px;cursor:pointer}
+
+.dcd2-w{position:relative;display:block}
+.dcd2-i{width:100%;height:40px;padding:0 10px;border:1px solid var(--sf-ctl-line);border-radius:3px;background:var(--sf-bg);
+  color:var(--sf-txt);font:700 12.5px/1 var(--font);letter-spacing:.08em}
+.dcd2-i:focus{outline:2px solid var(--a-line);outline-offset:0}
+.dcd2-t{position:absolute;top:50%;transform:translateY(-50%);inset-inline-end:9px;font:800 9px/1 var(--font);
+  letter-spacing:.1em;color:var(--sf-faint);opacity:0;transition:opacity .15s}
+.dcd2[data-kind="1"] .dcd2-t{opacity:1}
+.dcd2[data-ok="1"] .dcd2-i{border-color:var(--ok)}
+.dcd2[data-bad="1"] .dcd2-i{border-color:var(--bad);color:var(--bad)}
+.dcd2[data-bad="1"] .dcd2-s{color:var(--bad)}
+
+.dun2-w{display:flex;align-items:stretch;border:1px solid var(--sf-ctl-line);border-radius:3px;background:var(--sf-bg);overflow:hidden}
+.dun2-i{flex:1;min-width:0;height:40px;padding:0 10px;border:0;background:transparent;color:var(--sf-txt);
+  font:700 13px/1 var(--font);font-variant-numeric:tabular-nums}
+.dun2-u{flex:0 0 auto;padding:0 12px;border:0;border-inline-start:1px solid var(--sf-line);background:var(--sf-well);
+  color:var(--a);font:700 11.5px/1 var(--font);cursor:pointer}
+.dun2-i:focus{outline:2px solid var(--a-line);outline-offset:-2px}
+
+.drq-w{display:block;margin-bottom:7px}
+.drq-l{display:block;margin-bottom:4px;font:700 10.5px/1 var(--font);color:var(--sf-dim)}
+.drq-i{width:100%;height:36px;padding:0 9px;border:1px solid var(--sf-ctl-line);border-radius:3px;background:var(--sf-bg);
+  color:var(--sf-txt);font:600 12.5px/1 var(--font)}
+.drq-i[data-miss="1"]{border-color:var(--bad);background:transparent}
+.drq-i:focus{outline:2px solid var(--a-line);outline-offset:0}
+.drq-b{width:100%;height:36px;border:1px solid var(--a-line);border-radius:3px;background:var(--sf-ctl);color:var(--sf-txt);
+  font:700 12px/1 var(--font);cursor:pointer}
+
+.dtr-i{width:100%;height:40px;padding:0 10px;border:1px solid var(--sf-ctl-line);border-radius:3px;background:var(--sf-bg);
+  color:var(--sf-txt);font:600 13px/1 var(--font)}
+.dtr-i:focus{outline:2px solid var(--a-line);outline-offset:0}
+.dtr[data-trim="1"] .dtr-i{border-color:var(--ok)}
+
+.dzn-w{display:block}
+.dzn-sel{width:100%;height:40px;padding:0 9px;border:1px solid var(--sf-ctl-line);border-radius:3px;background:var(--sf-bg);
+  color:var(--sf-txt);font:600 12.5px/1 var(--font);cursor:pointer}
+.dzn-v{display:block;margin-top:7px;font:800 20px/1 var(--font);color:var(--a);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.dmn-s,.dem-s,.dcd2-s,.dun2-s,.drq-s,.dtr-s,.dzn-s{display:block;margin-top:7px;font:600 11px/1.5 var(--font);
+  color:var(--sf-dim);min-height:16px}

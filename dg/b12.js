@@ -3,6 +3,7 @@
 'use strict';
 var D = window.DGK, mk = D.mk, q = D.q, on = D.on, say = D.say, later = D.later, TA = D.TA, T = D.T;
 var P = window.DGP;
+function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
 function piece(o){ P.push(o); }
 
 piece({
@@ -131,12 +132,12 @@ piece({
       later(function(){
         if (tries < 3) {
           el.setAttribute('data-st','fail');
-          say(t, 'فشلت المحاولة ' + tries, 'Try ' + tries + ' failed');
-          say(s, 'لم يصل. المحاولة ' + tries + ' من ٣.', 'It did not arrive. Try ' + tries + ' of 3.');
+          say(t, 'فشلت المحاولة ' + ar(tries), 'Try ' + tries + ' failed');
+          say(s, 'لم يصل. المحاولة ' + ar(tries) + ' من ٣.', 'It did not arrive. Try ' + tries + ' of 3.');
         } else {
           el.setAttribute('data-st','ok');
           say(t, 'وصل', 'Delivered');
-          say(s, 'وصل بعد ' + tries + ' محاولات.', 'Delivered after ' + tries + ' tries.');
+          say(s, 'وصل بعد ' + ar(tries) + ' محاولات.', 'Delivered after ' + tries + ' tries.');
         }
       }, 1100);
     });
@@ -232,7 +233,7 @@ piece({
     say(t, 'نزّل الملف', 'Download the file');
     function stop(msg){ if (iv) { clearInterval(iv); iv = null; } el.removeAttribute('data-run'); f.style.width = '0%'; }
     on(b,'click',function(){
-      if (iv) { stop(); el.setAttribute('data-cancel','1'); say(t, 'أُلغي · أعد المحاولة', 'Cancelled · try again'); say(s, 'أُلغي التنزيل عند ' + p + '٪.', 'Cancelled at ' + p + '% of the way.'); return; }
+      if (iv) { stop(); el.setAttribute('data-cancel','1'); say(t, 'أُلغي · أعد المحاولة', 'Cancelled · try again'); say(s, 'أُلغي التنزيل عند ' + ar(p) + '٪.', 'Cancelled at ' + p + '% of the way.'); return; }
       p = 0; el.setAttribute('data-run','1'); el.removeAttribute('data-cancel'); say(t, 'إلغاء', 'Cancel');
       iv = setInterval(function(){
         p += 7; f.style.width = Math.min(100, p) + '%';
