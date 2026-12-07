@@ -13,6 +13,29 @@ if (!K || !grid || !ALL.length) return;
 var MOUNT_ALL = /[?&]mount=all/.test(location.search);
 var MAXMOUNT = MOUNT_ALL ? 999 : 34, cards = [], byId = {}, mounted = [], queue = [], draining = false, cat = 'all';
 
+/* ---- saved pieces, and the copy choice ---------------------------------- */
+var SKEY = 'dg-saved', CKEY = 'dg-copy-mode';
+function readList(k){ try { var v = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(v) ? v : []; } catch(e){ return []; } }
+var SAVED = readList(SKEY), copyMode = 'link';
+try { var cm = localStorage.getItem(CKEY); if (cm === 'code' || cm === 'link') copyMode = cm; } catch(e){}
+function isSaved(id){ return SAVED.indexOf(id) > -1; }
+function persistSaved(){ try { localStorage.setItem(SKEY, JSON.stringify(SAVED)); } catch(e){} }
+function savedCount(){ var b = chips.querySelector('.dg-chip-saved b'); if (b) b.textContent = String(SAVED.length); }
+function markCard(card){
+  var id = card.getAttribute('data-id'), on = isSaved(id);
+  card.setAttribute('data-saved', on ? '1' : '0');
+  var b = card.querySelector('.dg-save');
+  if (b) b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  var f = card.querySelector('.dg-sflag');
+  if (f) f.innerHTML = on ? K.T('محفوظة', 'Saved') : '';
+}
+function paintCopy(card){
+  var l = card.querySelector('.dg-cl');
+  if (l) l.innerHTML = copyMode === 'code' ? K.T('انسخ الكود', 'Copy code') : K.T('انسخ الرابط', 'Copy link');
+  var items = card.querySelectorAll('.dg-mi');
+  for (var i = 0; i < items.length; i++) items[i].setAttribute('aria-checked', items[i].getAttribute('data-mode') === copyMode ? 'true' : 'false');
+}
+
 function norm(s){
   return String(s).toLowerCase()
     .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
@@ -32,10 +55,26 @@ ALL.forEach(function(p, n){
   var c = catMap[p.cat] || ['', '', ''];
   var card = K.mk('<article class="dg-card" data-id="' + p.id + '" data-cat="' + p.cat + '" data-s="' + (c[3] || 'ink') + '" data-a="' + (p.accent || 'graphite') + '" data-f="' + (p.form || 'frame') + '">' +
     '<div class="dg-stage"><span class="dg-hold" aria-hidden="true"></span></div>' +
+    '<div class="dg-tools">' +
+      '<button class="dg-tb dg-save" type="button" aria-pressed="false" aria-label="' + K.TA('احفظ هذا التصميم', 'Save this piece') + '">' +
+        '<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M7 4.6h10v15l-5-3.6-5 3.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>' +
+      '</button>' +
+      '<span class="dg-cw">' +
+        '<button class="dg-tb dg-copy" type="button" aria-label="' + K.TA('انسخ', 'Copy') + '"><span class="dg-cl"></span></button>' +
+        '<button class="dg-tb dg-chev" type="button" aria-expanded="false" aria-haspopup="menu" aria-label="' + K.TA('خيارات النسخ', 'Copy options') + '">' +
+          '<svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+        '</button>' +
+        '<span class="dg-menu" role="menu" hidden>' +
+          '<button class="dg-mi" type="button" role="menuitemradio" data-mode="link" aria-checked="true">' + K.T('انسخ الرابط', 'Copy link') + '</button>' +
+          '<button class="dg-mi" type="button" role="menuitemradio" data-mode="code" aria-checked="false">' + K.T('انسخ الكود', 'Copy code') + '</button>' +
+        '</span>' +
+      '</span>' +
+    '</div>' +
     '<div class="dg-meta">' +
       '<span class="dg-idx">' + ('00' + (n + 1)).slice(-3) + '</span>' +
       '<span class="dg-name">' + K.T(p.ar, p.en) + '</span>' +
       '<span class="dg-cat">' + K.T(c[1], c[2]) + '</span>' +
+      '<span class="dg-sflag" role="status" aria-live="polite"></span>' +
       '<button class="dg-more" type="button" aria-expanded="false" aria-label="details">' +
         '<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 10.6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="7.7" r="1" fill="currentColor"/></svg>' +
       '</button>' +
@@ -47,6 +86,7 @@ ALL.forEach(function(p, n){
     '</div>' +
   '</article>');
   card._hay = norm(p.ar + ' ' + p.en + ' ' + p.ar_note + ' ' + p.en_note + ' ' + (p.tags || '') + ' ' + c[1] + ' ' + c[2]);
+  markCard(card); paintCopy(card);
   cards.push(card);
   byId[p.id] = p;
   frag.appendChild(card);
@@ -65,11 +105,14 @@ if (MOUNT_ALL) cards.forEach(function(c){ c.classList.add('is-live'); mount(c); 
     html += '<button class="dg-chip" type="button" data-cat="' + c[0] + '" aria-pressed="false">' +
             K.T(c[1], c[2]) + '<b>' + counts[c[0]] + '</b></button>';
   });
+  html += '<button class="dg-chip dg-chip-saved" type="button" data-cat="__saved" aria-pressed="false">' +
+          K.T('محفوظة', 'Saved') + '<b>' + SAVED.length + '</b></button>';
   chips.innerHTML = html;
   chips.addEventListener('click', function(e){
     var b = e.target.closest ? e.target.closest('.dg-chip') : null;
     if (!b) return;
     cat = b.getAttribute('data-cat');
+    leaveSolo();
     var all = chips.querySelectorAll('.dg-chip');
     for (var i = 0; i < all.length; i++) all[i].setAttribute('aria-pressed', all[i] === b ? 'true' : 'false');
     reset();
@@ -186,7 +229,7 @@ function reset(){
 function apply(){
   var raw = search.value.trim(), qv = norm(raw), toks = qv ? qv.split(' ') : [], shown = 0, i, j;
   for (i = 0; i < cards.length; i++){
-    var c = cards[i], ok = (cat === 'all' || c.getAttribute('data-cat') === cat);
+    var c = cards[i], ok = (cat === 'all' || (cat === '__saved' ? isSaved(c.getAttribute('data-id')) : c.getAttribute('data-cat') === cat));
     if (ok && toks.length){
       for (j = 0; j < toks.length; j++){
         if (c._hay.indexOf(toks[j]) < 0){ ok = false; break; }
@@ -197,6 +240,12 @@ function apply(){
   }
   countEl.textContent = shown + ' / ' + cards.length;
   emptyEl.hidden = shown > 0;
+  if (shown === 0 && cat === '__saved'){
+    emptyEl.innerHTML = K.T('لا شيء محفوظ بعد. احفظ تصميمًا بالعلامة في زاويته.', 'Nothing saved yet. Save a piece with the bookmark in its corner.');
+  } else {
+    emptyEl.innerHTML = K.T('لا تصميم بهذا الاسم. جرّب كلمة أعمّ.', 'No piece by that name. Try a broader word.');
+  }
+  savedCount();
   prime();
 }
 var tmr = 0;
@@ -214,12 +263,118 @@ document.addEventListener('keydown', function(e){
   }
 });
 grid.addEventListener('click', function(e){
+  var sv = e.target.closest ? e.target.closest('.dg-save') : null;
+  if (sv){
+    var sc = sv.closest('.dg-card'), sid = sc.getAttribute('data-id'), at = SAVED.indexOf(sid);
+    if (at > -1) SAVED.splice(at, 1); else SAVED.push(sid);
+    persistSaved(); markCard(sc); savedCount();
+    if (cat === '__saved'){ reset(); apply(); }
+    return;
+  }
+  var mi = e.target.closest ? e.target.closest('.dg-mi') : null;
+  if (mi){
+    var mc = mi.closest('.dg-card');
+    copyMode = mi.getAttribute('data-mode');
+    try { localStorage.setItem(CKEY, copyMode); } catch(err){}
+    paintCopy(mc);
+    var mm = mc.querySelector('.dg-menu'), ch = mc.querySelector('.dg-chev');
+    if (mm) mm.hidden = true;
+    if (ch) ch.setAttribute('aria-expanded', 'false');
+    return;
+  }
+  var chv = e.target.closest ? e.target.closest('.dg-chev') : null;
+  if (chv){
+    var cc = chv.closest('.dg-card'), menu = cc.querySelector('.dg-menu'), open = menu.hidden;
+    menu.hidden = !open;
+    chv.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) paintCopy(cc);
+    return;
+  }
+  var cp = e.target.closest ? e.target.closest('.dg-copy') : null;
+  if (cp){
+    var kc = cp.closest('.dg-card'), kid = kc.getAttribute('data-id');
+    doCopy(kc, kid);
+    return;
+  }
   var b = e.target.closest ? e.target.closest('.dg-more') : null;
   if (!b) return;
   var card = b.closest('.dg-card'), open = card.getAttribute('data-open') === '1';
   card.setAttribute('data-open', open ? '0' : '1');
   b.setAttribute('aria-expanded', open ? 'false' : 'true');
 });
+
+/* ---- copy: a link to the piece, or a file that runs on its own --------- */
+var BASE_CSS = 'body{margin:0;padding:26px;background:var(--sf-bg,#fff);color:var(--sf-ink,#111);' +
+  'font-family:var(--font,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif)}' +
+  '.dg-stage{display:flex;align-items:center;justify-content:center;min-height:170px}' +
+  '.t-en{display:none}html[lang="en"] .t-ar{display:none}html[lang="en"] .t-en{display:inline}';
+var PREAMBLE = 'var K=window.DGK,T=K.T,TA=K.TA,mk=K.mk,q=K.q,qa=K.qa,on=K.on,clamp=K.clamp,lerp=K.lerp,' +
+  'say=K.say,loop=K.loop,later=K.later,drag=K.drag,arrows=K.arrows,begin=K.begin,end=K.end,' +
+  'player=K.player,levels=K.levels,pad2=K.pad2,lang=K.lang,frac=K.frac,clock=K.clock,reduce=K.reduce;' +
+  'function ar(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d];});}';
+function tokensOf(card){
+  var cs = getComputedStyle(card), out = [], i, p, v;
+  for (i = 0; i < cs.length; i++){
+    p = cs[i];
+    if (p && p.indexOf('--') === 0){ v = cs.getPropertyValue(p).trim(); if (v) out.push(p + ':' + v); }
+  }
+  return ':root{' + out.join(';') + '}';
+}
+function buildExport(card, id){
+  var p = byId[id], stage = card.querySelector('.dg-stage'), css = window.DGP_CSS || {};
+  var en = K.lang() === 'en';
+  var theme = document.documentElement.getAttribute('data-theme') || 'light';
+  var body = '<div class="dg-card" data-id="' + id + '" data-a="' + (p.accent || 'graphite') +
+    '" data-f="' + (p.form || 'frame') + '" data-s="' + (card.getAttribute('data-s') || 'ink') +
+    '"><div class="dg-stage dg-on">' + stage.innerHTML + '</div></div>';
+  var kit = window.DGP_KIT_SRC || '';
+  return '<!doctype html>\n<html lang="' + (en ? 'en' : 'ar') + '" data-lang="' + (en ? 'en' : 'ar') + '" data-theme="' + theme + '" dir="' + (en ? 'ltr' : 'rtl') + '">\n<head>\n' +
+    '<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n' +
+    '<title>' + (en ? p.en : p.ar) + '</title>\n<style>\n' + tokensOf(card) + '\n' + BASE_CSS + '\n' +
+    (css.__shared || '') + '\n' + (css[id] || '') + '\n</style>\n</head>\n<body>\n' + body + '\n' +
+    '<script>\n' + kit + '\n</' + 'script>\n<script>\n' + PREAMBLE + '\nvar __build = ' + p.build.toString() +
+    ';\nvar __st = document.querySelector(".dg-stage"); __st.innerHTML = ""; __build(__st);\n</' + 'script>\n</body>\n</html>\n';
+}
+function copyText(txt){
+  if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(txt);
+  var ta = document.createElement('textarea');
+  ta.value = txt; ta.setAttribute('readonly', '');
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); } catch(e){}
+  document.body.removeChild(ta);
+  return Promise.resolve();
+}
+function doCopy(card, id){
+  var txt = copyMode === 'code' ? buildExport(card, id) : location.origin + location.pathname + '#p=' + id;
+  var label = card.querySelector('.dg-copy');
+  copyText(txt).then(function(){
+    card.setAttribute('data-copied', '1');
+    if (label) label.setAttribute('data-done', '1');
+    setTimeout(function(){ card.removeAttribute('data-copied'); if (label) label.removeAttribute('data-done'); }, 1400);
+  }, function(){});
+}
+
+/* ---- one piece on its own, from a hash --------------------------------- */
+function leaveSolo(){
+  grid.classList.remove('is-solo');
+  for (var i = 0; i < cards.length; i++) cards[i].classList.remove('is-target');
+}
+function focusHash(){
+  var m = /#p=([\w-]+)/.exec(location.hash || '');
+  if (!m) { leaveSolo(); return false; }
+  var card = document.querySelector('.dg-card[data-id="' + m[1] + '"]');
+  if (!card) return false;
+  leaveSolo();
+  grid.classList.add('is-solo');
+  card.classList.add('is-target');
+  card.hidden = false;
+  if (card.getAttribute('data-mounted') !== '1') mount(card);
+  var go = function(){ try { card.scrollIntoView({block: 'center', behavior: 'auto'}); } catch(e){ card.scrollIntoView(); } };
+  go();
+  setTimeout(go, 90);
+  return true;
+}
+window.addEventListener('hashchange', function(){ focusHash(); });
 
 /* ---- language ---------------------------------------------------------- */
 function localize(){
@@ -239,12 +394,13 @@ try {
 
 /* ---- layout ------------------------------------------------------------ */
 function fitBar(){ if (bar && hdr) bar.style.top = hdr.offsetHeight + 'px'; }
-fitBar();
+window.addEventListener('load', function(){ setTimeout(focusHash, 60); });fitBar();
 window.addEventListener('resize', fitBar);
 window.addEventListener('load', fitBar);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitBar);
 
 apply();
+focusHash();
 localize();
 
 /* Numbers for the test harness. */

@@ -4,6 +4,7 @@
 var K = window.DGK, T = K.T, TA = K.TA, mk = K.mk, q = K.q, qa = K.qa, on = K.on, clamp = K.clamp,
     say = K.say, loop = K.loop, later = K.later, drag = K.drag, levels = K.levels;
 var P = window.DGP;
+function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
 function piece(o){ P.push(o); }
 
 /* --- audio -------------------------------------------------------------- */
