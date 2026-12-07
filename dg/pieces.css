@@ -1140,3 +1140,75 @@ html[dir="rtl"] .dnx-b:hover .dnx-a svg,html[dir="rtl"] .dnx-b:focus-visible .dn
   border-bottom:1px solid var(--sf-well-line)}
 .dsc-b{height:34px;padding:0 16px;border:1px solid var(--sf-ctl-line);border-radius:999px;background:var(--sf-ctl);
   color:var(--sf-txt);font:700 12px/1 var(--font);cursor:pointer}
+
+/* ---- batch 6: the button carries the work's state ---------------------- */
+.ddr,.dic,.dsv,.dqu,.dry,.dof,.dpm,.dfl,.ddl{display:inline-block;text-align:center}
+.ddr-t{position:relative;display:block;width:236px;height:54px;border-radius:999px;border:1px solid var(--sf-ctl-line);
+  background:var(--sf-well);overflow:hidden}
+.ddr-l{position:absolute;inset:0;display:grid;place-items:center;font:700 12px/1 var(--font);color:var(--sf-dim);pointer-events:none}
+.ddr-h{position:absolute;inset-block-start:4px;inset-inline-start:0;width:46px;height:44px;border-radius:50%;
+  background:var(--a);color:var(--sf-stage);display:grid;place-items:center;cursor:grab;touch-action:none;z-index:1;
+  transition:background .2s}
+.ddr-h:active{cursor:grabbing}
+.ddr-a::before{content:"→";font:700 15px/1 var(--font)}
+html[dir="rtl"] .ddr-a::before{content:"←"}
+.ddr[data-done="1"] .ddr-h{background:var(--bad)}
+.ddr[data-done="1"] .ddr-l{color:var(--bad)}
+.ddr-s,.dic-s,.dsv-s,.dqu-s,.dry-s,.dof-s,.dpm-s,.dfl-s,.ddl-s{display:block;margin-top:8px;font:600 11px/1.5 var(--font);
+  color:var(--sf-dim);min-height:16px}
+
+.dic-r{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px}
+.dic-m{height:42px;padding:0 18px;border:1px solid var(--bad);border-radius:3px;background:transparent;
+  color:var(--bad);font:700 12.5px/1 var(--font);cursor:pointer}
+.dic-q{display:inline-flex;align-items:center;gap:7px;font:700 12px/1 var(--font);color:var(--sf-body)}
+.dic-y{height:38px;padding:0 15px;border:0;border-radius:3px;background:var(--bad);color:var(--sf-stage);
+  font:700 12px/1 var(--font);cursor:pointer}
+.dic-n{height:38px;padding:0 15px;border:1px solid var(--sf-ctl-line);border-radius:3px;background:var(--sf-ctl);
+  color:var(--sf-txt);font:700 12px/1 var(--font);cursor:pointer}
+.dic[data-gone="1"] .dic-m{color:var(--sf-faint);border-color:var(--sf-ctl-line);cursor:default}
+
+.dsv-b{min-width:152px;height:44px;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:0 18px;
+  border:1px solid var(--sf-ctl-line);border-radius:3px;background:var(--sf-ctl);color:var(--sf-txt);
+  font:700 13px/1 var(--font);cursor:pointer;transition:color .2s,border-color .2s}
+.dsv-i{width:12px;height:12px;border-radius:50%;border:2px solid var(--sf-faint);border-top-color:var(--a);opacity:0}
+.dsv[data-st="saving"] .dsv-i{opacity:1;animation:dspin .7s linear infinite}
+.dsv[data-st="saved"] .dsv-b{border-color:var(--ok);color:var(--ok)}
+@keyframes dspin{to{transform:rotate(360deg)}}
+
+.dqu-b,.dry-b,.dof-b,.dpm-b{min-width:168px;height:44px;padding:0 18px;border:1px solid var(--sf-ctl-line);
+  border-radius:3px;background:var(--sf-ctl);color:var(--sf-txt);font:700 12.5px/1 var(--font);cursor:pointer;
+  transition:color .2s,border-color .2s}
+.dqu[data-q="1"] .dqu-b{border-style:dashed;border-color:var(--a-line);color:var(--a)}
+.dqu[data-q="2"] .dqu-b{border-color:var(--ok);color:var(--ok)}
+.dry[data-st="fail"] .dry-b{border-color:var(--bad);color:var(--bad)}
+.dry[data-st="ok"] .dry-b{border-color:var(--ok);color:var(--ok)}
+.dof-b{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px}
+.dof-d{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.dof[data-st="held"] .dof-d{background:var(--warn)}
+.dof[data-st="held"] .dof-b{border-color:var(--warn);color:var(--warn);border-radius:999px}
+.dof[data-st="sent"] .dof-b{border-color:var(--ok);color:var(--ok)}
+.dpm[data-st="wait"] .dpm-b{border-style:dashed;border-color:var(--a-line);color:var(--a)}
+.dpm[data-st="granted"] .dpm-b{border-color:var(--ok);color:var(--ok)}
+
+.dfl-b{height:44px;display:inline-flex;align-items:center;gap:9px;padding:0 8px 0 18px;border-radius:999px;
+  border:1px solid var(--sf-ctl-line);background:var(--sf-ctl);color:var(--sf-txt);font:700 12.5px/1 var(--font);
+  cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.dfl-c{min-width:26px;padding:5px 7px;border-radius:999px;background:var(--sf-well);color:var(--sf-dim);
+  font:800 10.5px/1 var(--font);font-variant-numeric:tabular-nums}
+.dfl[data-in="1"] .dfl-b{background:var(--a-soft);border-color:var(--a-line);color:var(--a)}
+.dfl[data-in="1"] .dfl-c{background:var(--sf-bg);color:var(--a)}
+
+.ddl-b{position:relative;overflow:hidden;min-width:170px;height:44px;padding:0 18px;border:1px solid var(--sf-ctl-line);
+  border-radius:999px;background:var(--sf-ctl);color:var(--sf-txt);font:700 12.5px/1 var(--font);cursor:pointer;
+  transition:color .2s,border-color .2s}
+.ddl-f{position:absolute;inset-block:0;inset-inline-start:0;width:0;background:var(--a);opacity:.22;
+  transition:width .16s linear;pointer-events:none}
+.ddl-t{position:relative}
+.ddl[data-run="1"] .ddl-b{color:var(--a);border-color:var(--a-line)}
+.ddl[data-cancel="1"] .ddl-b{color:var(--warn);border-color:var(--warn)}
+.ddl[data-done="1"] .ddl-b{color:var(--ok);border-color:var(--ok)}
+
+/* dark room: the English mirror inside a piece reads as body text, not as accent,
+   so a light accent on a control face never falls under 4.5:1 */
+html[data-theme="dark"] .dg-card .t-en{color:var(--sf-body)}
+.dic-q[hidden]{display:none}
