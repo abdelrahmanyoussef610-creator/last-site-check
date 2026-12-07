@@ -6,6 +6,7 @@ the site stats each have their own page.
 
 - `/` - the tools (home page)
 - `/check` - the checker: 21 passive checks plus the deep checks, on one page
+- `/fix` - the fix pack: the whole corrected files for the issues you ticked, to copy or download
 - `/stats` - the site stats
 - `/checks`, `/about`, `/privacy`, `/terms` - reachable from the footer
 
@@ -34,6 +35,8 @@ credentials, tokens or account secrets belong in it.
   Each carries its own title, description, canonical, Open Graph and Twitter tags.
 - `scan.html` and `scan.js` - `scan.html` is a `noindex` stub that forwards to `check.html`;
   `scan.js` is the checker's client logic.
+- `fix.html`, `fix.js`, `fixers.js` - the fix pack. `fixers.js` holds the whole engine and
+  has no DOM and no network in it, so `node test/run.js` runs the same code the page runs.
 - `lang.js` - the Arabic/English switch. `redirect.js` - legacy path redirects.
 - `config.js` - the one place that holds the worker endpoints and the ad switches.
 - `site.css`, `site.js`, `mark.svg`, `og.png` - styling, page behaviour, icon, share card.
@@ -50,6 +53,33 @@ well. That rewrite is why the file is reachable even if the dot-directory is mis
 The pages call a Cloudflare Worker, set in `config.js`. That worker is maintained separately
 and is not part of this repository. The page never talks to a scanned site directly: it sends
 the link to the worker, which fetches the page once and returns the result.
+
+## The fix pack
+
+Each issue on the check page that a file can fix carries a tick; the visitor ticks what they
+want and presses "Fix the selected", which opens `/fix?u=<page>&ids=<issue ids>`. That page
+builds the pack and shows every file whole, with copy and download, plus a zip of the lot.
+
+- Problems in the page itself (title, meta description, viewport, lang, privacy links, cookie
+  notice) are fixed in `index.html`.
+- Problems in the response headers (CSP, X-Frame-Options, nosniff, Referrer, Permissions,
+  HSTS) go in `_headers`, and the http-to-https redirect in `_redirects`. Both work on
+  Cloudflare Pages and Netlify. On a host that cannot set headers, such as GitHub Pages,
+  those issues are listed as manual instead and no `_headers` file is written.
+- `security.txt` is created for `/.well-known/`, and a privacy and a terms page are written
+  when the site has neither.
+- Anything that lives on the server or in server code - certificate, cookie flags, CORS,
+  server version, redirect chains, response time, thin content, and every deep finding -
+  is listed under "Needs the site owner" and never counted as fixed.
+
+The HTML edits are surgical: the original page is changed only where the fix goes, and the
+rest of the file stays byte for byte. The CSP is built from the hosts the page actually
+loads, so the fix does not break fonts, ads or embedded players.
+
+Reading the page source needs the worker to return it (`html=1`, see
+`WORKER-HTML-PATCH.md`). Without it, the pack still builds every file that does not need the
+source. A page that answers a non-200 status, or one that comes back cut off at the size cap,
+never gets an `index.html`: we do not hand back code we could not read whole.
 
 ## The tools
 

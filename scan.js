@@ -36,6 +36,15 @@
     {ar:'السياسات والتواصل',en:'Policies and contact',ids:['securitytxt','legal','cookienotice']}
   ];
   var HDRIDS=['csp','framing','nosniff','referrer','permissions'];
+  /* what the fix pack can build, and what it can only name. Same lists as fixers.js. */
+  var PICK={title:1,description:1,viewport:1,lang:1,legal:1,cookienotice:1,csp:1,framing:1,nosniff:1,referrer:1,permissions:1,hsts:1,http_redirect:1,securitytxt:1};
+  var ONLYMANUAL={https:1,redirects:1,status:1,speed:1,cors:1,cookies:1,banner:1,content:1};
+  if(window.LSCFix){PICK={};ONLYMANUAL={};var k;
+    for(k in window.LSCFix.IN_HTML)PICK[k]=1;for(k in window.LSCFix.IN_HEADERS)PICK[k]=1;
+    for(k in window.LSCFix.IN_REDIRECTS)PICK[k]=1;for(k in window.LSCFix.IN_FILE)PICK[k]=1;
+    for(k in window.LSCFix.MANUAL)ONLYMANUAL[k]=1;}
+  function canPick(x){return !!PICK[x.id]&&(x.status==='fail'||x.status==='warn')}
+  function isManual(x){return !!ONLYMANUAL[x.id]&&(x.status==='fail'||x.status==='warn')}
   var NOHDR={
     'github.io':'GitHub Pages','gitlab.io':'GitLab Pages','codeberg.page':'Codeberg Pages','neocities.org':'Neocities',
     'blogspot.com':'Blogger','wordpress.com':'WordPress.com','carrd.co':'Carrd','notion.site':'Notion Sites',
@@ -176,7 +185,9 @@
     x=soft(x);
     return '<div class="chk '+x.status+'"><div class="ic" title="'+esc(ar()?s[1]:s[2])+'">'+s[0]+'</div><div><h3>'+esc(nm(x.id))+'</h3><p>'+bd(ar()?x.ar:x.en)+'</p></div><div class="wt">'+(x.status==='na'?'':esc((ar()?'الوزن ':'weight ')+x.weight))+'</div>'+
       (fixOf(x)?'<div class="fix" style="grid-column:1/-1">'+bd(ar()?'الحل: '+fixOf(x):'Fix: '+fixOf(x))+'</div>':'')+
-      (CAPID[x.id]?'<div class="captag" style="grid-column:1/-1">'+esc(ar()?'غير متاح على هذه الاستضافة':'Not available on this host')+'</div>':'')+'</div>';
+      (CAPID[x.id]?'<div class="captag" style="grid-column:1/-1">'+esc(ar()?'غير متاح على هذه الاستضافة':'Not available on this host')+'</div>':'')+
+      (canPick(x)?'<label class="pick"><input type="checkbox" class="pickbox" value="'+esc(x.id)+'"><span>'+esc(ar()?'أصلح دي':'Fix this')+'</span></label>':
+       isManual(x)?'<div class="pick-manual">'+esc(ar()?'محتاجة السيرفر، مش بملف':'Needs the server, not a file')+'</div>':'')+'</div>';
   }
   function render(d){
     last=d; var c={pass:0,warn:0,fail:0,na:0};
@@ -190,6 +201,9 @@
       '<p class="sc-gline">'+esc(ar()?'الحرف اختصار للدرجة من 100. ويغطي هذه الفحوصات الـ21 فقط، وليس حكمًا على أمان الموقع.':'The letter is the score out of 100 in short form. It covers these 21 checks only, and it is not a verdict on whether the site is safe.')+'</p>'+
       ceilBlock(ce,d.score)+
       '<div id="deepboxslot"></div>'+
+      '<div class="fixbar" id="fixbar" hidden><div class="fixbar-t">'+esc(ar()?'المختار: ':'Selected: ')+'<b id="fixcount">0</b></div>'+
+      '<button class="btn btn-ghost btn-sm" type="button" id="fixall">'+esc(ar()?'اختر الكل':'Select all')+'</button>'+
+      '<button class="btn btn-gold btn-sm" type="button" id="fixgo" disabled>'+esc(ar()?'أصلح المختار':'Fix the selected')+'</button></div>'+
       '<p class="sc-sum">'+esc(ar()?'نعرض أولًا ما يحتاج إلى إصلاح، ثم ما نجح.':'What needs work comes first, then what passed.')+'</p>';
 
     SECTIONS.forEach(function(sec){
@@ -211,12 +225,36 @@
     document.getElementById('sh-link').addEventListener('click',function(){copy(shareLink(d),this)});
     document.getElementById('sh-txt').addEventListener('click',function(){copy(summary(d),this)});
     adLoad();
+    wireFix(d);
     Array.prototype.forEach.call(out.querySelectorAll('[data-copy]'),function(b){b.addEventListener('click',function(){copy(FIXTXT[Number(b.getAttribute('data-copy'))]||'',b)})});
     var dk=document.getElementById('deepboxslot'); if(dk){dk.innerHTML=deepBlock(d.host);
       var cb=document.getElementById('ownchk'), db=document.getElementById('deepbtn');
       if(cb&&db){cb.addEventListener('change',function(){db.disabled=!cb.checked})}
       if(db){db.addEventListener('click',function(){runDeep(d.host)})}
     }
+  }
+  function wireFix(d){
+    var bar=document.getElementById('fixbar'); if(!bar)return;
+    var boxes=Array.prototype.slice.call(out.querySelectorAll('.pickbox'));
+    if(!boxes.length)return;
+    bar.hidden=false;
+    var go=document.getElementById('fixgo'), cnt=document.getElementById('fixcount'), all=document.getElementById('fixall');
+    function chosen(){return boxes.filter(function(b){return b.checked}).map(function(b){return b.value})}
+    function sync(){
+      var n=chosen().length; cnt.textContent=n;
+      go.disabled=!n;
+      all.textContent=ar()?(n===boxes.length?'ألغِ الكل':'اختر الكل'):(n===boxes.length?'Clear all':'Select all');
+    }
+    boxes.forEach(function(b){b.addEventListener('change',sync)});
+    all.addEventListener('click',function(){
+      var on=chosen().length!==boxes.length;
+      boxes.forEach(function(b){b.checked=on}); sync();
+    });
+    go.addEventListener('click',function(){
+      var url=(d.finalUrl||d.url||('https://'+d.host));
+      location.href='fix?u='+encodeURIComponent(url)+'&ids='+encodeURIComponent(chosen().join(','));
+    });
+    sync();
   }
   function shareLink(d){return SITE+'?u='+encodeURIComponent(d.host)}
   function summary(d){
