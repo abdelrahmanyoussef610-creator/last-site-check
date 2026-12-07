@@ -1,8 +1,13 @@
 # Last Site Check
 
-A free website checker in Arabic and English: paste a public link and get a score out of 100
-with a report on HTTPS, security headers, cookie flags, CORS, SEO and mobile basics, plus a
-separate deep scan of the same page.
+Free browser tools and a website checker, in Arabic and English. The home page is a set of
+tools that run entirely in the visitor's browser (PDF and programming tools); the checker and
+the site stats each have their own page.
+
+- `/` - the tools (home page)
+- `/check` - the checker: 21 passive checks plus the deep checks, on one page
+- `/stats` - the site stats
+- `/checks`, `/about`, `/privacy`, `/terms` - reachable from the footer
 
 Live at <https://last-site-check.pages.dev/abdelrahmanyoussef610/>
 
@@ -17,9 +22,18 @@ credentials, tokens or account secrets belong in it.
 
 ## What is here
 
-- `index.html`, `checks.html`, `about.html`, `privacy.html`, `terms.html`, `404.html` - the
-  pages. Each carries its own title, description, canonical, Open Graph and Twitter tags.
-- `scan.html` and `scan.js` - the checker UI and its client logic. `scan.html` is `noindex`.
+- `index.html` - the tools home page. `check.html` - the checker. `stats.html` - the stats.
+- `tools/*.html` - one page per tool, each with its own title, description, canonical and
+  structured data. `tools/*.js` - that tool's logic. `tools/common.js` - the shared helpers
+  (file list, zip writer, downloads, bilingual text, lazy library loading).
+- `tools.css` - styles for the tool pages only, so the checker pages carry nothing extra.
+- `vendor/` - `pdf-lib` (MIT) for merging, splitting, rotating and building PDFs, and `pdf.js`
+  (Apache-2.0) for rendering pages to images. Both are served from this site, never a CDN, so
+  the `script-src 'self'` policy holds. Licences and sizes are in `vendor/LICENSES.md`.
+- `checks.html`, `about.html`, `privacy.html`, `terms.html`, `404.html` - the remaining pages.
+  Each carries its own title, description, canonical, Open Graph and Twitter tags.
+- `scan.html` and `scan.js` - `scan.html` is a `noindex` stub that forwards to `check.html`;
+  `scan.js` is the checker's client logic.
 - `lang.js` - the Arabic/English switch. `redirect.js` - legacy path redirects.
 - `config.js` - the one place that holds the worker endpoints and the ad switches.
 - `site.css`, `site.js`, `mark.svg`, `og.png` - styling, page behaviour, icon, share card.
@@ -36,6 +50,32 @@ well. That rewrite is why the file is reachable even if the dot-directory is mis
 The pages call a Cloudflare Worker, set in `config.js`. That worker is maintained separately
 and is not part of this repository. The page never talks to a scanned site directly: it sends
 the link to the worker, which fetches the page once and returns the result.
+
+## The tools
+
+Thirteen tools, all client-side: no upload, no server, no account. Each one is verified in a
+browser against real files before it ships.
+
+| Page | What it does | Engine |
+| --- | --- | --- |
+| `tools/merge` | join several PDFs, in the order chosen | pdf-lib, loaded on first press |
+| `tools/split` | one file per page, one range, or several ranges (zip) | pdf-lib |
+| `tools/rotate` | rotate all or selected pages by 90/180/270 | pdf-lib |
+| `tools/pdf-to-images` | render pages to PNG or JPEG at x1.5/x2/x3 | pdf.js |
+| `tools/images-to-pdf` | PNG/JPEG/WebP into one PDF, A4 or image size | pdf-lib |
+| `tools/json` | format, minify, validate, error line and column | none |
+| `tools/base64` | text and file to Base64, Base64 back to UTF-8 text | none |
+| `tools/url` | encode/decode, and a query-string breakdown | none |
+| `tools/hash` | MD5, SHA-1, SHA-256, SHA-384, SHA-512 for text or a file | Web Crypto + local MD5 |
+| `tools/regex` | matches, positions and capture groups | none |
+| `tools/uuid` | up to 100 v4 UUIDs, with formatting options | Web Crypto |
+| `tools/color` | HEX/RGB/HSL, plus contrast against white and black | none |
+| `tools/diff` | line diff, optionally ignoring spaces or case | none |
+
+The heavy engines load only when a tool is first used, so a tool page costs about 8 KB until
+then: pdf-lib is 525 KB, pdf.js is 320 KB plus a 1.06 MB worker. Audio and video tools are not
+built yet; they need a media engine (ffmpeg.wasm, roughly 30 MB) and that is a product decision
+before it is an engineering one.
 
 ## Local check
 

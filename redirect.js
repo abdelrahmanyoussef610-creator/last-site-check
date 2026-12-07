@@ -1,1 +1,1 @@
-(function(){try{location.replace('index.html'+location.search)}catch(e){}})();
+(function(){try{location.replace('check.html'+location.search)}catch(e){}})();

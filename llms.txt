@@ -1,6 +1,6 @@
 # Last Site Check
 
-> A free website checker. Paste a public link and get a score and a report on HTTPS, HSTS, security headers, cookie flags, CORS, SEO and mobile basics, plus deep checks for exposed files, leaked keys, reflected XSS and open redirects when the site owner confirms control.
+> Free browser tools plus a website checker. Thirteen client-side tools for PDF files and for programmers (merge, split, rotate, PDF to images, images to PDF, JSON, Base64, URL, hashes, regex, UUID, colours, text diff), none of which upload anything. The checker scores a public link on HTTPS, HSTS, security headers, cookie flags, CORS, SEO and mobile basics, with deep checks for exposed files, leaked keys, reflected XSS and open redirects once the owner confirms control.
 
 Canonical URL: https://last-site-check.pages.dev/abdelrahmanyoussef610/
 Author: Abdelrahman Youssef (عبدالرحمن يوسف)
@@ -8,14 +8,32 @@ Languages: Arabic (default) and English, switchable in the header.
 Cost: free, no sign-up, no account.
 Updated: December 2026
 
-## What it does
+## The tools
+
+- Every tool runs in the visitor's browser. No file is uploaded, no result is stored, and there
+  is no account.
+- PDF tools use pdf-lib and pdf.js, both served from this site.
+- [Merge PDF](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/merge), [Split PDF](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/split), [Rotate PDF](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/rotate), [PDF to images](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/pdf-to-images), [Images to PDF](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/images-to-pdf)
+- [JSON](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/json), [Base64](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/base64), [URL](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/url), [Hashes](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/hash), [Regex](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/regex), [UUID](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/uuid), [Colour](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/color), [Text diff](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/diff)
+- Audio and video tools are not built yet.
+
+## What the checker does
 
 - Reads a public page once, as a visitor would, and scores what it sees.
 - 21 passive checks: HTTPS and the certificate it was served with, HTTP to HTTPS redirect, HSTS, redirect count, status code, response time, Content-Security-Policy, clickjacking protection, MIME sniffing, Referrer-Policy, Permissions-Policy, CORS, cookie flags, server version disclosure, page title, meta description, viewport tag, page language, security.txt, terms and privacy links, cookie notice.
 - Deep checks, only after the owner confirms control: exposed files such as .env and .git, backup and editor leftovers, admin panels, error-based SQL injection, path traversal, CRLF injection, reflected XSS, open redirects, published source maps, outdated JavaScript libraries, TRACE, robots.txt leaks.
 - The score is out of 100 and the letter is a short form of it. The deep score is separate and always shown on its own line.
 
-## What it does not do
+## The tools
+
+- Every tool runs in the visitor's browser. No file is uploaded, no result is stored, and there
+  is no account.
+- PDF tools use pdf-lib and pdf.js, both served from this site.
+- [Merge PDF](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/merge), [Split PDF](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/split), [Rotate PDF](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/rotate), [PDF to images](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/pdf-to-images), [Images to PDF](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/images-to-pdf)
+- [JSON](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/json), [Base64](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/base64), [URL](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/url), [Hashes](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/hash), [Regex](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/regex), [UUID](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/uuid), [Colour](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/color), [Text diff](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/diff)
+- Audio and video tools are not built yet.
+
+## What the checker does not do
 
 - No penetration testing beyond the checks listed above: no password guessing, no wordlists, no fuzzing, no attempt to break in, and no reading of a site's server-side code.
 - Nothing is stored: no page, no result, no link after the check.
@@ -23,7 +41,9 @@ Updated: December 2026
 
 ## Pages
 
-- [Checker](https://last-site-check.pages.dev/abdelrahmanyoussef610/)
+- [Tools (home)](https://last-site-check.pages.dev/abdelrahmanyoussef610/)
+- [Checker](https://last-site-check.pages.dev/abdelrahmanyoussef610/check)
+- [Site stats](https://last-site-check.pages.dev/abdelrahmanyoussef610/stats)
 - [What we check](https://last-site-check.pages.dev/abdelrahmanyoussef610/checks)
 - [About](https://last-site-check.pages.dev/abdelrahmanyoussef610/about)
 - [Privacy](https://last-site-check.pages.dev/abdelrahmanyoussef610/privacy)

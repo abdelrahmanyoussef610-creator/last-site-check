@@ -10,3 +10,17 @@
 /privacy  /privacy.html  200
 /terms  /terms.html  200
 /stats  /stats.html  200
+/check  /check.html  200
+/tools/merge  /tools/merge.html  200
+/tools/split  /tools/split.html  200
+/tools/rotate  /tools/rotate.html  200
+/tools/pdf-to-images  /tools/pdf-to-images.html  200
+/tools/images-to-pdf  /tools/images-to-pdf.html  200
+/tools/json  /tools/json.html  200
+/tools/base64  /tools/base64.html  200
+/tools/url  /tools/url.html  200
+/tools/hash  /tools/hash.html  200
+/tools/regex  /tools/regex.html  200
+/tools/uuid  /tools/uuid.html  200
+/tools/color  /tools/color.html  200
+/tools/diff  /tools/diff.html  200
