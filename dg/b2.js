@@ -137,7 +137,7 @@ piece({
       if (!mon) say(s, 'الرئيسي مُطفأ، فلا يمكن لمس التوابع.', 'The master is off, so the children cannot be touched.');
       else if (n === 3) say(s, 'الثلاثة مفعّلة.', 'All three are on.');
       else if (n === 0) say(s, 'التوابع مطفأة كلها.', 'Every child is off.');
-      else say(s, n + ' من 3 مفعّلة، والرئيسي ليس على كل حال.', n + ' of 3 on, so the master is not fully on.');
+      else say(s, ar(n) + ' من ٣ مفعّلة، والرئيسي ليس على كل حال.', n + ' of 3 on, so the master is not fully on.');
     }
     on(master, 'click', function(){ mon = !mon; paint(); });
     paint();
@@ -233,7 +233,7 @@ piece({
   keys_en: 'Each handle takes the arrows; Home and End go to the ends.',
   build: function(stage){
     var el = mk('<div class="d-panel rt">' +
-      '<div class="x-hd"><span class="x-t">' + T('نطاق الميزانية', 'Budget range') + '</span><span class="x-k">' + T('فارق 8', 'gap 8') + '</span></div>' +
+      '<div class="x-hd"><span class="x-t">' + T('نطاق الميزانية', 'Budget range') + '</span><span class="x-k">' + T('فارق ٨', 'gap 8') + '</span></div>' +
       '<div class="rt-tr">' +
         '<span class="rt-bg" aria-hidden="true"></span><span class="rt-fill" aria-hidden="true"></span>' +
         '<button class="rt-h" type="button" role="slider" data-h="0" aria-label="' + TA('الحد الأدنى', 'Lower bound') + '"></button>' +

@@ -3,6 +3,7 @@
 'use strict';
 var D = window.DGK, mk = D.mk, q = D.q, on = D.on, say = D.say, later = D.later, TA = D.TA, T = D.T;
 var P = window.DGP;
+function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
 function piece(o){ P.push(o); }
 
 piece({
@@ -17,8 +18,8 @@ piece({
     var el = mk('<div class="dnx"><button class="dnx-b" type="button"><span class="dnx-t"></span>' +
       '<span class="dnx-a" aria-hidden="true"><svg viewBox="0 0 20 12" width="20" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h17"/><path d="M12 1l5 5-5 5"/></svg><svg viewBox="0 0 20 12" width="20" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h17"/><path d="M12 1l5 5-5 5"/></svg></span></button><span class="dnx-s" role="status" aria-live="polite"></span></div>');
     var t = q(el, '.dnx-t'), s = q(el, '.dnx-s'), n = 1;
-    say(t, 'الخطوة ' + n, 'Step ' + n);
-    on(q(el, '.dnx-b'), 'click', function(){ n = n >= 4 ? 1 : n + 1; say(t, 'الخطوة ' + n, 'Step ' + n); say(s, 'أنت في الخطوة ' + n + ' من 4.', 'You are on step ' + n + ' of 4.'); });
+    say(t, 'الخطوة ' + ar(n), 'Step ' + n);
+    on(q(el, '.dnx-b'), 'click', function(){ n = n >= 4 ? 1 : n + 1; say(t, 'الخطوة ' + ar(n), 'Step ' + n); say(s, 'أنت في الخطوة ' + ar(n) + ' من ٤.', 'You are on step ' + n + ' of 4.'); });
     stage.appendChild(el);
   }
 });

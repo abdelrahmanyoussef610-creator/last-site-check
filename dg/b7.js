@@ -4,6 +4,7 @@
 var K = window.DGK, T = K.T, TA = K.TA, mk = K.mk, q = K.q, qa = K.qa, on = K.on, clamp = K.clamp,
     say = K.say, loop = K.loop, later = K.later, drag = K.drag;
 var P = window.DGP;
+function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
 function piece(o){ P.push(o); }
 
 piece({
@@ -153,7 +154,7 @@ piece({
         b.setAttribute('data-done', done[i] ? '1' : '0');
       });
       var n = done.filter(Boolean).length;
-      say(c, n + ' من 3', n + ' of 3');
+      say(c, ar(n) + ' من ٣', n + ' of 3');
       el.setAttribute('data-all', n === 3 ? '1' : '0');
     }
     paint();
@@ -203,7 +204,7 @@ piece({
   build: function(stage){
     var el = mk('<div class="d-panel lw">' +
       '<div class="lw-w"><div class="lw-z" aria-hidden="true">' + T('احذف', 'Delete') + '</div>' +
-        '<div class="lw-r"><span class="lw-t">' + T('مسودّة قديمة', 'An old draft') + '</span><span class="lw-d">' + T('12 نوفمبر', '12 Nov') + '</span></div>' +
+        '<div class="lw-r"><span class="lw-t">' + T('مسودّة قديمة', 'An old draft') + '</span><span class="lw-d">' + T('١٢ نوفمبر', '12 Nov') + '</span></div>' +
       '</div>' +
       '<div class="lw-a"><button class="lw-b" type="button">' + T('حذف', 'Delete') + '</button><span class="lw-s"></span></div>' +
     '</div>');

@@ -89,7 +89,7 @@ piece({
       cross.setAttribute('x1', c[0]); cross.setAttribute('x2', c[0]);
       dot.setAttribute('cx', c[0]); dot.setAttribute('cy', c[1]);
       val.textContent = pts[at] + ' ms';
-      say(n, 'القياس ' + (at + 1) + ' من ' + pts.length + '.', 'Reading ' + (at + 1) + ' of ' + pts.length + '.');
+      say(n, 'القياس ' + ar(at + 1) + ' من ' + ar(pts.length) + '.', 'Reading ' + (at + 1) + ' of ' + pts.length + '.');
     }
     function fromX(x){
       var r = svg.getBoundingClientRect();
@@ -132,7 +132,7 @@ piece({
       pr.style.strokeDashoffset = C * (1 - v / 100);
       n.textContent = String(v);
       d.setAttribute('aria-valuenow', v);
-      say(s, v === 100 ? 'مكتمل.' : 'بقي ' + (100 - v) + ' من 100.', v === 100 ? 'Complete.' : (100 - v) + ' of 100 left.');
+      say(s, v === 100 ? 'مكتمل.' : 'بقي ' + ar(100 - v) + ' من ١٠٠.', v === 100 ? 'Complete.' : (100 - v) + ' of 100 left.');
     }
     function fromPoint(e){
       var r = d.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
@@ -210,7 +210,7 @@ piece({
       n.textContent = String(v);
       var diff = v - base;
       el.setAttribute('data-up', diff >= 0 ? '1' : '0');
-      say(d, (diff >= 0 ? '+' : '') + diff + ' عن أمس', (diff >= 0 ? '+' : '') + diff + ' vs yesterday');
+      say(d, (diff >= 0 ? '+' : '') + ar(diff) + ' عن أمس', (diff >= 0 ? '+' : '') + diff + ' vs yesterday');
     }
     qa(el, '.dk-s').forEach(function(b){
       on(b, 'click', function(){ v = Math.max(0, v + parseInt(b.getAttribute('data-d'), 10)); paint(); });
@@ -246,7 +246,7 @@ piece({
       spec.style.fontSize = v + 'px';
       spec.style.lineHeight = '1.35';
       n.textContent = String(v);
-      say(o, 'سطر بارتفاع ' + Math.round(v * 1.35) + ' بكسل.', 'A line of ' + Math.round(v * 1.35) + ' pixels.');
+      say(o, 'سطر بارتفاع ' + ar(Math.round(v * 1.35)) + ' بكسل.', 'A line of ' + Math.round(v * 1.35) + ' pixels.');
     }
     on(inp, 'input', paint);
     paint();

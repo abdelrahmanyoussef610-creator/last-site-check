@@ -224,7 +224,7 @@ piece({
   build: function(stage){
     var el = mk('<div class="d-panel ct">' +
       '<div class="ct-t">' +
-        '<div class="ct-m"><span class="ct-k">' + T('الدخول', 'Entry') + '</span><b>' + T('مقعد 14', 'Seat 14') + '</b><i>' + T('القاعة الثانية', 'Hall two') + '</i></div>' +
+        '<div class="ct-m"><span class="ct-k">' + T('الدخول', 'Entry') + '</span><b>' + T('مقعد ١٤', 'Seat 14') + '</b><i>' + T('القاعة الثانية', 'Hall two') + '</i></div>' +
         '<div class="ct-s"><span class="ct-k">' + T('الحجز', 'Stub') + '</span><b>#4821</b></div>' +
       '</div>' +
       '<button class="ct-b" type="button"></button>' +
@@ -338,7 +338,7 @@ piece({
       opts[1].setAttribute('aria-pressed', yearly ? 'true' : 'false');
       v.textContent = yearly ? '39' : '49';
       say(u, yearly ? '/ شهر، تُدفع سنويًا' : '/ شهر', yearly ? '/ month, billed yearly' : '/ month');
-      say(n, yearly ? 'توفّر 120 ج.م في السنة.' : 'الدفع السنوي يوفّر 120 ج.م.', yearly ? 'You save 120 EGP a year.' : 'Yearly billing saves 120 EGP.');
+      say(n, yearly ? 'توفّر ١٢٠ ج.م في السنة.' : 'الدفع السنوي يوفّر ١٢٠ ج.م.', yearly ? 'You save 120 EGP a year.' : 'Yearly billing saves 120 EGP.');
     }
     opts.forEach(function(o){ on(o, 'click', function(){ yearly = o.getAttribute('data-p') === 'y'; paint(); }); });
     on(el, 'keydown', function(e){

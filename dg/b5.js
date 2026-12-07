@@ -4,6 +4,7 @@
 var K = window.DGK, T = K.T, TA = K.TA, mk = K.mk, q = K.q, qa = K.qa, on = K.on, clamp = K.clamp,
     say = K.say, loop = K.loop, later = K.later;
 var P = window.DGP;
+function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
 function piece(o){ P.push(o); }
 
 piece({
@@ -112,7 +113,7 @@ piece({
         b.setAttribute('data-st', i < at ? 'done' : (i === at ? 'now' : 'next'));
         b.setAttribute('aria-current', i === at ? 'step' : 'false');
       });
-      say(txt, 'الخطوة ' + (at + 1) + ' من 4', 'Step ' + (at + 1) + ' of 4');
+      say(txt, 'الخطوة ' + ar(at + 1) + ' من ٤', 'Step ' + (at + 1) + ' of 4');
       say(next, at === 3 ? 'تم' : 'التالي', at === 3 ? 'Done' : 'Next');
       next.disabled = at === 3;
     }
@@ -263,7 +264,7 @@ piece({
   keys_en: 'The show button raises a toast; Tab reaches the undo.',
   build: function(stage){
     var el = mk('<div class="d-panel ot">' +
-      '<button class="ot-go" type="button">' + T('احذف 3 عناصر', 'Delete 3 items') + '</button>' +
+      '<button class="ot-go" type="button">' + T('احذف ٣ عناصر', 'Delete 3 items') + '</button>' +
       '<div class="ot-t" data-on="0" role="status">' +
         '<svg class="ot-r" viewBox="0 0 28 28" aria-hidden="true"><circle class="ot-tr" cx="14" cy="14" r="11"/><circle class="ot-pr" cx="14" cy="14" r="11"/></svg>' +
         '<span class="ot-m"></span>' +
@@ -283,7 +284,7 @@ piece({
     }
     function show(){
       toast.setAttribute('data-on', '1');
-      say(m, 'حُذفت 3 عناصر.', '3 items deleted.');
+      say(m, 'حُذفت ٣ عناصر.', '3 items deleted.');
       say(s, 'يختفي بعد أربع ثوان.', 'It goes in four seconds.');
       var t0 = performance.now();
       if (tickT) tickT();

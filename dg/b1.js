@@ -149,7 +149,7 @@ piece({
       b.setAttribute('aria-pressed', on_ ? 'true' : 'false');
       el.setAttribute('data-on', on_ ? '1' : '0');
       if (anim){ n.setAttribute('data-pop', '1'); later(function(){ n.removeAttribute('data-pop'); }, 260); }
-      say(c, on_ ? 'صوتك مسجّل' : '128 صوتًا', on_ ? 'Your vote is in' : '128 votes');
+      say(c, on_ ? 'صوتك مسجّل' : '١٢٨ صوتًا', on_ ? 'Your vote is in' : '128 votes');
     }
     on(b, 'click', function(){ on_ = !on_; paint(true); });
     paint(false);
@@ -179,7 +179,7 @@ piece({
       n.textContent = String(count);
       ring.style.setProperty('--p', String(Math.round(count / FULL * 100)));
       el.setAttribute('data-full', count >= FULL ? '1' : '0');
-      say(l, count >= FULL ? 'اكتملت' : 'من 12', count >= FULL ? 'Complete' : 'of 12');
+      say(l, count >= FULL ? 'اكتملت' : 'من ١٢', count >= FULL ? 'Complete' : 'of 12');
       b.setAttribute('aria-label', TA('اضغط', 'Press') + ' ' + count + ' / ' + FULL);
     }
     function wave(x, y){
@@ -236,7 +236,7 @@ piece({
     var armed = false, gone = false, timer = null;
     function paint(){
       if (gone){
-        say(l, 'حُذف 14 ملفًا', '14 files deleted');
+        say(l, 'حُذف ١٤ ملفًا', '14 files deleted');
         el.setAttribute('data-s', 'gone');
         say(h, 'يمكنك التراجع عن الحذف.', 'You can undo the delete.');
         say(u, 'تراجع', 'Undo');
@@ -250,7 +250,7 @@ piece({
         u.style.display = 'none';
         return;
       }
-      say(l, 'حذف 14 ملفًا', 'Delete 14 files');
+      say(l, 'حذف ١٤ ملفًا', 'Delete 14 files');
       el.removeAttribute('data-s');
       say(h, 'لن يُحذف شيء بالضغطة الأولى.', 'Nothing is deleted by the first press.');
       u.style.display = 'none';
