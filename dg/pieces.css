@@ -1704,3 +1704,8 @@ html[dir="rtl"] .dbg2[data-on="1"] .dbg2-k::after{transform:translateX(-15px)}
 .dst-v,.ddt-e{display:block;margin-top:6px;font:800 12px/1 var(--font);color:var(--sf-txt)}
 .ddt-e{display:flex;justify-content:space-between;font:700 9px/1 ui-monospace,Menlo,monospace;color:var(--sf-dim);margin-top:5px}
 .dty-s,.dlg-s,.dru-s,.dst-s,.ddt-s{display:block;margin-top:7px;font:600 11px/1.5 var(--font);color:var(--sf-dim);min-height:16px}
+
+/* ---- Arabic-Indic digits get a hair of air ------------------------------ */
+/* U+0660 is a dot; set tight it reads as a full stop. Only lines that carry
+   Arabic-Indic digits take the extra tracking, so words stay as they were. */
+[data-num="1"]{letter-spacing:.06em}

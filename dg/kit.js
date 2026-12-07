@@ -13,7 +13,9 @@ function pad(n){ return (n < 10 ? '0' : '') + n; }
 function clock(sec){ sec = Math.max(0, Math.round(sec)); return Math.floor(sec / 60) + ':' + pad(sec % 60); }
 function TA(ar, en){ return lang() === 'en' ? en : ar; }
 function lang(){ return document.documentElement.getAttribute('data-lang') === 'en' ? 'en' : 'ar'; }
-function say(el, ar, en){ el.setAttribute('data-ar', ar); el.setAttribute('data-en', en); el.textContent = lang() === 'en' ? en : ar; }
+function say(el, ar, en){ el.setAttribute('data-ar', ar); el.setAttribute('data-en', en);
+  var t = lang() === 'en' ? en : ar; el.textContent = t;
+  if (lang() !== 'en' && /[\u0660-\u0669]/.test(t)) el.setAttribute('data-num','1'); else el.removeAttribute('data-num'); }
 function on(el, ev, fn, opt){ el.addEventListener(ev, fn, opt); var off = function(){ el.removeEventListener(ev, fn, opt); }; if (bag) bag.push(off); return off; }
 function tick(now){
   raf = 0;
