@@ -5,10 +5,12 @@
   var out = document.getElementById('fixout');
   var CFG = window.CMS_CONFIG || {};
   var SCAN = CFG.scanUrl || '';
+  /* same-origin Pages Function that fetches the page for us: no CORS, no worker change */
+  var PAGE = CFG.pageUrl || '/api/page';
   var q = new URLSearchParams(location.search);
   var target = q.get('u') || '';
   var ids = (q.get('ids') || '').split(',').filter(Boolean);
-  var state = { scan: null, html: null, truncated: false, pack: null, err: '' };
+  var state = { scan: null, html: null, truncated: false, pack: null, err: '', route: '', blocked: false, code: 0 };
 
   function ar() { return root.getAttribute('data-lang') === 'ar'; }
   function t(a, b) { return ar() ? a : b; }
@@ -42,8 +44,17 @@
     });
   }
 
-  /* Some hosts send CORS headers on their pages; when they do we read the page directly
-     and the worker does not have to hand it back. */
+  /* Route 1: the site's own Pages Function, same origin, so no CORS is involved. */
+  function pageFetch(url) {
+    return getJson(PAGE + '?u=' + encodeURIComponent(url), 22000)
+      .then(function (d) {
+        if (!d || d.ok === false || typeof d.html !== 'string' || !d.html.length) return null;
+        return { html: d.html, truncated: !!d.htmlTruncated, status: Number(d.status) || 0, url: d.url || '', route: 'page' };
+      })
+      .catch(function () { return null; });
+  }
+
+  /* Route 2: some hosts send CORS headers on their pages; when they do we read the page directly. */
   function directFetch(url) {
     if (!window.fetch) return Promise.resolve(null);
     return new Promise(function (resolve) {
@@ -55,7 +66,7 @@
           if (!r.ok || ct.indexOf('html') < 0) throw new Error('skip');
           return r.text();
         })
-        .then(function (txt) { if (to) clearTimeout(to); resolve(txt && txt.length > 200 ? txt : null); })
+        .then(function (txt) { if (to) clearTimeout(to); resolve(txt && txt.length > 200 ? { html: txt, truncated: false, status: 200, url: url, route: 'direct' } : null); })
         .catch(function () { if (to) clearTimeout(to); resolve(null); });
     });
   }
@@ -67,13 +78,23 @@
       .then(function (d) {
         if (!d || !d.ok) { showErr(d && d.error); return; }
         state.scan = d;
-        /* a page that answered 403 or 5xx is a block page, not the site: never edit that */
+        /* the checker's own status check is the first signal that this is a block page */
         state.blocked = (d.checks || []).some(function (c) { return c.id === 'status' && c.status === 'fail'; });
-        state.html = !state.blocked && typeof d.html === 'string' && d.html.length ? d.html : null;
-        state.truncated = !state.blocked && !!d.htmlTruncated;
-        if (state.blocked || state.html || state.truncated) { build(); return; }
-        return directFetch(d.finalUrl || d.url || target).then(function (txt) {
-          state.html = txt;
+        return pageFetch(target).then(function (src) {
+          if (!src) return directFetch(d.finalUrl || d.url || target);
+          return src;
+        }).then(function (src) {
+          if (src) {
+            state.route = src.route;
+            state.code = src.status || 0;
+            /* a 403 or 5xx body is a block page, not the site: never edit that */
+            if (src.status && src.status !== 200) state.blocked = true;
+            state.html = src.html;
+            state.truncated = !!src.truncated;
+          } else {
+            state.route = 'none';
+            state.html = null;
+          }
           build();
         });
       })
@@ -148,13 +169,20 @@
   }
 
   /* ---------- render ---------- */
+  function srcLine() {
+    var r = state.route;
+    if (r === 'page') return t('كود الصفحة: من خدمة الموقع نفسها' + (state.code && state.code !== 200 ? ' (رد بكود ' + state.code + ')' : '') + '.', 'Page source: from the site\'s own service' + (state.code && state.code !== 200 ? ' (answered ' + state.code + ')' : '') + '.');
+    if (r === 'direct') return t('كود الصفحة: قُرئ مباشرة من الموقع.', 'Page source: read directly from the site.');
+    return t('كود الصفحة: ما وصلناش.', 'Page source: not available.');
+  }
+
   function render() {
     var p = state.pack, host = p.host;
     if (state.blocked) {
       /* a 403 or 5xx page is a block page: its headers are not the site's either, so no pack */
       out.innerHTML = '<div class="card fx-card"><h3>' + esc(t('الموقع رد بكود غير 200', 'The site answered with a non-200 status')) + '</h3>' +
-        '<p class="fx-sub">' + esc(t('اللي وصلنا صفحة حجب أو خطأ، مش موقعك. لو بنينا ملفات من صفحة زي دي هنكون بنصلح كود مش بتاعك، فما بنّاش حاجة. جرّب تفحص تاني بعد شوية، أو من متصفح عادي.',
-          'What came back is a block or error page, not your site. Building files from a page like that would mean editing code that is not yours, so nothing is built. Check again in a while, or from a normal browser.')) + '</p>' +
+        '<p class="fx-sub">' + esc(t('اللي وصلنا صفحة حجب أو خطأ' + (state.code ? ' (كود ' + state.code + ')' : '') + '، مش موقعك. لو بنينا ملفات من صفحة زي دي هنكون بنصلح كود مش بتاعك، فما بنّاش حاجة. جرّب تفحص تاني بعد شوية، أو من متصفح عادي.',
+          'What came back is a block or error page' + (state.code ? ' (status ' + state.code + ')' : '') + ', not your site. Building files from a page like that would mean editing code that is not yours, so nothing is built. Check again in a while, or from a normal browser.')) + '</p>' +
         '<a class="btn btn-ghost btn-sm" href="check?u=' + encodeURIComponent(host) + '">' + esc(t('ارجع لصفحة الفحص', 'Back to the check page')) + '</a></div>';
       return;
     }
@@ -164,17 +192,16 @@
         : t('مفيش ولا واحدة من اللي اخترتها بتتصلح بملف في الموقع. التفاصيل تحت.', 'None of the issues you picked can be fixed with a file on the site. Details below.')) + '</p></div>' +
       '<div class="fx-counts"><span class="pill pass">' + esc(t('اتصلح ', 'fixed ')) + p.fixed.length + '</span>' +
       '<span class="pill na">' + esc(t('ملفات ', 'files ')) + p.files.length + '</span>' +
-      (p.manual.length ? '<span class="pill warn">' + esc(t('يدوي ', 'manual ')) + p.manual.length + '</span>' : '') + '</div></div>';
+      (p.manual.length ? '<span class="pill warn">' + esc(t('يدوي ', 'manual ')) + p.manual.length + '</span>' : '') + '</div></div>' +
+      '<p class="fx-src">' + esc(srcLine()) + '</p>';
 
+    if (state.truncated && state.html) {
+      h += '<div class="fx-note warn">' + esc(t('الصفحة أكبر من 500 كيلوبايت، فاللي وصلنا منها مقطوع، فما بنيناش index.html. الملفات التانية جاهزة تحت.',
+        'The page is over 500 KB, so what arrived was cut off and no index.html was built. The other files are below.')) + '</div>';
+    }
     if (!state.html) {
-      h += '<div class="fx-note warn">' + esc(state.blocked
-        ? t('الموقع رد بكود غير 200، يعني اللي وصلنا صفحة حجب أو خطأ مش موقعك. ما بنعدّلش كود مش بتاعك؛ الملفات التانية جاهزة تحت.',
-            'The site answered with a non-200 status, so what came back is a block or error page, not your site. We do not edit code that is not yours; the other files are below.')
-        : state.truncated
-        ? t('الصفحة أكبر من الحد، فما نقدرش نرجعها كاملة، وبالتالي ما نبناش ملف HTML. الملفات التانية جاهزة تحت.',
-            'The page is over the size limit, so it cannot be handed back whole and no HTML file is built. The other files are below.')
-        : t('خدمة الفحص ما رجّعتش كود الصفحة، والموقع ما سمحش بقراءته مباشرة. الملفات اللي مش محتاجة الكود جاهزة تحت، أما تعديل HTML فيحتاج مصدر الصفحة.',
-            'The checking service did not return the page source and the site did not allow reading it directly. The files that do not need it are below; HTML edits need the source.')) + '</div>';
+      h += '<div class="fx-note warn">' + esc(t('ما قدرناش نقرا كود الصفحة: خدمة الموقع ما رجّعتهوش، والموقع ما سمحش بقراءته مباشرة. الملفات اللي مش محتاجة الكود جاهزة تحت، أما تعديل HTML فيحتاج مصدر الصفحة.',
+        'We could not read the page source: the site service did not return it, and the site did not allow reading it directly. The files that do not need it are below; HTML edits need the source.')) + '</div>';
     }
     if (p.fixed.length) {
       h += '<div class="card fx-card"><h3>' + esc(t('اللي اتصلح', 'What was fixed')) + '</h3><ul class="fx-list">' +

@@ -390,3 +390,4 @@ html[lang="ar"] .st-sub{letter-spacing:0;text-transform:none;font-size:var(--f-s
 .fx-btns{display:flex;gap:8px}
 .fx-note-in{margin:0;padding:10px 16px;font-size:13px;color:var(--dim);line-height:1.7;border-bottom:1px solid var(--line)}
 .fx-code{margin:0;max-height:360px;overflow:auto;padding:14px 16px;background:#050814;color:#dfe4f5;font:12px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;tab-size:2;direction:ltr;text-align:left}
+.fx-src{margin:6px 0 0;font-size:12.5px;color:var(--faint)}
