@@ -1879,3 +1879,37 @@ html[dir="rtl"] .dbg2[data-on="1"] .dbg2-k::after{transform:translateX(-15px)}
 .cun-w{flex:1}
 .cun-back{padding:4px 9px;font-size:10px}
 .cst-s,.cem-s,.ccv-s,.clg-s,.cun-s{display:block;font:600 11px/1.5 var(--font);color:var(--sf-dim);min-height:16px}
+
+/* ---- cards, batch 6 ----------------------------------------------------- */
+.csh,.cbk,.cwn{max-width:250px;margin:0 auto;text-align:start;align-content:center}
+.csh-t,.cbk-t,.cwn-t{display:block;font:800 13px/1.3 var(--font);color:var(--sf-txt);margin-bottom:6px}
+.csh-r{display:flex;flex-wrap:wrap;gap:6px}
+.csh-o{padding:5px 9px;border-radius:5px;border:1px solid var(--sf-ctl-line);background:var(--sf-well);
+  font:700 10.5px/1.3 var(--font);color:var(--sf-txt);cursor:pointer}
+.csh-o[aria-pressed="true"]{background:var(--a);border-color:var(--a);color:#fff}
+.cbk-all,.cbk-r{display:flex;align-items:center;gap:7px;font:600 11px/1.9 var(--font);color:var(--sf-txt);cursor:pointer}
+.cbk-all{border-bottom:1px solid var(--sf-line);padding-bottom:3px;margin-bottom:2px;font-weight:700}
+.cbk-all input,.cbk-r input{margin:0;accent-color:var(--a);width:13px;height:13px}
+.cwn-r{display:grid;gap:5px;margin-bottom:7px}
+.cwn-o{padding:6px 9px;border-radius:5px;border:1px solid var(--sf-ctl-line);background:var(--sf-well);
+  font:700 11px/1.3 var(--font);color:var(--sf-txt);cursor:pointer;text-align:start;transition:opacity .16s ease}
+.cwn-o[aria-pressed="true"]{border-color:var(--a);box-shadow:inset 0 0 0 1px var(--a)}
+.cwn-o[data-dim="1"]{opacity:.45}
+.cwn-o:disabled{opacity:.6;cursor:default}
+.cwn-ok{justify-self:start;padding:6px 12px;border-radius:5px;border:1px solid var(--a);background:transparent;
+  font:800 11px/1 var(--font);color:var(--a);cursor:pointer;margin-bottom:4px}
+.cwn-ok:hover:not(:disabled){background:var(--a);color:var(--sf-bg)}
+.cwn-ok:disabled{opacity:.5;border-color:var(--sf-ctl-line);color:var(--sf-dim);cursor:default}
+.csh-s,.cbk-s,.cwn-s{display:block;font:600 11px/1.5 var(--font);color:var(--sf-dim);min-height:16px}
+
+/* ---- checkboxes drawn by hand, both states ------------------------------ */
+.cin-i input,.cbk-all input,.cbk-r input{appearance:none;-webkit-appearance:none;position:relative;flex:none;
+  width:13px;height:13px;margin:0;border-radius:3px;border:1px solid var(--sf-ctl-line);
+  background:var(--sf-well);cursor:pointer}
+.cin-i input:checked,.cbk-all input:checked,.cbk-r input:checked{background:var(--a);border-color:var(--a)}
+.cin-i input:checked::after,.cbk-all input:checked::after,.cbk-r input:checked::after{content:"✓";
+  position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:800 9px/1 var(--font)}
+.cbk-all input:indeterminate{background:var(--a);border-color:var(--a)}
+.cbk-all input:indeterminate::after{content:"–";position:absolute;inset:0;display:grid;place-items:center;
+  color:#fff;font:800 10px/1 var(--font)}
+.cin-i input:focus-visible,.cbk-all input:focus-visible,.cbk-r input:focus-visible{outline:2px solid var(--a);outline-offset:2px}
