@@ -42,7 +42,9 @@ select.tin{min-height:46px;cursor:pointer}
 .kv{width:100%;border-collapse:collapse;font-size:var(--f-sm)}
 .kv th,.kv td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
 .kv th{color:var(--dim);font-weight:700;white-space:nowrap;width:1%}
-.kv td code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;direction:ltr;display:inline-block;word-break:break-all}
+.kv td{display:flex;align-items:flex-start;gap:8px}
+.kv td code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;direction:ltr;display:block;flex:1 1 auto;min-width:0;word-break:break-all}
+.kv td .iconbtn{flex:0 0 auto;margin-inline-start:auto}
 .prev{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:var(--u4) 0 0}
 .prev figure{margin:0;background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center}
 .prev canvas,.prev img{max-width:100%;height:auto;border-radius:6px;background:#fff;display:block;margin:0 auto}
