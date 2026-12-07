@@ -3,6 +3,7 @@
 'use strict';
 var D = window.DGK, mk = D.mk, q = D.q, on = D.on, say = D.say, later = D.later, TA = D.TA, T = D.T;
 var P = window.DGP;
+var pad2 = D.pad2;
 function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
 function piece(o){ P.push(o); }
 function track(el, knob, getP, setP){
@@ -46,27 +47,41 @@ piece({
 });
 
 piece({
-  id: 'range-words', cat: 'range', accent: 'plum', form: 'square',
-  ar: 'شريط قيمته كلمة لا رقم', en: 'A slider whose value is a word, not a number',
-  ar_note: 'أربع وقفات مسمّاة: هادئ، عادي، سريع، أقصى. الكلمة تُقرأ أسرع من ٧٣٪، ولا تحتاج إلى ترجمة في الرأس.',
-  en_note: 'Four named stops: quiet, normal, fast, maximum. A word reads faster than 73 per cent, and needs no translating in the head.',
-  tags: 'slider stops words levels named',
-  keys_ar: 'الأسهم تنقل بين الوقفات.',
-  keys_en: 'Arrow keys move between the stops.',
+  id: 'range-reminder', cat: 'range', accent: 'plum', form: 'pill',
+  ar: 'شريط يضبط موعد التذكير بالسحب عبر اليوم',
+  en: 'A slider that sets a reminder by dragging through the day',
+  ar_note: 'اسحب عبر أربع وعشرين ساعة بخُطى ربع ساعة، والقيمة تقول الوقت المطلق والباقي معًا: بعد كم ساعة وكم الدقيقة على الساعة. الوقت نفسه يبقى بالأرقام اللاتينية لأنه موضع على مدار الساعة.',
+  en_note: 'Drag across twenty four hours in quarter-hour steps and the value gives both the absolute time and what is left: how many hours away, and the clock time. The clock itself stays in Latin digits because it is a position on the dial.',
+  tags: 'reminder time later schedule slider day hours',
+  keys_ar: 'الأسهم تنقل ربع ساعة، وHome وEnd إلى أول اليوم وآخره.',
+  keys_en: 'The arrows move a quarter of an hour; Home and End go to the start and end of the day.',
   build: function(stage){
-    var el = mk('<div class="drw"><div class="drw-t"><span class="drw-f" aria-hidden="true"></span><span class="drw-k" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="3" aria-valuenow="1" aria-label="' + TA('السرعة', 'Speed') + '"></span></div><span class="drw-v"></span><span class="drw-s" role="status" aria-live="polite"></span></div>');
-    var t = q(el,'.drw-t'), f = q(el,'.drw-f'), k = q(el,'.drw-k'), v = q(el,'.drw-v'), s = q(el,'.drw-s'), i = 1;
-    var words = [['هادئ','Quiet'],['عادي','Normal'],['سريع','Fast'],['أقصى','Maximum']];
+    var NOW = 17 * 60 + 40, el = mk('<div class="d-panel rrm"><div class="x-hd"><span class="x-t">' + T('ذكّرني بعد', 'Remind me in') + '</span><span class="x-k rrm-k" dir="ltr"></span></div>' +
+      '<input class="rrm-i" type="range" min="0" max="96" step="1" value="12" aria-label="' + TA('وقت التذكير', 'Reminder time') + '">' +
+      '<div class="rrm-m" aria-hidden="true"><span>' + T('الآن', 'Now') + '</span><span>' + T('+٦ ساعات', '+6 hours') + '</span><span>' + T('+١٢ ساعة', '+12 hours') + '</span><span>' + T('+٢٤ ساعة', '+24 hours') + '</span></div>' +
+      '<p class="rrm-s" role="status" aria-live="polite"></p></div>');
+    var i = q(el, '.rrm-i'), k = q(el, '.rrm-k'), s = q(el, '.rrm-s');
+    function clock(mins){ var m = ((mins % 1440) + 1440) % 1440; var h = Math.floor(m / 60), mi = m % 60; return pad2(h) + ':' + pad2(mi); }
     function paint(){
-      var p = i / 3 * 100;
-      f.style.width = p + '%'; k.style.insetInlineStart = p + '%';
-      k.setAttribute('aria-valuenow', i);
-      say(v, words[i][0], words[i][1]);
-      say(s, 'السرعة الآن ' + words[i][0] + '.', 'The speed is now ' + words[i][1].toLowerCase() + '.');
+      var q2 = parseInt(i.value, 10), mins = q2 * 15, at = NOW + mins;
+      k.textContent = clock(at);
+      i.setAttribute('aria-valuetext', TA('بعد ' + ar(q2) + ' ربع ساعة، الساعة ' + clock(at), 'In ' + q2 + ' quarters, at ' + clock(at)));
+      var h = Math.floor(mins / 60), mi = mins % 60, arTxt, enTxt;
+      function hoursAr(n){ return n === 1 ? 'ساعة' : n === 2 ? 'ساعتين' : n <= 10 ? ar(n) + ' ساعات' : ar(n) + ' ساعة'; }
+      function minsAr(n){ return n === 1 ? 'دقيقة' : n === 2 ? 'دقيقتين' : n <= 10 ? ar(n) + ' دقائق' : ar(n) + ' دقيقة'; }
+      if (!mins){ arTxt = 'الآن، الساعة ' + clock(at) + '.'; enTxt = 'Now, at ' + clock(at) + '.'; }
+      else {
+        if (h && mi) arTxt = 'بعد ' + hoursAr(h) + ' و' + minsAr(mi) + '، الساعة ' + clock(at) + '.';
+        else if (h) arTxt = 'بعد ' + hoursAr(h) + '، الساعة ' + clock(at) + '.';
+        else arTxt = 'بعد ' + minsAr(mi) + '، الساعة ' + clock(at) + '.';
+        if (h && mi) enTxt = 'In ' + h + (h === 1 ? ' hour' : ' hours') + ' and ' + mi + (mi === 1 ? ' minute' : ' minutes') + ', at ' + clock(at) + '.';
+        else if (h) enTxt = 'In ' + h + (h === 1 ? ' hour' : ' hours') + ', at ' + clock(at) + '.';
+        else enTxt = 'In ' + mi + (mi === 1 ? ' minute' : ' minutes') + ', at ' + clock(at) + '.';
+      }
+      say(s, arTxt, enTxt);
     }
+    on(i, 'input', paint);
     paint();
-    track(t, k, null, function(x){ i = Math.round(x*3); paint(); });
-    on(k,'keydown',function(e){ if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); i = Math.max(0, Math.min(3, i + (e.key === 'ArrowLeft' ? -1 : 1))); paint(); } });
     stage.appendChild(el);
   }
 });

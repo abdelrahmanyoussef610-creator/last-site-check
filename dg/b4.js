@@ -4,6 +4,7 @@
 var K = window.DGK, T = K.T, TA = K.TA, mk = K.mk, q = K.q, qa = K.qa, on = K.on, clamp = K.clamp, lerp = K.lerp,
     say = K.say, loop = K.loop, later = K.later, drag = K.drag;
 var P = window.DGP;
+function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
 function piece(o){ P.push(o); }
 
 piece({
@@ -350,41 +351,35 @@ piece({
 });
 
 piece({
-  id: 'card-stat', cat: 'card', accent: 'rose', form: 'bare',
-  ar: 'رقم ومنحنى صغير', en: 'A number and its line',
-  ar_note: 'الرقم كبير والخط تحته يقول من أين أتى. النقرة تنقل إلى مقياس آخر، والخط يعيد رسم نفسه بحسبه لا بحسب الأول.',
-  en_note: 'The number is large and the line under it says where it came from. A tap moves to another measure, and the line redraws itself for that one rather than the first.',
-  tags: 'card stat sparkline number metric kpi',
-  keys_ar: 'Enter ينقل إلى المقياس التالي.',
-  keys_en: 'Enter moves to the next measure.',
+  id: 'card-target', cat: 'card', accent: 'vermilion', form: 'frame',
+  ar: 'بطاقة تقيس رقمها على هدفه',
+  en: 'A card that measures its number against a target',
+  ar_note: 'الرقم وحده لا يقول شيئًا، فالبطاقة تعرضه على هدفه: الشريط يقول كم قطع، والسطر يقول كم بقي، والزرّ يضيف دفعة واحدة فيتحرّك الشريط والكلام معًا.',
+  en_note: 'A number alone says little, so the card sets it against its target: the bar says how far it has come, the line says how much is left, and the button adds a batch so the bar and the words move together.',
+  tags: 'card target goal progress kpi remaining add',
+  keys_ar: 'الزرّ يضيف مئة، وحين يبلغ الهدف يقول ذلك ويتوقّف.',
+  keys_en: 'The button adds a hundred, and when it reaches the target it says so and stops.',
   build: function(stage){
-    var sets = [
-      { ar: 'زيارات', en: 'Visits', v: '1,284', d: '+12%', pts: [8, 14, 11, 19, 16, 24, 22, 29] },
-      { ar: 'فحوص', en: 'Scans', v: '96', d: '+4%', pts: [4, 6, 5, 9, 8, 8, 11, 12] },
-      { ar: 'أخطاء', en: 'Errors', v: '0', d: '-100%', pts: [7, 5, 4, 3, 2, 1, 0, 0] }
-    ];
-    var el = mk('<div class="cv" tabindex="0" role="button"><div class="cv-h"><span class="cv-k"></span><span class="cv-d"></span></div>' +
-      '<b class="cv-v"></b>' +
-      '<svg class="cv-s" viewBox="0 0 120 34" aria-hidden="true"><path class="cv-a"/><path class="cv-l"/></svg></div>');
-    var k = q(el, '.cv-k'), v = q(el, '.cv-v'), d = q(el, '.cv-d'), line = q(el, '.cv-l'), area = q(el, '.cv-a');
-    var at = 0;
+    var TARGET = 2000, have = 1240;
+    var el = mk('<div class="d-panel ctg"><div class="x-hd"><span class="x-t">' + T('هذا الشهر', 'This month') + '</span><span class="x-k ctg-p"></span></div>' +
+      '<div class="ctg-n"><b class="ctg-v" dir="ltr"></b><span class="ctg-g" dir="ltr"></span></div>' +
+      '<div class="ctg-b"><span class="ctg-f"></span></div>' +
+      '<button class="ctg-a" type="button">' + T('أضف ١٠٠', 'Add 100') + '</button>' +
+      '<p class="ctg-s" role="status" aria-live="polite"></p></div>');
+    var v = q(el, '.ctg-v'), g = q(el, '.ctg-g'), f = q(el, '.ctg-f'), p = q(el, '.ctg-p'), b = q(el, '.ctg-a'), s = q(el, '.ctg-s');
     function paint(){
-      var s = sets[at];
-      say(k, s.ar, s.en);
-      v.textContent = s.v;
-      d.textContent = s.d;
-      el.setAttribute('data-up', s.d.charAt(0) === '-' ? '0' : '1');
-      var max = Math.max.apply(null, s.pts), min = Math.min.apply(null, s.pts), span = Math.max(1, max - min);
-      var dd = s.pts.map(function(p, i){
-        var x = (i / (s.pts.length - 1)) * 120;
-        var y = 30 - ((p - min) / span) * 26;
-        return (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
-      }).join(' ');
-      line.setAttribute('d', dd);
-      area.setAttribute('d', dd + ' L120 34 L0 34 Z');
+      var pct = Math.round((have / TARGET) * 100);
+      say(v, ar(have.toLocaleString('en-US')).replace(/,/g, '٬'), have.toLocaleString('en-US'));
+      say(g, '/ ' + ar(TARGET.toLocaleString('en-US')).replace(/,/g, '٬'), '/ ' + TARGET.toLocaleString('en-US'));
+      say(p, ar(pct) + '٪', pct + '%');
+      f.style.width = Math.min(100, pct) + '%';
+      el.setAttribute('data-done', have >= TARGET ? '1' : '0');
+      b.disabled = have >= TARGET;
+      var left = TARGET - have;
+      say(s, have >= TARGET ? 'بلغت الهدف، والزيادة ' + ar(have - TARGET) + '.' : 'بقي ' + ar(left.toLocaleString('en-US')).replace(/,/g, '٬') + ' من ' + ar(TARGET.toLocaleString('en-US')).replace(/,/g, '٬') + '.',
+        have >= TARGET ? 'The target is met, and the surplus is ' + (have - TARGET) + '.' : left.toLocaleString('en-US') + ' left of ' + TARGET.toLocaleString('en-US') + '.');
     }
-    on(el, 'click', function(){ at = (at + 1) % sets.length; paint(); });
-    on(el, 'keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); at = (at + 1) % sets.length; paint(); } });
+    on(b, 'click', function(){ have += 100; paint(); });
     paint();
     stage.appendChild(el);
   }

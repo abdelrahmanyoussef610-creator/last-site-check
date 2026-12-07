@@ -280,45 +280,32 @@ piece({
 });
 
 piece({
-  id: 'range-ticks', cat: 'range', accent: 'plum', form: 'square',
-  ar: 'شريط يثبت على العلامات', en: 'A slider that snaps to marks',
-  ar_note: 'اثنتا عشرة علامة، والشريط لا يستقر بينها. العلامة المختارة تُسمّى باسمها لا برقمها، فتعرف ما اخترته دون ترجمة.',
-  en_note: 'Twelve marks and no resting between them. The chosen mark is named rather than numbered, so you know what you picked without translating it.',
-  tags: 'slider steps snap ticks discrete time',
-  keys_ar: 'السهمان ينتقلان علامة، وHome وEnd إلى الطرفين.',
-  keys_en: 'The arrows move one mark; Home and End go to the ends.',
+  id: 'range-uneven', cat: 'range', accent: 'teal', form: 'bare',
+  ar: 'شريط درجاته غير متساوية على السكة',
+  en: 'A slider whose steps are not evenly spaced',
+  ar_note: 'ستّ درجات: صفر، خمسة، عشرة، خمسة وعشرون، خمسون، مئة. العلامات موضوعة عند قيمتها لا عند ترتيبها، فترى الثلاث الأولى متلاصقة والباقي متباعدًا، والشريط يثبت على أقربها.',
+  en_note: 'Six steps: zero, five, ten, twenty five, fifty, a hundred. The marks sit at their value rather than at their order, so the first three crowd together and the rest spread out, and the slider snaps to the nearest.',
+  tags: 'slider steps uneven snap marks value filter spend',
+  keys_ar: 'الأسهم تنقل بين الدرجات، ولا تتوقف بينها.',
+  keys_en: 'The arrows move between the steps and never stop between them.',
   build: function(stage){
-    var names = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11'];
-    var el = mk('<div class="d-panel rk">' +
-      '<div class="x-hd"><span class="x-t">' + T('موعد التذكير', 'Reminder at') + '</span></div>' +
-      '<div class="rk-v"><span class="rk-n">6</span><span class="rk-u">' + T('مساءً', 'PM') + '</span></div>' +
-      '<div class="rk-tr" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="11" aria-valuenow="6">' +
-        '<span class="rk-fill" aria-hidden="true"></span><span class="rk-kn" aria-hidden="true"></span><span class="rk-tk" aria-hidden="true"></span>' +
-      '</div>' +
-      '<p class="rk-s"></p>' +
-    '</div>');
-    var tr = q(el, '.rk-tr'), fill = q(el, '.rk-fill'), kn = q(el, '.rk-kn'), n = q(el, '.rk-n'), u = q(el, '.rk-u'), s = q(el, '.rk-s');
-    var at = 6, N = 12;
-    for (var i = 0; i < N; i++){ var t = document.createElement('i'); t.className = 'rk-t'; tr.appendChild(t); }
+    var STOPS = [0, 5, 10, 25, 50, 100];
+    var el = mk('<div class="run"><div class="run-h"><b class="run-v" dir="ltr"></b><span class="run-u">' + T('درجة', 'steps') + '</span></div>' +
+      '<div class="run-w"><input class="run-i" type="range" min="0" max="100" step="1" value="25" aria-label="' + TA('الدرجة', 'Step') + '">' +
+      '<div class="run-m" aria-hidden="true"></div></div><p class="run-s" role="status" aria-live="polite"></p></div>');
+    var i = q(el, '.run-i'), v = q(el, '.run-v'), m = q(el, '.run-m'), s = q(el, '.run-s');
+    STOPS.forEach(function(p){ var k = mk('<span class="run-k" style="left:' + p + '%"></span>'); m.appendChild(k); });
+    function nearest(x){ var best = STOPS[0]; STOPS.forEach(function(p){ if (Math.abs(p - x) < Math.abs(best - x)) best = p; }); return best; }
     function paint(){
-      var p = at / (N - 1) * 100;
-      fill.style.width = p + '%';
-      kn.style.insetInlineStart = p + '%';
-      tr.setAttribute('aria-valuenow', at);
-      tr.setAttribute('aria-valuetext', names[at] + ':00');
-      var h = at + 12;
-      n.textContent = String(h > 12 ? h - 12 : h);
-      say(u, h < 12 ? 'صباحًا' : (h === 12 ? 'ظهرًا' : 'مساءً'), h < 12 ? 'AM' : (h === 12 ? 'noon' : 'PM'));
-      say(s, 'سيرنّ المنبّه في الساعة ' + ar(h) + '.', 'The alarm rings at ' + h + '.');
+      var x = nearest(parseInt(i.value, 10));
+      i.value = String(x);
+      say(v, ar(x), String(x));
+      i.setAttribute('aria-valuetext', TA(ar(x) + ' من مئة', x + ' of a hundred'));
+      var idx = STOPS.indexOf(x);
+      say(s, idx < STOPS.length - 1 ? 'الدرجة التالية ' + ar(STOPS[idx + 1]) + '، والفارق ' + ar(STOPS[idx + 1] - x) + '.' : 'أعلى درجة.',
+        idx < STOPS.length - 1 ? 'Next step ' + STOPS[idx + 1] + ', a jump of ' + (STOPS[idx + 1] - x) + '.' : 'The top step.');
     }
-    function set(v){ at = clamp(Math.round(v), 0, N - 1); paint(); }
-    drag(tr, { down: function(e, p){ set(p.f * (N - 1)); }, move: function(e, p){ set(p.f * (N - 1)); } });
-    on(tr, 'keydown', function(e){
-      if (e.key === 'ArrowLeft' || e.key === 'ArrowDown'){ e.preventDefault(); set(at - 1); }
-      else if (e.key === 'ArrowRight' || e.key === 'ArrowUp'){ e.preventDefault(); set(at + 1); }
-      else if (e.key === 'Home'){ e.preventDefault(); set(0); }
-      else if (e.key === 'End'){ e.preventDefault(); set(N - 1); }
-    });
+    on(i, 'input', paint);
     paint();
     stage.appendChild(el);
   }

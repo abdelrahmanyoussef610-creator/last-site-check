@@ -210,25 +210,42 @@ piece({
 });
 
 piece({
-  id: 'field-remember', cat: 'field', accent: 'graphite', form: 'frame',
-  ar: 'حقل يتذكّر ما كتبته آخر مرة', en: 'A field that remembers what you typed last time',
-  ar_note: 'عند التركيز يظهر ما كتبته سابقًا بلون باهت، و Tab يقبله. من يكتب العنوان نفسه كل مرة لا يعيد كتابته.',
-  en_note: 'On focus the previous entry appears in a faint tone, and Tab accepts it. Someone typing the same address every time stops retyping it.',
-  tags: 'remember previous autofill suggestion tab',
-  keys_ar: 'Tab يقبل المقترح، و Escape يخفيه.',
-  keys_en: 'Tab accepts the suggestion, and Escape hides it.',
+  id: 'field-history', cat: 'field', accent: 'plum', form: 'square',
+  ar: 'حقل يتذكّر آخر ثلاث قيم كتبتها',
+  en: 'A field that keeps the last three things you typed',
+  ar_note: 'اكتب قيمة واضغط Enter فتُحفظ. الحقل يحتفظ بثلاث فقط، والأقدم يسقط حين تصل إلى الرابعة، والنقر على واحدة يعيدها إلى الحقل.',
+  en_note: 'Type a value and press Enter to keep it. The field holds three, the oldest falls away on the fourth, and tapping one puts it back in the field.',
+  tags: 'history recent values remember autofill pick previous',
+  keys_ar: 'Enter يحفظ القيمة، والنقر على المحفوظ يعيدها.',
+  keys_en: 'Enter keeps the value, and tapping a kept one puts it back.',
   build: function(stage){
-    var el = mk('<div class="dfr"><label class="dfr-w"><input class="dfr-i" type="text" aria-label="' + TA('المدينة', 'City') + '" autocomplete="off"><span class="dfr-g" aria-hidden="true"></span></label><span class="dfr-s" role="status" aria-live="polite"></span></div>');
-    var i = q(el,'.dfr-i'), g = q(el,'.dfr-g'), s = q(el,'.dfr-s');
-    var lastAr = 'القاهرة الجديدة', lastEn = 'New Cairo';
-    say(g, lastAr, lastEn);
-    function lastNow(){ return document.documentElement.getAttribute('data-lang') === 'en' ? lastEn : lastAr; }
-    on(i,'focus',function(){ if (!i.value) { el.setAttribute('data-ghost','1'); say(s, 'آخر ما كتبته: ' + lastAr + '. اضغط Tab لقبوله.', 'Last time you typed ' + lastEn + '. Press Tab to accept.'); } });
-    on(i,'blur',function(){ el.removeAttribute('data-ghost'); });
-    on(i,'keydown',function(e){
-      if (e.key === 'Tab' && !i.value && el.getAttribute('data-ghost') === '1') { e.preventDefault(); i.value = lastNow(); el.removeAttribute('data-ghost'); say(s, 'قُبل المقترح.', 'The suggestion was accepted.'); }
-      if (e.key === 'Escape') { el.removeAttribute('data-ghost'); }
+    var el = mk('<div class="d-panel fhs"><div class="x-hd"><span class="x-t">' + T('المدينة', 'City') + '</span><span class="x-k fhs-k"></span></div>' +
+      '<input class="fhs-i" type="text" aria-label="' + TA('المدينة', 'City') + '">' +
+      '<div class="fhs-r"></div><p class="fhs-s" role="status" aria-live="polite"></p></div>');
+    var i = q(el, '.fhs-i'), r = q(el, '.fhs-r'), s = q(el, '.fhs-s'), k = q(el, '.fhs-k');
+    var hist = [];
+    function paint(){
+      say(k, ar(hist.length) + ' محفوظة', hist.length + ' kept');
+      r.innerHTML = '';
+      hist.forEach(function(v, n){
+        var b = mk('<button class="fhs-b" type="button">' + v + '</button>');
+        on(b, 'click', function(){ i.value = v; i.focus(); say(s, 'أُعيدت «' + v + '».', 'Put back "' + v + '".'); });
+        r.appendChild(b);
+        if (n < hist.length - 1) r.appendChild(mk('<span class="fhs-d" aria-hidden="true">·</span>'));
+      });
+    }
+    on(i, 'keydown', function(e){
+      if (e.key !== 'Enter') return;
+      var v = i.value.trim();
+      if (!v) return;
+      hist = hist.filter(function(x){ return x !== v; });
+      hist.push(v);
+      if (hist.length > 3) hist.shift();
+      say(s, 'حُفظت «' + v + '».', 'Kept "' + v + '".');
+      i.value = '';
+      paint();
     });
+    paint();
     stage.appendChild(el);
   }
 });

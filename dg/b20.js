@@ -54,19 +54,29 @@ piece({
 });
 
 piece({
-  id: 'toggle-badge', cat: 'toggle', accent: 'plum', form: 'pill',
-  ar: 'مفتاح يحمل عدد ما يمسّه', en: 'A switch carrying the count of what it touches',
-  ar_note: 'الرقم في الزر يقول على كم عنصرًا يقع هذا المفتاح، ويبهت عندما يكون مغلقًا. الأثر معلوم قبل الضغط.',
-  en_note: 'The number on the switch says how many items it governs, and dims when it is off. The reach is known before the press.',
-  tags: 'badge count affects items switch',
-  keys_ar: 'Enter يقلب، والعدد يبهت مع الإغلاق.',
-  keys_en: 'Enter flips it, and the count dims when it goes off.',
+  id: 'toggle-shared', cat: 'toggle', accent: 'olive', form: 'frame',
+  ar: 'مفتاح يقول كم شخصًا يشاركك إعداده',
+  en: 'A switch that says how many others share the setting',
+  ar_note: 'المفتاح لا يخصّك وحدك: تحته عدد من يسري عليهم الإعداد معك. تغييره يذكر العدد الذي سيتغيّر له، ثم يقول كم صار عليه.',
+  en_note: 'The switch is not yours alone: under it sits the count of who the setting applies to with you. Changing it names how many others change with it, then says where it landed.',
+  tags: 'shared setting count others team switch announcement',
+  keys_ar: 'المسافة أو Enter تقلب المفتاح وتعلن العدد.',
+  keys_en: 'Space or Enter flips it and announces the count.',
   build: function(stage){
-    var el = mk('<div class="dbg2"><button class="dbg2-b" type="button"><span class="dbg2-k" aria-hidden="true"></span><span class="dbg2-t">' + T('التنبيهات', 'Alerts') + '</span><span class="dbg2-c">' + T('١٢','12') + '</span></button><span class="dbg2-s" role="status" aria-live="polite"></span></div>');
-    var b = q(el,'.dbg2-b'), s = q(el,'.dbg2-s'), on1 = true;
-    function paint(){ el.setAttribute('data-on', on1 ? '1' : '0'); b.setAttribute('aria-pressed', on1 ? 'true' : 'false'); }
-    paint();
-    on(b,'click',function(){ on1 = !on1; paint(); say(s, on1 ? 'التنبيهات تعمل على ١٢ عنصرًا.' : 'أُوقفت التنبيهات عن ١٢ عنصرًا.', on1 ? 'Alerts are on for 12 items.' : 'Alerts are off for 12 items.'); });
+    var OTHERS = 4;
+    var el = mk('<div class="tsh"><label class="tsh-l"><input class="tsh-i" type="checkbox" checked><span class="tsh-t"><i class="tsh-k"></i></span></label>' +
+      '<div class="tsh-x"><b class="tsh-n">' + T('الوضع الليلي', 'Night mode') + '</b><span class="tsh-c"></span></div>' +
+      '<span class="tsh-s" role="status" aria-live="polite"></span></div>');
+    var i = q(el, '.tsh-i'), c = q(el, '.tsh-c'), s = q(el, '.tsh-s');
+    function paint(first){
+      var on_ = i.checked;
+      el.setAttribute('data-on', on_ ? '1' : '0');
+      say(c, on_ ? 'مفتوح لك و' + ar(OTHERS) + ' آخرين' : 'مغلق لك و' + ar(OTHERS) + ' آخرين', on_ ? 'On for you and ' + OTHERS + ' others' : 'Off for you and ' + OTHERS + ' others');
+      if (first) say(s, 'يشاركك الإعداد ' + ar(OTHERS) + '.', OTHERS + ' others share this setting.');
+      else say(s, on_ ? 'صار مفتوحًا لك وللأربعة معك.' : 'صار مغلقًا لك وللأربعة معك.', on_ ? 'Now on for you and ' + OTHERS + ' others.' : 'Now off for you and ' + OTHERS + ' others.');
+    }
+    on(i, 'change', function(){ paint(false); });
+    paint(true);
     stage.appendChild(el);
   }
 });

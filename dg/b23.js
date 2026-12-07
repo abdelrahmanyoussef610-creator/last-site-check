@@ -46,26 +46,33 @@ piece({
 });
 
 piece({
-  id: 'range-log', cat: 'range', accent: 'olive', form: 'pill',
-  ar: 'شريط لوغاريتمي للتكبير', en: 'A logarithmic zoom',
-  ar_note: 'من ×٠٫١ إلى ×١٠، والمسافة تُوزَّع بالنسبة لا بالفارق، فيأخذ النصف الأول من المسار كل ما دون الواحد. الخطّي كان سيتركه في شرطة واحدة.',
-  en_note: 'From x0.1 to x10, with the travel spread by ratio rather than by difference, so the first half of the track holds everything under one. A linear slider would squeeze all of that into a single notch.',
-  tags: 'logarithmic zoom scale ratio range log',
-  keys_ar: 'الأسهم تنقل بخطوة واحدة في كل ضغطة.',
-  keys_en: 'Arrows move one step per press.',
+  id: 'range-mapzoom', cat: 'range', accent: 'olive', form: 'bare',
+  ar: 'شريط يكبّر الخريطة باسم المستوى',
+  en: 'A slider that zooms a map and names the level',
+  ar_note: 'تسع عشرة درجة، من البلد إلى الشارع. الشريط لا يعرض رقمًا مجرّدًا: يقول عند أي مستوى أنت، والعلامات تحته موضوعة عند الدرجات التي يتغيّر عندها اسم المستوى.',
+  en_note: 'Nineteen levels, from the country down to the street. The slider does not show a bare number: it says which level you are at, and the marks under it sit where the level changes name.',
+  tags: 'map zoom level slider city street scale',
+  keys_ar: 'الأسهم تنقل درجة، وHome وEnd إلى الطرفين.',
+  keys_en: 'The arrows move one level; Home and End go to the ends.',
   build: function(stage){
-    var el = mk('<div class="dlg"><div class="dlg-r"><span class="dlg-e" dir="ltr">x0.1</span><div class="dlg-t"><span class="dlg-f" aria-hidden="true"></span><span class="dlg-k" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="التكبير"></span></div><span class="dlg-e" dir="ltr">x10</span></div><span class="dlg-v" dir="ltr"></span><span class="dlg-s" role="status" aria-live="polite"></span></div>');
-    var t = q(el,'.dlg-t'), f = q(el,'.dlg-f'), k = q(el,'.dlg-k'), v = q(el,'.dlg-v'), s = q(el,'.dlg-s'), p = 50;
-    function val(){ return 0.1 * Math.pow(100, p/100); }
+    var LV = [[1, 'البلد', 'Country'], [5, 'المدينة', 'City'], [10, 'الحي', 'District'], [15, 'الشارع', 'Street']];
+    var el = mk('<div class="rmz"><div class="rmz-h"><span class="rmz-n" dir="ltr"></span><span class="rmz-l"></span></div>' +
+      '<input class="rmz-i" type="range" min="1" max="19" step="1" value="12" aria-label="' + TA('مستوى التكبير', 'Zoom level') + '">' +
+      '<div class="rmz-m" aria-hidden="true"><span class="rmz-k">' + T('بلد', 'Country') + '</span><span class="rmz-k">' + T('مدينة', 'City') + '</span><span class="rmz-k">' + T('حي', 'District') + '</span><span class="rmz-k">' + T('شارع', 'Street') + '</span></div>' +
+      '<p class="rmz-s" role="status" aria-live="polite"></p></div>');
+    var i = q(el, '.rmz-i'), n = q(el, '.rmz-n'), l = q(el, '.rmz-l'), s = q(el, '.rmz-s');
+    function name(v){ var out = LV[0]; LV.forEach(function(p){ if (v >= p[0]) out = p; }); return out; }
     function paint(){
-      f.style.width = p + '%'; k.style.insetInlineStart = p + '%'; k.setAttribute('aria-valuenow', Math.round(p));
-      var z = val(); var txt = z < 1 ? z.toFixed(2).replace(/0$/,'') : z.toFixed(1);
-      v.textContent = 'x' + txt;
-      say(s, 'التكبير ×' + ar(txt) + '.', 'Zoom is x' + txt + '.');
+      var v = parseInt(i.value, 10), p = name(v);
+      say(n, ar(v), String(v));
+      say(l, p[1], p[2]);
+      i.setAttribute('aria-valuetext', TA('المستوى ' + ar(v) + '، ' + p[1], 'Level ' + v + ', ' + p[2]));
+      var next = null;
+      LV.forEach(function(q2){ if (q2[0] > v && !next) next = q2; });
+      say(s, next ? 'المستوى التالي: ' + next[1] + ' عند ' + ar(next[0]) + '.' : 'أقرب مستوى، لا شيء تحته.', next ? 'Next level: ' + next[2] + ' at ' + next[0] + '.' : 'The closest level; nothing below it.');
     }
+    on(i, 'input', paint);
     paint();
-    hTrack(t, k, function(x){ p = x*100; paint(); });
-    on(k,'keydown',function(e){ if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); p = Math.max(0, Math.min(100, p + (e.key === 'ArrowLeft' ? -5 : 5))); paint(); } });
     stage.appendChild(el);
   }
 });

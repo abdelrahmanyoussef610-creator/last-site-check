@@ -147,33 +147,38 @@ piece({
 });
 
 piece({
-  id: 'btn-undo-window', cat: 'btn', accent: 'teal', form: 'frame',
-  ar: 'زر يترك لك خمس ثوانٍ للتراجع', en: 'A button that leaves five seconds to take it back',
-  ar_note: 'الفعل يقع فورًا، ثم يبقى في الزر شريط ينقص خمس ثوانٍ، والضغط داخلها يرجعه. لا سؤال قبل الفعل، ولا طريق مسدود بعده.',
-  en_note: 'The action happens at once, then a line inside the button drains for five seconds, and pressing within it takes the action back. No question before, no dead end after.',
-  tags: 'undo window grace seconds revert action',
-  keys_ar: 'Enter ينفّذ، و Enter ثانية يتراجع.',
-  keys_en: 'Enter acts, and Enter again takes it back.',
+  id: 'btn-loadmore', cat: 'btn', accent: 'teal', form: 'pill',
+  ar: 'زر يقول كم بقي قبل أن تطلبه',
+  en: 'A load-more button that says how much is left',
+  ar_note: 'قائمة من مئة وثلاثة وأربعين سطرًا، والزرّ يعرض عشرين كل مرة ويقول كم بقي. حين يبقى أقل من عشرين يسمّي العدد الباقي، وحين تنتهي القائمة يقول ذلك ويتوقّف.',
+  en_note: 'A list of a hundred and forty three rows where the button brings twenty at a time and says how many are left. When fewer than twenty remain it names that number, and when the list ends it says so and stops.',
+  tags: 'load more pagination list remaining count disabled end',
+  keys_ar: 'Enter أو المسافة تُظهر الدفعة التالية.',
+  keys_en: 'Enter or space brings the next batch.',
   build: function(stage){
-    var el = mk('<div class="dun"><button class="dun-b" type="button"><span class="dun-f" aria-hidden="true"></span><span class="dun-t"></span></button><span class="dun-s" role="status" aria-live="polite"></span></div>');
-    var b = q(el,'.dun-b'), f = q(el,'.dun-f'), t = q(el,'.dun-t'), s = q(el,'.dun-s'), open = false, tm = null;
-    say(t, 'أرسل إلى الفريق', 'Send to the team');
-    on(b,'click',function(){
-      if (open) {
-        if (tm) tm(); open = false; el.removeAttribute('data-open'); f.style.width = '0%';
-        say(t, 'أرسل إلى الفريق', 'Send to the team'); say(s, 'تراجعت. لم يُرسل شيء.', 'Taken back. Nothing was sent.');
-        return;
+    var TOTAL = 143, STEP = 20, shown = 20;
+    var el = mk('<div class="lmb"><ol class="lmb-l"></ol><button class="lmb-b" type="button"></button><span class="lmb-s" role="status" aria-live="polite"></span></div>');
+    var list = q(el, '.lmb-l'), b = q(el, '.lmb-b'), s = q(el, '.lmb-s');
+    function paint(){
+      var left = TOTAL - shown;
+      list.innerHTML = '';
+      for (var i = 0; i < shown; i++){
+        list.appendChild(mk('<li class="lmb-r"><span class="lmb-n">' + T(ar(i + 1), String(i + 1)) + '</span><span class="lmb-t">' + T('طلب رقم ' + ar(i + 1), 'Order ' + (i + 1)) + '</span></li>'));
       }
-      open = true; el.setAttribute('data-open','1');
-      say(t, 'أُرسل · تراجع', 'Sent · take it back');
-      say(s, 'أُرسل. أمامك خمس ثوانٍ للتراجع.', 'Sent. You have five seconds to take it back.');
-      f.style.transition = 'none'; f.style.width = '100%';
-      requestAnimationFrame(function(){ f.style.transition = 'width 5s linear'; f.style.width = '0%'; });
-      tm = later(function(){
-        open = false; el.removeAttribute('data-open'); el.setAttribute('data-settled','1');
-        say(t, 'أُرسل', 'Sent'); say(s, 'انتهت مهلة التراجع.', 'The window to take it back has closed.');
-      }, 5000);
-    });
+      list.setAttribute('data-shown', shown);
+      if (left <= 0){
+        b.disabled = true;
+        say(b, 'عُرضت الـ' + ar(TOTAL) + ' كلها', 'All ' + TOTAL + ' are shown');
+        say(s, 'انتهت القائمة.', 'The list ends here.');
+      } else {
+        b.disabled = false;
+        if (left < STEP) say(b, 'أظهر الـ' + ar(left) + ' الباقية', 'Show the last ' + left);
+        else say(b, 'أظهر ' + ar(STEP) + ' · بقي ' + ar(left), 'Show ' + STEP + ' more · ' + left + ' left');
+        say(s, 'عُرض ' + ar(shown) + ' من ' + ar(TOTAL) + '.', shown + ' of ' + TOTAL + ' shown.');
+      }
+    }
+    on(b, 'click', function(){ shown = Math.min(TOTAL, shown + STEP); paint(); });
+    paint();
     stage.appendChild(el);
   }
 });

@@ -408,32 +408,42 @@ piece({
 });
 
 piece({
-  id: 'field-valid', cat: 'field', accent: 'rose', form: 'bare',
-  ar: 'حقل يقول رأيه', en: 'A field with an opinion',
-  ar_note: 'لا رسالة خطأ قبل أن تكتب شيئًا. الحقل يسكت حتى تبدأ، ثم يقول ما ينقصه بالضبط: علامة @، أو نقطة في النطاق.',
-  en_note: 'No error before you have written anything. The field stays quiet until you start, then names exactly what is missing: an @, or a dot in the domain.',
-  tags: 'email input validation error form',
-  keys_ar: 'اكتب بريدًا، وEnter يؤكّد الحقل.',
-  keys_en: 'Type an address; Enter confirms the field.',
+  id: 'field-pastelimit', cat: 'field', accent: 'rose', form: 'frame',
+  ar: 'حقل يرفض ما يزيد عن حدّه ويقول ما فعل',
+  en: 'A field that refuses what is over its limit and says what it did',
+  ar_note: 'ملاحظة بحدّ مئتين وثمانين حرفًا. اكتب أو ألصق أكثر من ذلك فيُقطع الزائد، ويقول السطر تحته كم حرفًا أُلصق وكم بقي، والعدّاد بجانب العنوان يتبع.',
+  en_note: 'A note with a hard limit of two hundred and eighty characters. Type or paste more and the extra is cut, the line under it says how much was pasted and how much was kept, and the counter beside the title follows.',
+  tags: 'limit maxlength counter textarea paste truncate characters',
+  keys_ar: 'الصق نصًّا طويلًا لترى القطع والعدّاد معًا.',
+  keys_en: 'Paste a long text to see the cut and the counter together.',
   build: function(stage){
-    var el = mk('<div class="fv">' +
-      '<label class="fv-l" for="fv-in-' + Math.random().toString(36).slice(2, 7) + '">' + T('البريد الإلكتروني', 'Email address') + '</label>' +
-      '<div class="fv-w"><input class="fv-i" type="email" autocomplete="off" spellcheck="false" placeholder="name@site.com"><span class="fv-ic" aria-hidden="true"></span></div>' +
-      '<p class="fv-s"></p>' +
-    '</div>');
-    var inp = q(el, '.fv-i'), ic = q(el, '.fv-ic'), s = q(el, '.fv-s'), lab = q(el, '.fv-l');
-    inp.id = 'fv-in-' + Math.random().toString(36).slice(2, 7);
-    lab.setAttribute('for', inp.id);
-    function state(){
-      var v = inp.value.trim();
-      if (!v){ el.removeAttribute('data-st'); say(s, 'لا شيء مكتوب بعد.', 'Nothing written yet.'); return; }
-      if (!/^[^\s@]+$/.test(v)){ el.setAttribute('data-st', 'part'); say(s, 'ينقصه @ والنطاق.', 'It still needs an @ and a domain.'); return; }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){ el.setAttribute('data-st', 'part'); say(s, 'ينقصه جزء بعد النقطة.', 'It needs a part after the dot.'); return; }
-      el.setAttribute('data-st', 'ok');
-      say(s, 'يبدو صحيحًا.', 'That looks right.');
+    var MAX = 280, pasted = 0;
+    var el = mk('<div class="d-panel fpl"><div class="x-hd"><span class="x-t">' + T('ملاحظة قصيرة', 'A short note') + '</span><span class="x-k fpl-c"></span></div>' +
+      '<textarea class="fpl-i" rows="3" aria-label="' + TA('ملاحظة', 'Note') + '"></textarea>' +
+      '<p class="fpl-s" role="status" aria-live="polite"></p></div>');
+    var i = q(el, '.fpl-i'), c = q(el, '.fpl-c'), s = q(el, '.fpl-s');
+    function paint(){
+      var n = i.value.length;
+      say(c, ar(n) + ' / ' + ar(MAX), n + ' / ' + MAX);
+      el.setAttribute('data-over', n >= MAX ? '1' : '0');
+      if (pasted > MAX){
+        say(s, 'لصقت ' + ar(pasted) + ' حرفًا، احتُفظ بـ ' + ar(n) + ' من ' + ar(MAX) + '.', 'You pasted ' + pasted + ', kept ' + n + ' of ' + MAX + '.');
+        pasted = 0;
+      } else if (n >= MAX){
+        say(s, 'بلغت الحدّ، ولن يقبل الحقل حرفًا آخر.', 'The limit is reached, and the field will take no more.');
+      } else {
+        say(s, 'بقي ' + ar(MAX - n) + ' حرفًا.', (MAX - n) + ' characters left.');
+      }
     }
-    on(inp, 'input', state);
-    state();
+    on(i, 'paste', function(e){
+      var t = (e.clipboardData && e.clipboardData.getData('text')) || '';
+      pasted = i.value.length - (i.selectionEnd - i.selectionStart) + t.length;
+    });
+    on(i, 'input', function(){
+      if (i.value.length > MAX) i.value = i.value.slice(0, MAX);
+      paint();
+    });
+    paint();
     stage.appendChild(el);
   }
 });
