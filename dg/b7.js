@@ -163,32 +163,42 @@ piece({
 });
 
 piece({
-  id: 'list-fold', cat: 'list', accent: 'teal', form: 'bare',
-  ar: 'قائمة تُفتح واحدة', en: 'A list that opens one at a time',
-  ar_note: 'فتح سطر يغلق الذي قبله، فلا تتراكم الفقرات وتفقد مكانك. لا إطار حول القائمة، السطور نفسها هي الشكل.',
-  en_note: 'Opening a line closes the one before it, so paragraphs do not pile up and you do not lose your place. No frame around the list: the lines are the form.',
-  tags: 'list accordion fold open close faq rows',
-  keys_ar: 'Enter يفتح السطر ويغلقه.',
-  keys_en: 'Enter opens and closes the line.',
+  id: 'list-hidden', cat: 'list', accent: 'plum', form: 'pill',
+  ar: 'قائمة مطويّة تقول كم سطرًا تخفي',
+  en: 'A folded list that says how many rows it hides',
+  ar_note: 'ثلاثة أقسام، كل قسم مطويّ يقول كم بندًا يخفي قبل أن تفتحه، ويقول كم بندًا أظهر بعد الفتح. والعدّاد في العنوان يجمع ما هو ظاهر الآن.',
+  en_note: 'Three sections, each folded one saying how many rows it hides before you open it, and how many it shows after. The counter in the header adds up what is visible now.',
+  tags: 'list accordion fold hidden count rows disclosure',
+  keys_ar: 'Enter أو المسافة يفتح القسم، والعدّاد في العنوان يتبع.',
+  keys_en: 'Enter or space opens a section, and the counter in the header follows.',
   build: function(stage){
-    var items = [['ما الذي يُفحص؟', 'What gets checked?', 'الحجم، والتباين، والعناوين، والوسوم، والسرعة، وأربعة عشر شيئًا آخر.', 'Size, contrast, headings, tags, speed and fourteen other things.'],
-      ['كم يستغرق؟', 'How long does it take?', 'ثانيتان للفحص العادي، وأربع للعميق.', 'Two seconds for a normal scan, four for a deep one.'],
-      ['هل يُخزَّن الرابط؟', 'Is the link stored?', 'لا. يُفحص ويُنسى، ولا يُكتب في أي سجل.', 'No. It is scanned and forgotten, and written to no log.']];
-    var el = mk('<div class="lf"></div>'), at = -1;
-    var rows = items.map(function(it, i){
-      var b = mk('<div class="lf-r"><button class="lf-h" type="button" aria-expanded="false"><span class="lf-t">' + T(it[0], it[1]) + '</span><span class="lf-i" aria-hidden="true"></span></button>' +
-        '<div class="lf-p"><p>' + T(it[2], it[3]) + '</p></div></div>');
-      el.appendChild(b);
-      on(q(b, '.lf-h'), 'click', function(){
-        at = at === i ? -1 : i;
-        rows.forEach(function(r, k){
-          r.setAttribute('data-open', k === at ? '1' : '0');
-          q(r, '.lf-h').setAttribute('aria-expanded', k === at ? 'true' : 'false');
-        });
+    var SEC = [
+      [['تقرير آذار', 'March report'], ['فاتورة الكهرباء', 'Electricity bill'], ['عقد الإيجار', 'Lease contract']],
+      [['ملاحظات الاجتماع', 'Meeting notes'], ['خطة الربع', 'Quarter plan']],
+      [['إيصال الشراء', 'Purchase receipt']]
+    ];
+    var el = mk('<div class="d-panel lhd"><div class="x-hd"><span class="x-t">' + T('المستندات', 'Documents') + '</span><span class="x-k lhd-k"></span></div>' +
+      '<div class="lhd-l"></div><p class="lhd-s" role="status" aria-live="polite"></p></div>');
+    var l = q(el, '.lhd-l'), k = q(el, '.lhd-k'), s = q(el, '.lhd-s'), open = SEC.map(function(){ return false; });
+    function paint(){
+      l.innerHTML = '';
+      var shown = 0;
+      SEC.forEach(function(rows, i){
+        var b = mk('<button class="lhd-b" type="button" aria-expanded="' + (open[i] ? 'true' : 'false') + '"><span class="lhd-t">' +
+          T('القسم ' + ar(i + 1), 'Section ' + (i + 1)) + '</span><span class="lhd-n">' +
+          (open[i] ? T('يُظهر ' + ar(rows.length), 'showing ' + rows.length) : T('يخفي ' + ar(rows.length), 'hiding ' + rows.length)) + '</span></button>');
+        on(b, 'click', function(){ open[i] = !open[i]; paint(); });
+        l.appendChild(b);
+        var box = mk('<div class="lhd-x" data-open="' + (open[i] ? '1' : '0') + '"></div>');
+        rows.forEach(function(r){ box.appendChild(mk('<span class="lhd-r">' + T(r[0], r[1]) + '</span>')); });
+        l.appendChild(box);
+        shown += open[i] ? rows.length : 0;
       });
-      return b;
-    });
-    rows.forEach(function(r){ r.setAttribute('data-open', '0'); });
+      var hidden = SEC.reduce(function(a, r){ return a + r.length; }, 0) - shown;
+      say(k, 'ظاهر ' + ar(shown) + ' · مخفي ' + ar(hidden), shown + ' shown · ' + hidden + ' hidden');
+      say(s, hidden ? 'الأقسام المطويّة تخفي ' + ar(hidden) + '.' : 'كل الأقسام مفتوحة.', hidden ? 'The folded sections hide ' + hidden + '.' : 'Every section is open.');
+    }
+    paint();
     stage.appendChild(el);
   }
 });

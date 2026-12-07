@@ -8,52 +8,41 @@ function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣
 function piece(o){ P.push(o); }
 
 piece({
-  id: 'data-bars', cat: 'data', accent: 'teal', form: 'frame',
-  ar: 'أعمدة تُقرأ بالإصبع', en: 'Bars you read with a finger',
-  ar_note: 'العمود الذي تمرّ عليه يُسمّى رقمه فوق لا في تلميح عائم، فتبقى الأرقام في مكان واحد. والمدّان يبدّلان البيانات لا الرسم.',
-  en_note: 'The bar you touch names its number above rather than in a floating tip, so the numbers stay in one place. The two periods swap the data rather than the drawing.',
-  tags: 'data bars chart week month values hover',
-  keys_ar: 'السهمان ينتقلان بين الأعمدة.',
-  keys_en: 'The arrows move between the bars.',
+  id: 'data-included', cat: 'data', accent: 'teal', form: 'frame',
+  ar: 'أعمدة تُحسب لك مجموع ما اخترته',
+  en: 'Bars that total what you include',
+  ar_note: 'سبعة أعمدة، والنقر على عمود يُخرجه من الحساب أو يعيده. العنوان يقول المجموع المختار من الكل، والعمود المستبعد يبهت ويُشطب اسمه في السطر تحته.',
+  en_note: 'Seven bars, and tapping one takes it out of the sum or puts it back. The header gives the included total against the whole, and an excluded bar fades with its name struck out in the line beneath.',
+  tags: 'data bars total include exclude sum selection chart',
+  keys_ar: 'الأسهم تنتقل بين الأعمدة، والمسافة تُخرج العمود أو تعيده.',
+  keys_en: 'The arrows move between the bars, and space takes one out or puts it back.',
   build: function(stage){
-    var days = [['س','Sat'], ['ح','Sun'], ['ن','Mon'], ['ث','Tue'], ['ر','Wed'], ['خ','Thu'], ['ج','Fri']];
-    var sets = [[34, 52, 41, 68, 55, 79, 46], [22, 31, 28, 44, 38, 51, 29]];
-    var el = mk('<div class="d-panel db">' +
-      '<div class="x-hd"><span class="x-t">' + T('الزيارات', 'Visits') + '</span><span class="db-v x-n">68</span></div>' +
-      '<div class="db-g" tabindex="0" role="img" aria-label="' + TA('رسم أعمدة', 'Bar chart') + '"></div>' +
-      '<div class="db-s"><button class="db-o" type="button" data-i="0" aria-pressed="true">' + T('أسبوع', 'Week') + '</button>' +
-        '<button class="db-o" type="button" data-i="1" aria-pressed="false">' + T('شهر', 'Month') + '</button></div>' +
-    '</div>');
-    var grid = q(el, '.db-g'), val = q(el, '.db-v'), opts = qa(el, '.db-o');
-    var which = 0, at = 3, bars = [];
-    days.forEach(function(d, i){
-      var c = mk('<span class="db-c"><i class="db-b"></i><b class="db-l">' + T(d[0], d[1]) + '</b></span>');
-      grid.appendChild(c);
-      bars.push({col: c, bar: q(c, '.db-b')});
+    var VALS = [240, 180, 320, 140, 260, 90, 130];
+    var NAMES = [['كانون', 'Jan'], ['شباط', 'Feb'], ['آذار', 'Mar'], ['نيسان', 'Apr'], ['أيار', 'May'], ['حزيران', 'Jun'], ['تموز', 'Jul']];
+    var on_ = VALS.map(function(){ return true; });
+    var el = mk('<div class="d-panel dbi"><div class="x-hd"><span class="x-t">' + T('المجموع المختار', 'Included total') + '</span><span class="x-k dbi-t" dir="ltr"></span></div>' +
+      '<div class="dbi-w" role="group" aria-label="' + TA('أعمدة الأشهر', 'Month bars') + '"></div>' +
+      '<p class="dbi-s" role="status" aria-live="polite"></p></div>');
+    var w = q(el, '.dbi-w'), t = q(el, '.dbi-t'), s = q(el, '.dbi-s');
+    var max = Math.max.apply(null, VALS), bars = [];
+    VALS.forEach(function(v, i){
+      var b = mk('<button class="dbi-b" type="button" aria-pressed="true" data-i="' + i + '" aria-label="' + TA(NAMES[i][0], NAMES[i][1]) + '"><i class="dbi-f" style="height:' + Math.round((v / max) * 100) + '%"></i><span class="dbi-n">' + T(NAMES[i][0], NAMES[i][1]) + '</span></button>');
+      on(b, 'click', function(){ on_[i] = !on_[i]; paint(); });
+      w.appendChild(b); bars.push(b);
     });
     function paint(){
-      var data = sets[which];
-      var max = Math.max.apply(null, data);
-      bars.forEach(function(o, i){
-        o.bar.style.height = Math.round((data[i] / max) * 100) + '%';
-        o.col.setAttribute('data-on', i === at ? '1' : '0');
+      var sum = 0, all = 0, dropped = [];
+      VALS.forEach(function(v, i){
+        all += v;
+        if (on_[i]) sum += v; else dropped.push(NAMES[i][0] + '|' + NAMES[i][1]);
+        bars[i].setAttribute('aria-pressed', on_[i] ? 'true' : 'false');
+        bars[i].setAttribute('data-off', on_[i] ? '0' : '1');
       });
-      val.textContent = String(data[at]);
-      opts[0].setAttribute('aria-pressed', which === 0 ? 'true' : 'false');
-      opts[1].setAttribute('aria-pressed', which === 1 ? 'true' : 'false');
+      t.textContent = sum.toLocaleString('en-US') + ' / ' + all.toLocaleString('en-US');
+      var pct = Math.round((sum / all) * 100);
+      if (!dropped.length) say(s, 'السبعة كلها محسوبة، والنسبة ' + ar(100) + '٪.', 'All seven counted, a hundred per cent.');
+      else say(s, 'المحسوب ' + ar(pct) + '٪، والمستبعد ' + ar(dropped.length) + '.', pct + ' per cent counted, ' + dropped.length + ' left out.');
     }
-    function fromX(x){
-      var r = grid.getBoundingClientRect();
-      at = clamp(Math.round(((x - r.left) / r.width) * (days.length - 1)), 0, days.length - 1);
-      paint();
-    }
-    on(grid, 'pointermove', function(e){ fromX(e.clientX); });
-    on(grid, 'pointerdown', function(e){ fromX(e.clientX); });
-    on(grid, 'keydown', function(e){
-      if (e.key === 'ArrowLeft'){ e.preventDefault(); at = clamp(at - 1, 0, 6); paint(); }
-      else if (e.key === 'ArrowRight'){ e.preventDefault(); at = clamp(at + 1, 0, 6); paint(); }
-    });
-    opts.forEach(function(b){ on(b, 'click', function(){ which = parseInt(b.getAttribute('data-i'), 10); paint(); }); });
     paint();
     stage.appendChild(el);
   }

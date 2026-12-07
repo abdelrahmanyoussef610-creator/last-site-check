@@ -124,33 +124,45 @@ piece({
 });
 
 piece({
-  id: 'nav-crumb', cat: 'nav', accent: 'graphite', form: 'bare',
-  ar: 'مسار يُطوى في الوسط', en: 'A path that folds in the middle',
-  ar_note: 'المسار الطويل لا يقتطع طرفه: يُطوى وسطه في زرّ، ويُفتح عند الطلب. الأول والأخير يبقيان ظاهرين دائمًا لأنك تعرف منهما أين أنت.',
-  en_note: 'A long path is not chopped at its edge: the middle folds into a button and opens on request. The first and last stay visible, because those two are how you know where you are.',
-  tags: 'nav breadcrumbs path collapse more menu',
-  keys_ar: 'زرّ الطيّ يفتح الوسط ويغلقه.',
-  keys_en: 'The fold button opens and closes the middle.',
+  id: 'nav-depth', cat: 'nav', accent: 'rose', form: 'bare',
+  ar: 'مسار يقول في أي عمق أنت وكم طوى',
+  en: 'A path that says how deep you are and how much it folded',
+  ar_note: 'ستّ درجات، والمسار يطوي الوسط حين يضيق ويقول كم درجة طوى. السطر تحته يقول المستوى الحالي وعدد ما بقي تحته، والنقر على درجة يعود إليها.',
+  en_note: 'Six levels, and the path folds its middle when it runs short and says how many it folded. The line beneath gives the current level and what sits below it, and tapping a level goes back to it.',
+  tags: 'nav breadcrumb depth level fold collapse path',
+  keys_ar: 'الأسهم تنتقل بين الدرجات، وEnter ينزل إليها.',
+  keys_en: 'The arrows move between the levels and Enter goes down to one.',
   build: function(stage){
-    var parts = [['الرئيسية', 'Home'], ['المشاريع', 'Projects'], ['الموقع', 'Site'], ['الفحص', 'Scan'], ['التقرير', 'Report']];
-    var el = mk('<nav class="nc" aria-label="' + TA('المسار', 'Breadcrumb') + '"><ol class="nc-l"></ol></nav>');
-    var list = q(el, '.nc-l'), open = false;
-    var mid = mk('<li class="nc-m"><button class="nc-b" type="button" aria-expanded="false">…</button></li>');
-    parts.forEach(function(p, i){
-      if (i > 0) list.appendChild(mk('<li class="nc-s" aria-hidden="true">/</li>'));
-      if (i === 1) list.appendChild(mid);
-      var li = mk('<li class="nc-i"><a class="nc-a" href="#">' + T(p[0], p[1]) + '</a></li>');
-      if (i > 0 && i < 4){ li.setAttribute('data-mid', '1'); li.hidden = true; }
-      list.appendChild(li);
-    });
-    var b = q(mid, '.nc-b');
-    on(b, 'click', function(){
-      open = !open;
-      b.setAttribute('aria-expanded', open ? 'true' : 'false');
-      qa(list, '[data-mid]').forEach(function(li){ li.hidden = !open; });
-      b.textContent = open ? '−' : '…';
-    });
-    on(list, 'click', function(e){ if (e.target.classList && e.target.classList.contains('nc-a')) e.preventDefault(); });
+    var LV = [['الرئيسية', 'Home'], ['المشاريع', 'Projects'], ['الموقع', 'Site'], ['المحتوى', 'Content'], ['المقالات', 'Articles'], ['هذا المقال', 'This article']];
+    var at = 5, folded = true;
+    var el = mk('<div class="d-panel nvd"><div class="nvd-p" role="navigation" aria-label="' + TA('المسار', 'Path') + '"></div>' +
+      '<p class="nvd-s" role="status" aria-live="polite"></p>' +
+      '<button class="nvd-f" type="button"></button></div>');
+    var p = q(el, '.nvd-p'), s = q(el, '.nvd-s'), f = q(el, '.nvd-f');
+    function paint(){
+      p.innerHTML = '';
+      var hide = folded && LV.length > 4;
+      LV.forEach(function(lv, i){
+        if (hide && i > 0 && i < LV.length - 2){
+          if (i === 1){
+            var m = mk('<button class="nvd-m" type="button" aria-label="' + TA('طوى ' + ar(LV.length - 3) + ' درجات', 'Folded ' + (LV.length - 3) + ' levels') + '">' + T('… ' + ar(LV.length - 3), '… ' + (LV.length - 3)) + '</button>');
+            on(m, 'click', function(){ folded = false; paint(); });
+            p.appendChild(m);
+          }
+          return;
+        }
+        var b = mk('<button class="nvd-l" type="button" data-at="' + (i === at ? '1' : '0') + '" aria-current="' + (i === at ? 'page' : 'false') + '">' + T(lv[0], lv[1]) + '</button>');
+        on(b, 'click', function(){ at = i; paint(); });
+        p.appendChild(b);
+        if (i < LV.length - 1) p.appendChild(mk('<span class="nvd-d" aria-hidden="true">/</span>'));
+      });
+      say(f, folded ? 'أظهر المسار كله' : 'اطوِ وسط المسار', folded ? 'Show the whole path' : 'Fold the middle');
+      f.setAttribute('aria-pressed', folded ? 'true' : 'false');
+      var below = LV.length - 1 - at;
+      say(s, 'المستوى ' + ar(at + 1) + ' من ' + ar(LV.length) + '، وتحته ' + ar(below) + '.', 'Level ' + (at + 1) + ' of ' + LV.length + ', with ' + below + ' below it.');
+    }
+    on(f, 'click', function(){ folded = !folded; paint(); });
+    paint();
     stage.appendChild(el);
   }
 });

@@ -375,33 +375,34 @@ piece({
 });
 
 piece({
-  id: 'field-grow', cat: 'field', accent: 'olive', form: 'pill',
-  ar: 'حقل يكبر مع الكتابة', en: 'A field that grows',
-  ar_note: 'الصندوق يكبر سطرًا كلما كتبت، والحلقة على اليمين تقول كم بقي من مئة وستين حرفًا. حين تقترب من الحد يتغيّر لون الحلقة لا الحقل.',
-  en_note: 'The box gains a line as you write, and the ring on the right says how much of a hundred and sixty characters is left. Near the limit the ring changes, not the box.',
-  tags: 'textarea grow note characters limit counter',
-  keys_ar: 'اكتب، وEnter ينزل سطرًا. الحقل يتمدد وحده.',
-  keys_en: 'Type, Enter starts a line. The field expands on its own.',
+  id: 'field-autogrow', cat: 'field', accent: 'olive', form: 'square',
+  ar: 'حقل يكبر حتى حدّ ثم يتحوّل إلى تمرير',
+  en: 'A field that grows to a limit, then scrolls',
+  ar_note: 'الحقل يطول مع كل سطر تكتبه، ويقول كم سطرًا وكم حرفًا. عند السطر السابع يتوقّف عن الطول ويبدأ التمرير داخله، والسطر تحته يعلن ذلك صريحًا بدل أن يختفي النص.',
+  en_note: 'The field grows with every line you write and says how many lines and characters. At the seventh line it stops growing and starts scrolling inside itself, and the line beneath says so plainly instead of quietly hiding the text.',
+  tags: 'textarea autogrow grow lines limit scroll counter',
+  keys_ar: 'اكتب أسطرًا أو الصق نصًّا طويلًا لترى الانتقال عند السادس.',
+  keys_en: 'Type lines or paste a long text to see the switch at the sixth.',
   build: function(stage){
-    var el = mk('<div class="d-panel fg">' +
-      '<textarea class="fg-t" rows="2" maxlength="160" placeholder="' + TA('ملاحظة قصيرة…', 'A short note…') + '" aria-label="' + TA('ملاحظة', 'Note') + '"></textarea>' +
-      '<div class="fg-m"><svg class="fg-r" viewBox="0 0 36 36" aria-hidden="true"><circle class="fg-tr" cx="18" cy="18" r="15"/><circle class="fg-pr" cx="18" cy="18" r="15"/></svg><span class="fg-n">160</span></div>' +
-    '</div>');
-    var t = q(el, '.fg-t'), pr = q(el, '.fg-pr'), n = q(el, '.fg-n');
-    var C = 2 * Math.PI * 15, MAX = 160;
-    pr.style.strokeDasharray = C;
-    t.setAttribute('data-ph-ar', 'ملاحظة قصيرة…');
-    t.setAttribute('data-ph-en', 'A short note…');
+    var MAXL = 6;
+    var el = mk('<div class="d-panel fag"><div class="x-hd"><span class="x-t">' + T('ملاحظة', 'Note') + '</span><span class="x-k fag-k"></span></div>' +
+      '<textarea class="fag-i" rows="1" aria-label="' + TA('ملاحظة', 'Note') + '"></textarea>' +
+      '<p class="fag-s" role="status" aria-live="polite"></p></div>');
+    var i = q(el, '.fag-i'), k = q(el, '.fag-k'), s = q(el, '.fag-s');
+    function lines(){ return i.value.split('\n').length; }
     function paint(){
-      t.style.height = 'auto';
-      t.style.height = Math.min(t.scrollHeight, 132) + 'px';
-      var left = MAX - t.value.length;
-      n.textContent = String(left);
-      pr.style.strokeDashoffset = C * (1 - t.value.length / MAX);
-      el.setAttribute('data-low', left <= 20 ? '1' : '0');
-      el.setAttribute('data-empty', t.value.length ? '0' : '1');
+      var l = lines(), n = i.value.length;
+      function w(x, one, two, few, many){ return x === 1 ? one : x === 2 ? two : x <= 10 ? ar(x) + ' ' + few : ar(x) + ' ' + many; }
+      say(k, w(l, 'سطر', 'سطران', 'أسطر', 'سطرًا') + ' · ' + w(n, 'حرف', 'حرفان', 'أحرف', 'حرفًا'), l + (l === 1 ? ' line · ' : ' lines · ') + n + (n === 1 ? ' character' : ' characters'));
+      i.style.height = 'auto';
+      var h = i.scrollHeight;
+      if (l <= MAXL){ if (h > 34) i.style.height = h + 'px'; i.style.overflowY = 'hidden'; }
+      else { i.style.height = '132px'; i.style.overflowY = 'auto'; }
+      el.setAttribute('data-scroll', l > MAXL ? '1' : '0');
+      if (l > MAXL) say(s, 'تجاوزت ' + ar(MAXL) + ' أسطر، فصار الحقل يتمرّر داخله.', 'Past ' + MAXL + ' lines, so the field scrolls inside itself.');
+      else say(s, 'يكبر مع الكتابة، ويبدأ التمرير عند ' + ar(MAXL + 1) + ' أسطر.', 'It grows as you type and scrolls from line ' + (MAXL + 1) + '.');
     }
-    on(t, 'input', paint);
+    on(i, 'input', paint);
     paint();
     stage.appendChild(el);
   }
