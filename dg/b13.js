@@ -225,7 +225,11 @@ piece({
       if (navigator.share) {
         navigator.share({ title: 'Last Site Check', url: url }).then(function(){
           el.setAttribute('data-st','ok'); say(t, 'شوركت', 'Shared'); say(s, 'تمت المشاركة.', 'Shared.');
-        })['catch'](function(){ say(s, 'لم تكتمل المشاركة.', 'The share did not complete.'); });
+        })['catch'](function(err){
+          var aborted = err && (err.name === 'AbortError' || /abort|cancel/i.test(String(err.message || '')));
+          if (aborted){ el.setAttribute('data-st','cancel'); say(t, 'شارك الصفحة', 'Share the page'); say(s, 'أُلغيت المشاركة.', 'The share was cancelled.'); }
+          else { el.setAttribute('data-st','fail'); say(s, 'لم تكتمل المشاركة.', 'The share did not complete.'); }
+        });
         return;
       }
       var done = function(){

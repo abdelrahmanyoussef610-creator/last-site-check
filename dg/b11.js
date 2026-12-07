@@ -120,7 +120,7 @@ piece({
   keys_en: 'Enter does nothing, and focus reveals the reason.',
   build: function(stage){
     var el = mk('<div class="dlk">' +
-      '<input class="dlk-i" type="text" autocomplete="off" aria-label="' + TA('العنوان', 'Address') + '" placeholder="' + TA('العنوان', 'Address') + '">' +
+      '<input class="dlk-i" type="text" dir="auto" autocomplete="off" aria-label="' + TA('العنوان', 'Address') + '" placeholder="' + TA('العنوان', 'Address') + '">' +
       '<button class="dlk-b" type="button" aria-disabled="true" tabindex="0"><span class="dlk-t"></span></button>' +
       '<p class="dlk-r" role="status" aria-live="polite"></p></div>');
     var b = q(el,'.dlk-b'), t = q(el,'.dlk-t'), r = q(el,'.dlk-r'), inp = q(el,'.dlk-i');
