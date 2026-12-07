@@ -25,7 +25,8 @@
   --r:22px; --r2:14px; --max:1040px;
   --font:"Plus Jakarta Sans","Cairo",system-ui,-apple-system,"Segoe UI",sans-serif;
   --on-status:#08101F; --goldbtn1:#FFE27A; --goldbtn2:#F2B91E;
-  --sample:linear-gradient(180deg,rgba(23,31,58,.75),rgba(15,21,39,.75));}
+  --sample:linear-gradient(180deg,rgba(23,31,58,.75),rgba(15,21,39,.75));
+  --ftr:linear-gradient(180deg,transparent,rgba(0,0,0,.28));}
 /* The light room. A second table of values for the same roles: designed, not
    inverted. Paper page, white cards, ink text, and the gold darkens to amber
    wherever it is used as text or a thin line, because bright gold on paper
@@ -37,7 +38,7 @@
   --s1:#FFFFFF; --s2:#F4F0E6; --s3:#E8E2D4;
   --line:rgba(20,18,15,.13); --line2:rgba(20,18,15,.25);
   --txt:#14120F; --body:#3B352C; --dim:#635B4D; --faint:#6E6659;
-  --gold:#9A6410; --gold2:#7C500C; --goldsoft:rgba(154,100,16,.12); --ink:#FFFFFF;
+  --gold:#9A6410; --gold2:#7C500C; --goldsoft:rgba(154,100,16,.12); --ink:#1A1408;
   --pass:#1C6E41; --warn:#7A5200; --fail:#A62C12; --na:#6B6F78;
   --pass-bg:rgba(28,110,65,.09); --warn-bg:rgba(122,82,0,.10); --fail-bg:rgba(166,44,18,.09);
   --deep:#2F5FD0;
@@ -48,6 +49,7 @@
   --shade1:rgba(20,18,15,.12); --shade2:rgba(20,18,15,.35); --shade3:rgba(20,18,15,.6);
   --on-status:#FFFFFF; --goldbtn1:#E7B24A; --goldbtn2:#B4791A;
   --sample:linear-gradient(180deg,#FFFFFF,#F2EEE3);
+  --ftr:linear-gradient(180deg,transparent,rgba(20,18,15,.05));
 }
 :root{color-scheme:dark}
 
@@ -181,7 +183,7 @@ html[lang="ar"] .ckrow .w::before{content:"وزن "}
 @media(min-width:700px){.ckrow{grid-template-columns:1fr 70px}}
 
 /* footer */
-.ftr{border-top:1px solid var(--line);margin-top:var(--u7);padding:var(--u6) 0 var(--u7);background:linear-gradient(180deg,transparent,var(--shade1))}
+.ftr{border-top:1px solid var(--line);margin-top:var(--u7);padding:var(--u6) 0 var(--u7);background:var(--ftr)}
 .ftr-in{display:grid;gap:var(--u3)}
 @media(min-width:700px){.ftr-in{grid-template-columns:1fr auto;align-items:start;gap:var(--u4) var(--u6)}.ftr-cc{grid-column:1/-1;padding-top:var(--u4);border-top:1px solid var(--line)}.ftr-links{justify-content:flex-end}}
 .ftr-brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px}
