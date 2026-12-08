@@ -25,8 +25,9 @@ piece({
       i.value = out;
       if (d.length === 11) say(s, 'رقم كامل.', 'That is a full number.');
       else if (d.length) say(s, 'بقي ' + ar(11-d.length) + ' أرقام.', (11-d.length) + ' digits to go.');
-      else say(s, '', '');
+      else say(s, 'أحد عشر رقمًا بعد البادئة.', 'Eleven digits after the prefix.');
     });
+    say(s, 'أحد عشر رقمًا بعد البادئة.', 'Eleven digits after the prefix.');
     stage.appendChild(el);
   }
 });
@@ -54,11 +55,12 @@ piece({
       if (!rules[1]) miss.push(['رقمًا','a digit']);
       if (!rules[2]) miss.push(['رمزًا','a symbol']);
       if (!rules[3]) miss.push(['حرفًا كبيرًا وصغيرًا','an upper and a lower case letter']);
-      if (!v) say(s, '', '');
+      if (!v) say(s, '٠ من ٤ شروط مستوفاة.', '0 of 4 rules met.');
       else if (!miss.length) say(s, 'كل الشروط مستوفاة.', 'Every rule is met.');
       else say(s, 'ينقصك ' + miss[0][0] + (miss.length > 1 ? ' وغيره' : '') + '.', 'It needs ' + miss[0][1] + (miss.length > 1 ? ' and more' : '') + '.');
     });
-    stage.appendChild(el);
+        say(s, '٠ من ٤ شروط مستوفاة.', '0 of 4 rules met.');
+stage.appendChild(el);
   }
 });
 
@@ -77,11 +79,14 @@ piece({
     on(i,'input',function(){
       var raw = i.value.replace(/[^A-Za-z0-9]/g,'').toUpperCase().slice(0,max);
       i.value = raw.replace(/(.{4})/g,'$1 ').trim();
-      say(c, String(raw.length) + '/' + max, String(raw.length) + '/' + max);
+      say(c, ar(raw.length) + '/' + ar(max), String(raw.length) + '/' + max);
       if (raw.length === max) say(s, 'مكتمل، ويُقرأ كذا: ' + raw, 'Complete, and it reads as ' + raw + '.');
-      else say(s, '', '');
+      else if (raw.length) say(s, ar(raw.length) + ' من ١٦ حرفًا.', raw.length + ' of 16 characters.');
+      else say(s, 'ستة عشر حرفًا أو رقمًا، تُقرأ في مجموعات من أربعة.', 'Sixteen characters or digits, read in groups of four.');
     });
-    stage.appendChild(el);
+        say(c, '٠/' + ar(max), '0/' + max);
+    say(s, 'ستة عشر حرفًا أو رقمًا، تُقرأ في مجموعات من أربعة.', 'Sixteen characters or digits, read in groups of four.');
+stage.appendChild(el);
   }
 });
 
@@ -96,20 +101,21 @@ piece({
   build: function(stage){
     var el = mk('<div class="dfd"><label class="dfd-w"><input class="dfd-i" type="text" inputmode="numeric" dir="ltr" placeholder="' + TA('يوم/شهر/سنة', 'dd/mm/yyyy') + '" aria-label="' + TA('التاريخ', 'Date') + '"><span class="dfd-h" dir="ltr">DD/MM/YYYY</span></label><span class="dfd-s" role="status" aria-live="polite"></span></div>');
     var i = q(el,'.dfd-i'), s = q(el,'.dfd-s');
+    var prev = '';
     on(i,'input',function(){
       var d = i.value.replace(/\D/g,'').slice(0,8);
-      var out = d.slice(0,2);
-      if (d.length > 2) out += '/' + d.slice(2,4);
-      if (d.length > 4) out += '/' + d.slice(4,8);
-      i.value = out;
       if (d.length >= 2) {
         var day = +d.slice(0,2);
-        if (day < 1 || day > 31) { el.setAttribute('data-bad','1'); say(s, 'اليوم لا يكون ' + day + '.', 'There is no day ' + day + '.'); return; }
+        if (day < 1 || day > 31) { i.value = prev; el.setAttribute('data-bad','1'); say(s, 'اليوم لا يكون ' + ar(day) + '، فلم يُكتب.', 'There is no day ' + day + ', so it was not written.'); return; }
       }
       if (d.length >= 4) {
         var mo = +d.slice(2,4);
-        if (mo < 1 || mo > 12) { el.setAttribute('data-bad','1'); say(s, 'الشهر لا يكون ' + mo + '.', 'There is no month ' + mo + '.'); return; }
+        if (mo < 1 || mo > 12) { i.value = prev; el.setAttribute('data-bad','1'); say(s, 'الشهر لا يكون ' + ar(mo) + '، فلم يُكتب.', 'There is no month ' + mo + ', so it was not written.'); return; }
       }
+      var out = d.slice(0,2);
+      if (d.length > 2) out += '/' + d.slice(2,4);
+      if (d.length > 4) out += '/' + d.slice(4,8);
+      i.value = out; prev = out;
       el.removeAttribute('data-bad');
       say(s, d.length === 8 ? 'تاريخ كامل.' : '', d.length === 8 ? 'That is a full date.' : '');
     });
@@ -148,7 +154,8 @@ piece({
       }
       if (e.key === 'Backspace' && !i.value && tags.length) { tags.pop(); paint(); say(s, 'حُذف الأخير.', 'The last one was removed.'); }
     });
-    stage.appendChild(el);
+        say(s, 'لا وسوم بعد، وخمسة هو الحد.', 'No tags yet, and five is the limit.');
+stage.appendChild(el);
   }
 });
 
@@ -169,7 +176,14 @@ piece({
       el.setAttribute('data-low', left <= 10 ? '1' : '0');
     }
     paint();
-    on(i,'input',function(){ if (i.value.length > max) { i.value = i.value.slice(0, max); } paint(); });
+    on(i,'input',function(){
+      if (i.value.length > max) {
+        var over = i.value.length - max;
+        i.value = i.value.slice(0, max);
+        say(s, 'سقط ' + ar(over) + ' حرفًا فوق الحد، والحد ' + ar(max) + '.', over + ' characters over the limit were refused; the limit is ' + max + '.');
+      }
+      paint();
+    });
     on(i,'paste',function(e){
       var t = (e.clipboardData || window.clipboardData).getData('text') || '';
       var room = max - i.value.length;
