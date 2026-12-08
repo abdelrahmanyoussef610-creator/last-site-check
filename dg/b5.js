@@ -179,14 +179,13 @@ piece({
     var items = [['قائمة', 'List'], ['صورة', 'Photo'], ['ملف', 'File'], ['رابط', 'Link']];
     var el = mk('<div class="d-panel nf"><button class="nf-c" type="button" aria-expanded="false" aria-label="' + TA('افتح', 'Open') + '">' +
       '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>');
-    var c = q(el, '.nf-c'), open = false, at = 0;
+    var c = q(el, '.nf-c'), open = false, at = 0, chose = null;
     var kids = items.map(function(it, i){
       var b = mk('<button class="nf-i" type="button" tabindex="-1" data-i="' + i + '">' + T(it[0], it[1]) + '</button>');
       el.appendChild(b);
       on(b, 'click', function(e){
         e.stopPropagation();
-        say(q(el, '.nf-s'), 'اخترت: ' + it[0] + '.', 'You chose: ' + it[1] + '.');
-        open = false; paint();
+        chose = it; open = false; paint();
       });
       return b;
     });
@@ -201,7 +200,9 @@ piece({
         b.style.opacity = open ? '1' : '0';
         b.tabIndex = open ? 0 : -1;
       });
-      if (!open) say(s, 'افتح القائمة.', 'Open the menu.');
+      if (open) say(s, 'أربعة خيارات خارج الزر.', 'Four choices out around the button.');
+      else if (chose) say(s, 'اخترت: ' + chose[0] + '.', 'You chose: ' + chose[1] + '.');
+      else say(s, 'افتح القائمة.', 'Open the menu.');
     }
     on(c, 'click', function(){ open = !open; paint(); });
     on(el, 'keydown', function(e){
@@ -332,17 +333,20 @@ piece({
       '<p class="oc-o"></p>' +
     '</div>');
     var inp = q(el, '.oc-i'), g = q(el, '.oc-g'), x = q(el, '.oc-x'), o = q(el, '.oc-o');
+    var done = false;
     function check(){
       var v = inp.value.trim();
       var ok = v === 'حذف' || v.toLowerCase() === 'delete';
       g.disabled = !ok;
       el.setAttribute('data-ok', ok ? '1' : '0');
-      say(o, ok ? 'الضغطة مفتوحة.' : 'الكلمة المطلوبة: حذف.', ok ? 'The press is unlocked.' : 'The word asked for: delete.');
+      if (done && !v) say(o, 'حُذفت المساحة، والضغطة أُغلقت من جديد.', 'The space is deleted, and the press is locked again.');
+      else if (done) say(o, 'حُذفت المساحة، والكلمة ما زالت مكتوبة.', 'The space is deleted, and the word is still typed.');
+      else say(o, ok ? 'الضغطة مفتوحة.' : 'الكلمة المطلوبة: حذف.', ok ? 'The press is unlocked.' : 'The word asked for: delete.');
     }
     on(inp, 'input', check);
     on(inp, 'keydown', function(e){ if (e.key === 'Enter' && !g.disabled) g.click(); });
-    on(g, 'click', function(){ say(o, 'حُذفت المساحة.', 'The space is deleted.'); inp.value = ''; check(); });
-    on(x, 'click', function(){ inp.value = ''; check(); });
+    on(g, 'click', function(){ done = true; inp.value = ''; check(); });
+    on(x, 'click', function(){ inp.value = ''; done = false; check(); });
     check();
     stage.appendChild(el);
   }
