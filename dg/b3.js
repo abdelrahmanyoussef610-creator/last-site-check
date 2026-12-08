@@ -215,15 +215,19 @@ piece({
           var t = ev.currentTarget, k = parseInt(t.getAttribute('data-i'), 10);
           on_[k] = on_[k] ? 0 : 1;
           t.setAttribute('aria-pressed', on_[k] ? 'true' : 'false');
+          paint();
         });
       }
     }
     var p = K.player({ type: 'square', freq: 330, vol: 0.035 });
     var playing = false, step = -1, nextAt = 0, stopAt = 0;
+    function lit(){ var n = 0; for (var q2 = 0; q2 < on_.length; q2++) if (on_[q2]) n++; return n; }
     function paint(){
       go.setAttribute('aria-pressed', playing ? 'true' : 'false');
       say(go, playing ? 'أوقف' : 'شغّل', playing ? 'Stop' : 'Start');
-      say(s, playing ? 'الدورة كل 400 مِث.' : 'اضغط تشغيل لتسمع الدورة.', playing ? 'One pass every 400 ms.' : 'Press start to hear the loop.');
+      var n = lit(), cntAr = ar(n) + ' من ' + ar(16) + ' خطوة مضيئة.', cntEn = n + ' of 16 steps lit.';
+      say(s, playing ? cntAr + ' الدورة كل 400 مِث.' : cntAr + ' اضغط تشغيل لتسمع الدورة.',
+             playing ? cntEn + ' One pass every 400 ms.' : cntEn + ' Press start to hear the loop.');
       if (!playing){ cells.forEach(function(x){ x.removeAttribute('data-at'); }); }
     }
     on(go, 'click', function(){ playing = !playing; step = -1; nextAt = 0; if (!playing) p.stop(); paint(); });
