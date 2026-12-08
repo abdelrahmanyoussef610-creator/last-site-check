@@ -262,11 +262,28 @@
   }
 
   function pagesCard(p) {
-    var inc = p.pages.filter(function (x) { return x.edited; });
-    var notEdited = p.pages.filter(function (x) { return !x.edited; });
-    var h = '';
-    if (!state.extra.length && !notEdited.length) return '';
-    h += '<div class="card fx-card"><h3>' + esc(t('صفحات الموقع في الملفات دي', 'Pages in this pack')) + '</h3>';
+    /* Three separate truths, so no page can sit under a heading that says it is out
+       while the tick above says it is in: the files in the pack, the pages that were
+       read and had nothing missing, and the pages that are not in the pack at all,
+       each with the reason it is not. */
+    var inPack = p.pages.filter(function (x) { return x.edited; });
+    var clean = p.pages.filter(function (x) { return !x.edited && x.hasSource && !x.truncated; });
+    var out = [];
+    p.pages.forEach(function (x) {
+      if (x.edited) return;
+      if (x.truncated) out.push({ url: x.url, reason: 'too_big' });
+      else if (!x.hasSource) out.push({ url: x.url, reason: 'no_source' });
+    });
+    if (state.multi) {
+      state.extraPages.forEach(function (x) {
+        if (x.html && !x.truncated) return;   /* read whole: it is above, as a file or as clean */
+        out.push({ url: x.url, reason: x.truncated ? 'too_big' : x.reason, code: x.code });
+      });
+      state.extraSkipped.forEach(function (x) { out.push({ url: x.url, reason: 'over_cap' }); });
+    }
+    if (!state.extra.length && inPack.length + clean.length + out.length <= 1) return '';
+
+    var h = '<div class="card fx-card"><h3>' + esc(t('صفحات الموقع في الملفات دي', 'Pages in this pack')) + '</h3>';
     if (state.extra.length) {
       h += '<p class="fx-sub">' + esc(t(
         'الفاحص قرأ صفحة واحدة. الصفحات التانية دي من روابط نفس الموقع، بنصلح فيها اللي ناقص بس، ومش بنلمس عنوان أو وصف موجود.',
@@ -274,31 +291,30 @@
       h += '<label class="fx-multi"><input type="checkbox" id="fx-multi"' + (state.multi ? ' checked' : '') + '><span>' +
         esc(t('صلّح باقي صفحات الموقع كمان (' + state.extra.length + ')', 'Fix the other ' + state.extra.length + ' pages of this site too')) + '</span></label>';
     }
-    if (inc.length) {
-      h += '<ul class="fx-list">' + inc.map(function (x) {
+    if (inPack.length) {
+      h += '<ul class="fx-list">' + inPack.map(function (x) {
         return '<li><span class="fx-ok">✓</span><span><b dir="ltr">' + esc(x.file) + '</b> <span class="fx-from" dir="ltr">' + esc(x.url) + '</span></span></li>';
       }).join('') + '</ul>';
     } else {
       h += '<p class="fx-note-in">' + esc(t('مفيش صفحة اتغير فيها حاجة.', 'No page needed a change.')) + '</p>';
     }
-    var missed = notEdited.slice();
-    if (state.multi) {
-      state.extraPages.forEach(function (x) {
-        if (x.html && !x.truncated) return;
-        missed.push({ url: x.url, file: '', reason: x.truncated ? 'too_big' : x.reason, code: x.code });
-      });
-      state.extraSkipped.forEach(function (x) { missed.push({ url: x.url, file: '', reason: 'over_cap' }); });
+    if (clean.length) {
+      h += '<p class="fx-sub">' + esc(t('صفحات اتقرأت وما كانش فيها حاجة ناقصة:', 'Read, and nothing was missing:')) + '</p>' +
+        '<ul class="fx-list">' + clean.map(function (x) {
+          return '<li><span class="fx-no">·</span><span><span class="fx-from" dir="ltr">' + esc(x.url) + '</span></span></li>';
+        }).join('') + '</ul>';
     }
-    if (missed.length) {
+    if (out.length) {
       var why = {
         too_big: t('الصفحة أكبر من الحد، فالكود اللي وصلنا مقطوع', 'over the size cap, so the code we got was cut off'),
+        no_source: t('ما قدرناش نقرا كودها', 'we could not read its code'),
         unreachable: t('ما قدرناش نقراها', 'we could not read it'),
         not_html: t('مش صفحة HTML', 'not an HTML page'),
         over_cap: t('فوق حد الصفحات في الملف الواحد', 'past the page limit for one pack')
       };
       h += '<p class="fx-sub">' + esc(t('صفحات مش في الملفات:', 'Pages not in the pack:')) + '</p><ul class="fx-list">' +
-        missed.map(function (x) {
-          var r = x.reason === 'status' ? t('ردت بكود ' + (x.code || '؟'), 'answered ' + (x.code || '?')) : (why[x.reason] || x.reason);
+        out.map(function (x) {
+          var r = x.reason === 'status' ? t('ردت بكود ' + (x.code || '؟'), 'answered ' + (x.code || '?')) : (why[x.reason] || t('سبب غير معروف', 'no reason recorded'));
           return '<li><span class="fx-no">•</span><span><span class="fx-from" dir="ltr">' + esc(x.url) + '</span> · ' + esc(r) + '</span></li>';
         }).join('') + '</ul>';
     }
