@@ -11,6 +11,18 @@ const ROOT = path.join(__dirname, '..');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+/* the pages card, split at its two headings, so a test can say which group a page is in */
+function cardParts(doc, heading) {
+  const card = Array.from(doc.querySelectorAll('.fx-card')).find((c) => {
+    const h = c.querySelector('h3');
+    return h && h.textContent.indexOf(heading) >= 0;
+  });
+  if (!card) return null;
+  const text = card.textContent;
+  const i = text.indexOf('Pages not in the pack:');
+  return { card, included: i < 0 ? text : text.slice(0, i), excluded: i < 0 ? '' : text.slice(i), hasExcluded: i >= 0 };
+}
+
 /* Wait until a condition holds. Every page step here is promise-driven, so the test
    polls the DOM rather than guessing a delay. */
 async function until(fn, what, ms = 4000) {
@@ -121,9 +133,11 @@ module.exports = async function (t) {
 
   /* ================= 1. the check page's ticks and bar ================= */
   {
+    let scans = 0;
+    const otherSite = scanFixture({ host: 'other.test', url: 'https://other.test/', finalUrl: 'https://other.test/' });
     const page = open('check.html', {
       scripts: ['scan.js'],
-      route: (u) => (u.indexOf('/scan') >= 0 ? mkRes(scanFixture()) : null)
+      route: (u) => (u.indexOf('/scan') >= 0 ? mkRes(scans++ === 0 ? scanFixture() : otherSite) : null)
     });
     const doc = page.doc;
     const out = doc.getElementById('scanout');
@@ -187,6 +201,26 @@ module.exports = async function (t) {
     doc.getElementById('fixgo').click();
     const ids = decodeURIComponent((/[?&]ids=([^&]*)/.exec(page.location.href) || [])[1] || '').split(',').filter(Boolean);
     ok(ids.length === FIXABLE && ids.indexOf('csp') >= 0, 'scan: the link is rebuilt from the restored ticks', page.location.href);
+
+    /* the consent for the deep checks belongs to this site and this session too */
+    const own = doc.getElementById('ownchk');
+    ok(!!own && own.checked === false, 'scan: the consent box starts unticked');
+    ok(doc.getElementById('deepbtn').disabled === true, 'scan: the deep button starts disabled');
+    own.checked = true;
+    own.dispatchEvent(new page.w.Event('change', { bubbles: true }));
+    ok(doc.getElementById('deepbtn').disabled === false, 'scan: consent enables the deep button');
+    doc.documentElement.setAttribute('data-lang', 'en');
+    doc.getElementById('langbtn').click();
+    await until(() => doc.getElementById('ownchk') && doc.getElementById('ownchk').checked, 'the consent box after a switch');
+    ok(doc.getElementById('deepbtn').disabled === false, 'scan: consent survives a language switch, button still enabled');
+    ok(doc.getElementById('fixcount').textContent === String(FIXABLE), 'scan: the ticks are still there after that switch too');
+
+    /* a different site is a different consent */
+    doc.getElementById('scanurl').value = 'other.test';
+    doc.getElementById('scanform').dispatchEvent(new page.w.Event('submit', { bubbles: true, cancelable: true }));
+    await until(() => /other\.test/.test(doc.getElementById('scanout').textContent), 'the second site');
+    ok(doc.getElementById('ownchk').checked === false, 'scan: consent is cleared for a different site');
+    ok(doc.getElementById('deepbtn').disabled === true, 'scan: and the deep button is disabled again');
   }
 
   /* a status failure is still renderable, and only the file-fixable issue is ticked */
@@ -248,6 +282,12 @@ module.exports = async function (t) {
     ok(/\/about\/index\.html/.test(cardOf('about.html').querySelector('.fx-note-in').textContent), 'fix: the note names the other place its host may keep it', cardOf('about.html').querySelector('.fx-note-in').textContent);
     ok(/href="privacy\.html"/.test(aboutShown), 'fix: the sub-page gets the footer links it was missing');
 
+    const parts = cardParts(fdoc, 'Pages in this pack');
+    ok(!!parts, 'pages: the card is there');
+    ok(/Read, and nothing was missing/.test(parts.included), 'pages: a page read with nothing missing is named as such', parts.included);
+    ok(parts.included.indexOf('https://example.com/contact.html') >= 0, 'pages: the finished page is in the included half');
+    ok(!parts.hasExcluded, 'pages: nothing is claimed to be out when nothing is', parts.excluded);
+
     const fixedLines = Array.from(fdoc.querySelectorAll('.fx-list li')).map((l) => l.textContent);
     ok(fixedLines.some((l) => /meta description/.test(l) && /index\.html/.test(l)), 'fix: the fixed list names the file', fixedLines.join(' | '));
     ok(!fixedLines.some((l) => /meta description/.test(l) && /about\.html/.test(l)), 'fix: an issue not touched on a page is not claimed there');
@@ -285,6 +325,34 @@ module.exports = async function (t) {
     await until(() => names().indexOf('about.html') < 0, 'the pack without the other pages');
     ok(names().indexOf('index.html') >= 0, 'fix: the scanned page is still there');
     ok(names().indexOf('_headers') >= 0, 'fix: the site files stay when the pages go');
+  }
+
+  /* a site with nothing to fix: every page read, no file, nothing called excluded */
+  {
+    const clean = scanFixture({ checks: [{ id: 'https', status: 'pass', weight: 12 }, { id: 'title', status: 'pass', weight: 8 }, { id: 'cors', status: 'warn', weight: 4 }] });
+    const p3 = open('fix.html', {
+      url: 'https://last-site-check.pages.dev/abdelrahmanyoussef610/fix?u=' + encodeURIComponent('https://example.com/') + '&ids=',
+      scripts: ['fix.js'],
+      route: (u) => {
+        if (u.indexOf('/scan') >= 0) return mkRes(clean);
+        const m = /[?&]u=([^&]+)/.exec(u);
+        if (u.indexOf('/api/page') >= 0 && m) {
+          const target = decodeURIComponent(m[1]);
+          const html = SITE[target] === undefined ? null : SITE[target];
+          if (!html) return mkRes({ ok: true, url: target, finalUrl: target, status: 404, html: 'gone', htmlTruncated: false });
+          return mkRes({ ok: true, url: target, finalUrl: target, status: 200, html: html, htmlTruncated: false });
+        }
+        return mkRes({ ok: false }, 500);
+      }
+    });
+    p3.doc.documentElement.setAttribute('data-lang', 'en');
+    await until(() => p3.doc.querySelectorAll('.fx-card h3').length > 0, 'the card for a site with nothing to fix', 6000);
+    const parts = cardParts(p3.doc, 'Pages in this pack');
+    ok(!!parts, 'clean site: the card is there');
+    ok(parts.included.indexOf('https://example.com/') >= 0, 'clean site: the scanned page is listed as read', parts.included);
+    ok(/Read, and nothing was missing/.test(parts.included), 'clean site: the group is the "nothing missing" one', parts.included);
+    ok(!parts.hasExcluded, 'clean site: no page is claimed to be out when every page was read', parts.excluded);
+    ok(p3.doc.querySelectorAll('.fx-file').length === 0, 'clean site: no files, because nothing needed one');
   }
 
   /* when the page cannot be read any other way, the worker's html=1 field is the source */
@@ -325,6 +393,14 @@ module.exports = async function (t) {
     ok(/answered 404/.test(text), 'fix: and the reason is the status it gave');
     const nm = Array.from(p2.doc.querySelectorAll('.fx-file b')).map((b) => b.textContent);
     ok(nm.indexOf('about.html') < 0, 'fix: a 404 body is never built into a file', nm.join(','));
+
+    const parts = cardParts(p2.doc, 'Pages in this pack');
+    ok(parts && parts.hasExcluded, 'pages: the excluded heading appears when a page is out');
+    ok(parts.excluded.indexOf('https://example.com/about') >= 0, 'pages: the 404 page is under the excluded heading', parts.excluded);
+    ok(/answered 404/.test(parts.excluded), 'pages: and it carries its reason', parts.excluded);
+    ok(parts.excluded.indexOf('https://example.com/contact.html') < 0, 'pages: a page that was read is never under the excluded heading', parts.excluded);
+    ok(parts.included.indexOf('https://example.com/contact.html') >= 0, 'pages: it is in the included half instead');
+    ok(parts.included.indexOf('https://example.com/about') < 0, 'pages: and the 404 page is not in the included half');
   }
 };
 
