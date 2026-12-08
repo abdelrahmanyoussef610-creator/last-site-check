@@ -38,7 +38,8 @@ piece({
         bars[i].setAttribute('aria-pressed', on_[i] ? 'true' : 'false');
         bars[i].setAttribute('data-off', on_[i] ? '0' : '1');
       });
-      t.textContent = sum.toLocaleString('en-US') + ' / ' + all.toLocaleString('en-US');
+      var tot = sum.toLocaleString('en-US') + ' / ' + all.toLocaleString('en-US');
+      t.textContent = K.lang() === 'en' ? tot : ar(tot);
       var pct = Math.round((sum / all) * 100);
       if (!dropped.length) say(s, 'السبعة كلها محسوبة، والنسبة ' + ar(100) + '٪.', 'All seven counted, a hundred per cent.');
       else say(s, 'المحسوب ' + ar(pct) + '٪، والمستبعد ' + ar(dropped.length) + '.', pct + ' per cent counted, ' + dropped.length + ' left out.');
@@ -161,7 +162,10 @@ piece({
     });
     function paint(){
       cells.forEach(function(c, i){ c.setAttribute('data-on', i === at ? '1' : '0'); });
-      var dd = days[at % 7]; say(s, dd[0] + ': ' + ar(vals[at]) + ' زيارات.', dd[1] + ': ' + vals[at] + ' visits.');
+      var dd = days[at % 7], n = vals[at];
+      var cAr = n === 0 ? 'لا زيارات' : n === 1 ? 'زيارة واحدة' : n === 2 ? 'زيارتان' : n <= 10 ? ar(n) + ' زيارات' : ar(n) + ' زيارة';
+      var cEn = n === 0 ? 'no visits' : n === 1 ? '1 visit' : n + ' visits';
+      say(s, dd[0] + ': ' + cAr + '.', dd[1] + ': ' + cEn + '.');
     }
     on(grid, 'pointermove', function(e){
       var r = grid.getBoundingClientRect();
@@ -174,6 +178,8 @@ piece({
       else if (e.key === 'ArrowLeft'){ e.preventDefault(); at = Math.max(0, at - 1); paint(); }
       else if (e.key === 'ArrowDown'){ e.preventDefault(); at = Math.min(34, at + 7); paint(); }
       else if (e.key === 'ArrowUp'){ e.preventDefault(); at = Math.max(0, at - 7); paint(); }
+      else if (e.key === 'Home'){ e.preventDefault(); at = 0; paint(); }
+      else if (e.key === 'End'){ e.preventDefault(); at = 34; paint(); }
     });
     paint();
     stage.appendChild(el);
@@ -196,7 +202,7 @@ piece({
     '</div>');
     var n = q(el, '.dk-n'), d = q(el, '.dk-d'), base = 130, v = 142;
     function paint(){
-      n.textContent = String(v);
+      n.textContent = K.lang() === 'en' ? String(v) : ar(v);
       var diff = v - base;
       el.setAttribute('data-up', diff >= 0 ? '1' : '0');
       say(d, (diff >= 0 ? '+' : '') + ar(diff) + ' عن أمس', (diff >= 0 ? '+' : '') + diff + ' vs yesterday');
@@ -224,7 +230,7 @@ piece({
   keys_en: 'The arrows grow and shrink the size.',
   build: function(stage){
     var el = mk('<div class="d-panel ty">' +
-      '<div class="x-hd"><span class="x-t">' + T('حجم النص', 'Type size') + '</span><span class="x-k"><span class="ty-n">22</span> px</span></div>' +
+      '<div class="x-hd"><span class="x-t">' + T('حجم النص', 'Type size') + '</span><span class="x-k" dir="ltr"><span class="ty-n">22</span> px</span></div>' +
       '<p class="ty-s">' + T('نصٌّ يُقاس', 'A measured line') + '</p>' +
       '<input class="ty-i" type="range" min="12" max="46" step="1" value="22" aria-label="' + TA('الحجم', 'Size') + '">' +
       '<p class="ty-o"></p>' +
@@ -280,14 +286,14 @@ piece({
   build: function(stage){
     var el = mk('<div class="tk">' +
       '<p class="tk-s">' + T('السلام عليكم', 'Hello there') + '</p>' +
-      '<div class="tk-r"><span class="tk-l">' + T('التباعد', 'Spacing') + '</span><input class="tk-i" type="range" min="0" max="8" step="0.5" value="0" aria-label="' + TA('التباعد', 'Spacing') + '"><span class="tk-n">0</span></div>' +
+      '<div class="tk-r"><span class="tk-l">' + T('التباعد', 'Spacing') + '</span><input class="tk-i" type="range" min="0" max="8" step="0.5" value="0" aria-label="' + TA('التباعد', 'Spacing') + '"><span class="tk-n" dir="ltr">0 px</span></div>' +
       '<p class="tk-o"></p>' +
     '</div>');
     var spec = q(el, '.tk-s'), inp = q(el, '.tk-i'), n = q(el, '.tk-n'), o = q(el, '.tk-o');
     function paint(){
       var v = parseFloat(inp.value);
       spec.style.letterSpacing = v + 'px';
-      n.textContent = String(v);
+      n.textContent = v + ' px';
       el.setAttribute('data-broken', v > 1.5 ? '1' : '0');
       say(o, v === 0 ? 'الحروف متّصلة كما كُتبت.' : (v > 1.5 ? 'الكلمة انقطعت.' : 'بدأت الفجوات تظهر.'),
         v === 0 ? 'The letters join as written.' : (v > 1.5 ? 'The word has come apart.' : 'Gaps are starting to show.'));
