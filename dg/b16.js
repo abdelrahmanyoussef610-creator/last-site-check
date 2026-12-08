@@ -48,7 +48,8 @@ piece({
       say(s, ok ? 'متطابقتان.' : 'لا تتطابقان بعد.', ok ? 'They match.' : 'They do not match yet.');
     }
     on(a,'input',paint); on(b,'input',paint);
-    stage.appendChild(el);
+        say(s, 'لا شيء للمقارنة بعد، ويقولان أثناء الكتابة.', 'Nothing to compare yet; they say it as you type.');
+stage.appendChild(el);
   }
 });
 
@@ -72,7 +73,8 @@ piece({
         say(s, 'حُفظت المسودة على جهازك.', 'The draft was saved on your device.');
       }, 500);
     });
-    stage.appendChild(el);
+        if (el.getAttribute('data-back') !== '1') say(s, 'لم يُحفظ شيء بعد؛ ما تكتبه يُحفظ على جهازك.', 'Nothing saved yet; what you type is kept on your device.');
+stage.appendChild(el);
   }
 });
 
@@ -172,7 +174,8 @@ piece({
     }
     on(i,'input',function(){ open(/@[^@]*$/.test(i.value)); });
     on(i,'keydown',function(e){ if (e.key === 'Enter' && !l.hidden) { e.preventDefault(); pick(names[0]); } });
-    stage.appendChild(el);
+        say(s, 'اكتب @ لتنادي زميلًا من ثلاثة.', 'Type @ to call a colleague from three names.');
+stage.appendChild(el);
   }
 });
 })();
