@@ -60,26 +60,40 @@ Each issue on the check page that a file can fix carries a tick; the visitor tic
 want and presses "Fix the selected", which opens `/fix?u=<page>&ids=<issue ids>`. That page
 builds the pack and shows every file whole, with copy and download, plus a zip of the lot.
 
-- Problems in the page itself (title, meta description, viewport, lang, privacy links, cookie
-  notice) are fixed in `index.html`.
+A pack covers the site, not only the page that was scanned.
+
+- The scanned page gets every fix that was ticked.
+- The other pages of the site come from the links on the scanned page: same host, real page
+  addresses only, no query strings, up to five of them. Six pages in one pack is the hard
+  stop, so a check never turns into a crawl of somebody's site. Those pages only get what is
+  missing in them: a title or description they already have is left alone, because the check
+  said nothing about them. The page lists which pages are in the pack, which are not and why,
+  and carries a tick to leave the other pages out.
+- Each page is saved under the file name its address maps to: `/` is `index.html`, `/about`
+  is `about.html` (what Cloudflare Pages, Netlify and GitHub Pages serve for that address),
+  `/about/` is `about/index.html`, and `/a/b.html` is itself. Every file's note says which
+  address it came from, and for a bare name the other place the host may keep it.
 - Problems in the response headers (CSP, X-Frame-Options, nosniff, Referrer, Permissions,
-  HSTS) go in `_headers`, and the http-to-https redirect in `_redirects`. Both work on
-  Cloudflare Pages and Netlify. On a host that cannot set headers, such as GitHub Pages,
-  those issues are listed as manual instead and no `_headers` file is written.
-- `security.txt` is created for `/.well-known/`, and a privacy and a terms page are written
-  when the site has neither.
+  HSTS) go in one `_headers` for the whole site, and the http-to-https redirect in
+  `_redirects`. Both work on Cloudflare Pages and Netlify. On a host that cannot set headers,
+  such as GitHub Pages, those issues are listed as manual instead and no `_headers` is
+  written.
+- `security.txt` is created once for `/.well-known/`. A privacy and a terms page are written
+  only when no page of the site links to one, so a page the site already has is never
+  overwritten.
 - Anything that lives on the server or in server code - certificate, cookie flags, CORS,
   server version, redirect chains, response time, thin content, and every deep finding -
   is listed under "Needs the site owner" and never counted as fixed.
 
-The HTML edits are surgical: the original page is changed only where the fix goes, and the
-rest of the file stays byte for byte. The CSP is built from the hosts the page actually
-loads, so the fix does not break fonts, ads or embedded players.
+The HTML edits are surgical: a page is changed only where the fix goes, and the rest of the
+file stays byte for byte. The CSP is built from the hosts every page in the pack loads, since
+one `_headers` covers them all, so the fix does not break fonts, ads or embedded players.
 
-Reading the page source needs the worker to return it (`html=1`, see
-`WORKER-HTML-PATCH.md`). Without it, the pack still builds every file that does not need the
-source. A page that answers a non-200 status, or one that comes back cut off at the size cap,
-never gets an `index.html`: we do not hand back code we could not read whole.
+Reading a page's source takes the first route that answers: the site's own `/api/page` Pages
+Function, then a direct read when the page allows it, then the worker's `html=1` field
+(`WORKER-HTML-PATCH.md`). Without any of them the pack still builds every file that does not
+need the source. A page that answers a non-200 status, or one that comes back cut off at the
+size cap, never gets a file: we do not hand back code we could not read whole.
 
 ## The tools
 
@@ -123,6 +137,12 @@ before it is an engineering one.
 Open `index.html` through any static server, for example `python3 -m http.server`, and the
 checker works as long as the worker allows the origin you serve it from. The pages have no
 build step, no bundler and no dependencies.
+
+The tests are the other half of that. `npm i cheerio jsdom`, then `node test/run.js` runs the
+fix engine over real scans and hand-made pages, and then runs the shipped `scan.js` and
+`fix.js` against the shipped `check.html` and `fix.html` in a DOM with only the network
+stubbed, so a broken wire on either page fails the run. It prints one line of counts and exits
+non-zero on any failure.
 
 ## Ads
 
