@@ -90,7 +90,7 @@ piece({
   keys_ar: 'Enter يفتح المفتاح وتفاصيله معًا.',
   keys_en: 'Enter opens the switch and its details together.',
   build: function(stage){
-    var el = mk('<div class="drv2"><div class="drv2-row"><span class="drv2-h" role="switch" aria-checked="true" tabindex="0" aria-label="' + TA('التقارير الأسبوعية', 'Weekly reports') + '"><span class="drv2-k"></span></span><span class="drv2-l">' + T('التقارير الأسبوعية', 'Weekly reports') + '</span></div><div class="drv2-b"><label class="drv2-o"><input type="radio" name="drv2" checked> صباح الاثنين</label><label class="drv2-o"><input type="radio" name="drv2"> صباح الخميس</label></div><span class="drv2-s" role="status" aria-live="polite"></span></div>');
+    var el = mk('<div class="drv2"><div class="drv2-row"><span class="drv2-h" role="switch" aria-checked="true" tabindex="0" aria-label="' + TA('التقارير الأسبوعية', 'Weekly reports') + '"><span class="drv2-k"></span></span><span class="drv2-l">' + T('التقارير الأسبوعية', 'Weekly reports') + '</span></div><div class="drv2-b"><label class="drv2-o"><input type="radio" name="drv2" checked>' + T(' صباح الاثنين', ' Monday morning') + '</label><label class="drv2-o"><input type="radio" name="drv2">' + T(' صباح الخميس', ' Thursday morning') + '</label></div><span class="drv2-s" role="status" aria-live="polite"></span></div>');
     var h = q(el,'.drv2-h'), b = q(el,'.drv2-b'), s = q(el,'.drv2-s'), on1 = true;
     function paint(){ h.setAttribute('aria-checked', on1 ? 'true' : 'false'); el.setAttribute('data-on', on1 ? '1' : '0'); }
     paint();
