@@ -52,7 +52,7 @@ piece({
         say(ft, 'هل تقصد ', 'Did you mean ');
         say(b, v.slice(0, at+1) + fix, v.slice(0, at+1) + fix);
         say(s, 'الخطأ في اسم النطاق.', 'The domain is misspelled.');
-      } else { f.hidden = true; say(s, '', ''); }
+      } else { f.hidden = true; say(s, 'اكتب البريد، وأشهر خطأ في اسم النطاق يُصحَّح.', 'Type the address, and the usual domain mistake gets corrected.'); }
     });
     on(b,'click',function(){
       if (!fix) return;
@@ -62,7 +62,8 @@ piece({
       say(s, 'صُحّح النطاق.', 'The domain was corrected.');
     });
     on(i,'keydown',function(e){ if (e.key === 'Enter' && fix) { e.preventDefault(); b.click(); } });
-    stage.appendChild(el);
+        say(s, 'اكتب البريد، وأشهر خطأ في اسم النطاق يُصحَّح.', 'Type the address, and the usual domain mistake gets corrected.');
+stage.appendChild(el);
   }
 });
 
@@ -93,7 +94,8 @@ piece({
       if (luhn(d)) { el.setAttribute('data-ok','1'); el.removeAttribute('data-bad'); say(s, 'الرقم صحيح حسابيًا.', 'The number passes the check digit.'); }
       else { el.setAttribute('data-bad','1'); el.removeAttribute('data-ok'); say(s, 'الرقم الأخير لا يطابق الباقي.', 'The last digit does not match the rest.'); }
     });
-    stage.appendChild(el);
+        say(s, 'أول رقم يقول نوع البطاقة، وخانة التحقق تُحسب أثناء الكتابة.', 'The first digit names the card, and the check digit is worked out as you type.');
+stage.appendChild(el);
   }
 });
 
@@ -177,7 +179,7 @@ piece({
   keys_ar: 'Enter على المدينة يعرض وقتها.',
   keys_en: 'Enter on a city shows its time.',
   build: function(stage){
-    var el = mk('<div class="dzn"><label class="dzn-w"><select class="dzn-sel"><option value="Africa/Cairo">القاهرة</option><option value="Europe/London">لندن</option><option value="Asia/Dubai">دبي</option><option value="America/New_York">نيويورك</option></select></label><span class="dzn-v" dir="ltr"></span><span class="dzn-s" role="status" aria-live="polite"></span></div>');
+    var el = mk('<div class="dzn"><label class="dzn-w"><select class="dzn-sel"><option value="Africa/Cairo">' + TA('القاهرة', 'Cairo') + '</option><option value="Europe/London">' + TA('لندن', 'London') + '</option><option value="Asia/Dubai">' + TA('دبي', 'Dubai') + '</option><option value="America/New_York">' + TA('نيويورك', 'New York') + '</option></select></label><span class="dzn-v" dir="ltr"></span><span class="dzn-s" role="status" aria-live="polite"></span></div>');
     var sel = q(el,'.dzn-sel'), v = q(el,'.dzn-v'), s = q(el,'.dzn-s');
     function paint(){
       var tz = sel.value;
