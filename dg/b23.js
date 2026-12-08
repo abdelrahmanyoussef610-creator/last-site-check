@@ -30,7 +30,7 @@ piece({
       if (document.activeElement !== n) n.value = Math.round(v);
       if (!quiet) say(s, 'النسبة ' + ar(Math.round(v)) + ' من ١٠٠.', 'The share is ' + Math.round(v) + ' of 100.');
     }
-    paint(true);
+    paint();
     hTrack(t, k, function(x){ v = Math.round(x*100); paint(); });
     function typed(){
       var raw = n.value.replace(/[^0-9]/g,'');
