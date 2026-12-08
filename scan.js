@@ -5,7 +5,7 @@
   var CFG=window.CMS_CONFIG||{};
   var SITE=CFG.siteUrl||'';
   var SCAN=CFG.scanUrl||'';
-  var last=null, picked={}, own=false;
+  var last=null, picked={}, own=false, deepRes=null;   /* deepRes={host,x}: the last deep check, so a language switch redraws it instead of throwing it away */
   function ar(){return root.getAttribute('data-lang')==='ar'}
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]})}
   var LAT=/[A-Za-z][A-Za-z0-9._\-\/=:;()'*+]*(?: [A-Za-z0-9][A-Za-z0-9._\-\/=:;()'*+]*)*/g;
@@ -233,6 +233,9 @@
       var cb=document.getElementById('ownchk'), db=document.getElementById('deepbtn');
       if(cb&&db){cb.addEventListener('change',function(){own=cb.checked;db.disabled=!own})}
       if(db){db.addEventListener('click',function(){runDeep(d.host)})}
+      /* a deep check already run for this site is drawn again in the new language,
+         not rebuilt empty: the slow part of the page should not die on a toggle */
+      if(deepRes&&deepRes.host===d.host)renderDeep(deepRes.x);
     }
   }
   function wireFix(d){
@@ -345,15 +348,16 @@
     }
     el.innerHTML=h;
   }
+  function showDeep(host,x){deepRes={host:host,x:x};renderDeep(x)}
   function runDeep(host){
     var el=document.getElementById('deepout'), b=document.getElementById('deepbtn');
-    if(!DEEP){renderDeep({ok:false,error:'deep_scan_not_mounted'});return}
+    if(!DEEP){showDeep(host,{ok:false,error:'deep_scan_not_mounted'});return}
     b.disabled=true;
     el.innerHTML='<div class="sc-load">'+esc(ar()?'جارٍ تنفيذ الفحوصات العميقة. قد يستغرق ذلك حتى 20 ثانية.':'Running the deep checks. This can take up to 20 seconds.')+'</div>';
     fetch(DEEP+'?url='+encodeURIComponent('https://'+host)+'&own=1',{method:'GET',mode:'cors',cache:'no-store'})
       .then(function(r){return r.json().catch(function(){return{ok:false,error:'network'}})})
-      .then(function(x){b.disabled=false;renderDeep(x)})
-      .catch(function(){b.disabled=false;renderDeep({ok:false,error:'network'})});
+      .then(function(x){b.disabled=false;showDeep(host,x)})
+      .catch(function(){b.disabled=false;showDeep(host,{ok:false,error:'network'})});
   }
   function adSlot(where){
     if(!CFG.adsEnabled||!CFG.adsClient||!CFG[where==='result'?'adsSlotResult':'adsSlotPage'])return '';
@@ -366,6 +370,7 @@
   }
   function run(v){
     v=(v||'').trim(); if(!v)return;
+    deepRes=null;   /* a fresh scan is a fresh page: the old deep result does not belong under it */
     if(!SCAN){showErr('network');return}
     btn.disabled=true;
     out.innerHTML='<div class="sc-load">'+esc(ar()?'جارٍ جلب الصفحة وفحصها. قد يستغرق لحظة.':'Fetching the page and checking it. This can take a moment.')+'</div>';
