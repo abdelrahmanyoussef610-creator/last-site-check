@@ -170,7 +170,7 @@ piece({
       clr.disabled = n === 0;
       say(clr, 'أفرغ', 'Clear');
     }
-    on(add,'click',function(){ if (n < 10) { n++; paint(); say(s, n > 9 ? 'بلغ العدّاد حده، ويُكتب ٩+.' : 'أُضيف واحد، وصار في السلة ' + ar(n) + '.', n > 9 ? 'The counter reached its cap and reads 9+.' : 'One was added, and ' + n + ' are in the basket.'); } });
+    on(add,'click',function(){ if (n < 10) { n++; paint(); say(s, n > 9 ? 'بلغ العدّاد حده، ويُكتب ٩+.' : (n === 1 ? 'أُضيف واحد، وصار في السلة واحد.' : (n === 2 ? 'أُضيف واحد، وصار في السلة اثنان.' : 'أُضيف واحد، وصار في السلة ' + ar(n) + '.')), n > 9 ? 'The counter reached its cap and reads 9+.' : (n === 1 ? 'One was added, and the basket holds one.' : 'One was added, and the basket holds ' + n + '.')); } });
     on(clr,'click',function(){ n = 0; paint(); say(s, 'أُفرغت السلة.', 'The basket was cleared.'); });
     paint();
     say(add, 'أضف', 'Add');
