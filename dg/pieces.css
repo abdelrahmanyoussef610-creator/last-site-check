@@ -2242,3 +2242,7 @@ html[dir="rtl"] .dbg2[data-on="1"] .dbg2-k::after{transform:translateX(-15px)}
 .dlk[data-ok="1"] .dlk-b{background:var(--a);border-color:var(--a);color:var(--sf-stage);cursor:pointer}
 .dlk[data-ok="1"] .dlk-b:hover{background:var(--a-2,#3A3A36)}
 .dg-card[data-id="btn-locked"] .dg-stage{padding-top:36px}
+
+.dak-q{flex-wrap:wrap;gap:7px 8px}
+.dak-qt{flex:1 1 100%}
+.dak-y,.dak-n{white-space:nowrap}
