@@ -33,7 +33,8 @@ piece({
     }
     on(i,'blur',snap);
     on(i,'keydown',function(e){ if (e.key === 'Enter') { e.preventDefault(); snap(); } });
-    stage.appendChild(el);
+        say(s, 'التقريب إلى الربع، فـ ١٤٣٧ تصير ١٤:٣٠.', 'Rounded to the quarter, so 1437 becomes 14:30.');
+stage.appendChild(el);
   }
 });
 
@@ -103,7 +104,8 @@ piece({
       if (hit) { say(c, hit[0], hit[1]); el.setAttribute('data-hit','1'); say(s, 'الرمز يخص ' + hit[0] + '.', 'The code belongs to ' + hit[1] + '.'); }
       else { say(c, '', ''); el.removeAttribute('data-hit'); say(s, d.length === 5 ? 'رمز غير معروف لنا.' : '', d.length === 5 ? 'We do not know that code.' : ''); }
     });
-    stage.appendChild(el);
+        say(s, 'خمسة أرقام تكفي لتسمية المدينة.', 'Five digits are enough to name the city.');
+stage.appendChild(el);
   }
 });
 
