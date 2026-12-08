@@ -154,7 +154,7 @@ piece({
   keys_ar: 'Enter يسأل عند الإطفاء، و Escape يتراجع.',
   keys_en: 'Enter asks on the way off, and Escape backs out.',
   build: function(stage){
-    var el = mk('<div class="dak"><div class="dak-w"><span class="dak-h" role="switch" aria-checked="true" tabindex="0" aria-label="' + TA('المزامنة', 'Sync') + '"><span class="dak-k"></span></span><span class="dak-l">' + T('المزامنة', 'Sync') + '</span></div><div class="dak-q" hidden><span class="dak-qt">ستتوقف المزامنة. متأكد؟</span><button class="dak-y" type="button">أوقف</button><button class="dak-n" type="button">أبقها</button></div><span class="dak-s" role="status" aria-live="polite"></span></div>');
+    var el = mk('<div class="dak"><div class="dak-w"><span class="dak-h" role="switch" aria-checked="true" tabindex="0" aria-label="' + TA('المزامنة', 'Sync') + '"><span class="dak-k"></span></span><span class="dak-l">' + T('المزامنة', 'Sync') + '</span></div><div class="dak-q" hidden><span class="dak-qt">' + T('ستتوقف المزامنة. متأكد؟', 'Syncing will stop. Are you sure?') + '</span><button class="dak-y" type="button">' + T('أوقف', 'Turn it off') + '</button><button class="dak-n" type="button">' + T('أبقها', 'Keep it on') + '</button></div><span class="dak-s" role="status" aria-live="polite"></span></div>');
     var h = q(el,'.dak-h'), qs = q(el,'.dak-q'), y = q(el,'.dak-y'), n = q(el,'.dak-n'), s = q(el,'.dak-s'), on1 = true;
     function paint(){ h.setAttribute('aria-checked', on1 ? 'true' : 'false'); el.setAttribute('data-on', on1 ? '1' : '0'); }
     paint();
