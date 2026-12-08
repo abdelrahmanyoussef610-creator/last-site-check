@@ -41,7 +41,11 @@ async function record(request, env) {
   if (request.cf && request.cf.botManagement && request.cf.botManagement.verifiedBot) return;
   const ip = request.headers.get('cf-connecting-ip') || '';
   const now = new Date();
-  const visitor = (await sha256hex(ip + '|' + ua + '|' + env.SALT)).slice(0, 32);
+  // The fingerprint rotates every day: the date is part of the hash, so the same
+  // browser gets a different value tomorrow and visits on one day cannot be
+  // linked to visits on another.
+  const day = now.toISOString().slice(0, 10);
+  const visitor = (await sha256hex(ip + '|' + ua + '|' + env.SALT + '|' + day)).slice(0, 32);
   const country = (request.cf && request.cf.country) || null;
   const path = new URL(request.url).pathname;
   await env.DB.prepare(
@@ -49,6 +53,15 @@ async function record(request, env) {
   )
     .bind(now.toISOString(), path, refHost(request), country, visitor)
     .run();
+
+  // Retention: rows older than 90 days are deleted. The prune runs on a small
+  // share of writes so it costs almost nothing and needs no scheduler.
+  if (Math.random() < 0.02) {
+    const cutoff = new Date(Date.now() - 90 * 86400000).toISOString();
+    try {
+      await env.DB.prepare('DELETE FROM hits WHERE ts < ?').bind(cutoff).run();
+    } catch (e) {}
+  }
 }
 
 export async function onRequest(context) {
