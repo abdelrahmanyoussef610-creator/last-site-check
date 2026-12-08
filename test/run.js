@@ -134,10 +134,120 @@ ok(r.files.some(f => f.name === '_headers'), 'nosource: headers still built');
 r = F.build({ scan: { host: 'x.test', checks: [] }, html: fx.noHead, lang: 'en', today: '2026-12-07' });
 ok(F.scanHosts(fx.noHead).img.indexOf('http://cdn.example.net') >= 0, 'mixed: http host seen');
 
+
+/* ---- 6. multi-page packs ---- */
+const aboutPage = '<!doctype html><html><head><meta charset="utf-8"><meta name="description" content="Who we are, in the words the site already wrote."></head><body><h1>About us</h1><p>Who we are.</p></body></html>';
+const donePage = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contact</title><meta name="description" content="Write to us."></head><body><h1>Contact</h1><p>Write to us.</p></body></html>';
+const adPage = '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Blog</title><meta name="description" content="Posts."><script src="https://ads.example.org/a.js"></script></head><body><h1>Blog</h1><p>Posts.</p></body></html>';
+const scanMulti = { host: 'example.com', checks: [
+  { id: 'title', status: 'fail' }, { id: 'description', status: 'fail' }, { id: 'viewport', status: 'fail' },
+  { id: 'lang', status: 'fail' }, { id: 'legal', status: 'fail' }, { id: 'csp', status: 'fail' }] };
+
+r = F.build({
+  scan: scanMulti, url: 'https://example.com/', html: htmlEx, lang: 'en', today: '2026-12-07',
+  pages: [
+    { url: 'https://example.com/', html: htmlEx, primary: true },
+    { url: 'https://example.com/about', html: aboutPage },
+    { url: 'https://example.com/contact.html', html: donePage },
+    { url: 'https://example.com/blog/', html: adPage }
+  ]
+});
+const mNames = r.files.map(f => f.name);
+ok(mNames.indexOf('index.html') >= 0, 'multi: primary file is index.html', mNames.join(','));
+ok(mNames.indexOf('about.html') >= 0, 'multi: pretty URL page built as about.html', mNames.join(','));
+ok(mNames.indexOf('contact.html') >= 0, 'multi: .html page kept its name');
+ok(mNames.indexOf('blog/index.html') >= 0, 'multi: directory page built as dir/index.html', mNames.join(','));
+const aboutOut = r.files.find(f => f.name === 'about.html').content;
+ok(/name="viewport"/.test(aboutOut), 'multi: missing viewport added on a sub-page');
+ok(/<title>About us<\/title>/.test(aboutOut), 'multi: missing title filled from the h1', /<title>[^<]*<\/title>/.exec(aboutOut));
+ok(/Who we are, in the words the site already wrote\./.test(aboutOut), 'multi: existing description kept');
+ok(/lang="en"/.test(aboutOut), 'multi: missing lang filled');
+const d = diffCounts(aboutPage, aboutOut);
+ok(d.removed <= 1, 'multi: sub-page original lines kept (removed ' + d.removed + ')');
+checkHtml('multi-about', aboutPage, aboutOut);
+const contactOut = r.files.find(f => f.name === 'contact.html').content;
+ok(/<title>Contact<\/title>/.test(contactOut), 'multi: a finished page keeps its own title');
+ok((contactOut.match(/name="viewport"/g) || []).length === 1, 'multi: no second viewport');
+ok(/href="privacy\.html"/.test(contactOut) && /href="terms\.html"/.test(contactOut), 'multi: footer links added to sub-pages too');
+const vpFixed = r.fixed.find(f => f.id === 'viewport');
+ok(vpFixed && vpFixed.files.indexOf('about.html') >= 0 && vpFixed.files.indexOf('index.html') >= 0, 'multi: fixed list names every file', JSON.stringify(vpFixed));
+const titleFixed = r.fixed.find(f => f.id === 'title');
+ok(titleFixed && titleFixed.files.indexOf('contact.html') < 0, 'multi: a page that needed nothing is not listed', JSON.stringify(titleFixed));
+ok(r.pages.length === 4, 'multi: pages reported', r.pages.length);
+ok(r.pages.filter(p => p.edited).length === 4, 'multi: every page edited once', JSON.stringify(r.pages.map(p => [p.file, p.edited])));
+const hdrMulti = r.files.find(f => f.name === '_headers').content;
+ok(/ads\.example\.org/.test(hdrMulti), 'multi: csp covers the hosts of every page in the pack');
+ok(/default-src 'self'/.test(hdrMulti), 'multi: csp still starts from self');
+ok(r.files.filter(f => f.name === '_headers').length === 1, 'multi: one _headers for the whole site');
+ok(r.files.filter(f => f.name === 'security.txt').length <= 1, 'multi: security.txt written once');
+const uniq = {}; r.files.forEach(f => { uniq[f.path] = (uniq[f.path] || 0) + 1; });
+ok(Object.keys(uniq).every(k => uniq[k] === 1), 'multi: no two files at the same path', JSON.stringify(uniq));
+
+/* adding pages must not change the primary page's own file */
+const onePage = F.build({ scan: scanMulti, url: 'https://example.com/', html: htmlEx, lang: 'en', today: '2026-12-07' });
+const oneOut = onePage.files.find(f => f.name === 'index.html').content;
+ok(oneOut === r.files.find(f => f.name === 'index.html').content, 'multi: primary page identical with or without other pages');
+
+/* a sub-page that already has everything is not handed back at all */
+r = F.build({ scan: scanMulti, url: 'https://example.com/', html: htmlEx, lang: 'en', today: '2026-12-07',
+  pages: [{ url: 'https://example.com/', html: htmlEx, primary: true }, { url: 'https://example.com/contact.html', html: donePage }],
+  ids: ['viewport', 'lang'] });
+ok(!r.files.some(f => f.name === 'contact.html'), 'multi: unchanged page left out of the pack', r.files.map(f => f.name).join(','));
+ok(r.pages.some(p => p.file === 'contact.html' && !p.edited), 'multi: unchanged page still reported');
+
+/* truncated and duplicate pages */
+r = F.build({ scan: scanMulti, url: 'https://example.com/', html: htmlEx, lang: 'en', today: '2026-12-07',
+  pages: [
+    { url: 'https://example.com/', html: htmlEx, primary: true },
+    { url: 'https://example.com/big.html', html: donePage, truncated: true },
+    { url: 'https://example.com/about', html: aboutPage },
+    { url: 'https://example.com/about.html', html: aboutPage }
+  ] });
+ok(!r.files.some(f => f.name === 'big.html'), 'multi: a cut-off page is never handed back');
+ok(r.files.filter(f => f.name === 'about.html').length === 1, 'multi: two links to one page make one file');
+const bigRow = r.pages.find(p => p.file === 'big.html');
+ok(bigRow && bigRow.truncated === true && bigRow.edited === false, 'multi: a cut-off page is reported, not silently dropped', JSON.stringify(bigRow));
+
+/* the scanned page is not always the home page */
+r = F.build({ scan: scanMulti, url: 'https://example.com/about', html: aboutPage, lang: 'en', today: '2026-12-07' });
+ok(r.files.some(f => f.name === 'about.html'), 'url: scanned sub-page is saved under its own name', r.files.map(f => f.name).join(','));
+ok(!r.files.some(f => f.name === 'index.html'), 'url: a sub-page is never handed back as index.html');
+
+/* privacy/terms already on the site: not overwritten */
+const aboutLinked = '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>About</title><meta name="description" content="About this site."><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><h1>About</h1><p>Text.</p><a href="/privacy.html">Privacy</a></body></html>';
+r = F.build({ scan: scanMulti, url: 'https://example.com/', html: htmlEx, lang: 'en', today: '2026-12-07',
+  pages: [{ url: 'https://example.com/', html: htmlEx, primary: true }, { url: 'https://example.com/about', html: aboutLinked }],
+  ids: ['legal'] });
+ok(!r.files.some(f => f.name === 'privacy.html'), 'legal: an existing privacy page is not overwritten');
+ok(r.files.some(f => f.name === 'terms.html'), 'legal: the missing one is still written');
+ok(/created <b>terms\.html<\/b>/.test(r.fixed.find(f => f.id === 'legal').text), 'legal: the copy says what was made', r.fixed.find(f => f.id === 'legal').text);
+
+/* the csp is the union of what every page in the pack loads */
+const fontsPage = '<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo"><title>Home</title><meta name="description" content="Home page of the test site."><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><h1>Home</h1><p>Text.</p></body></html>';
+r = F.build({ scan: { host: 'union.test', checks: [{ id: 'csp', status: 'fail' }] }, url: 'https://union.test/', html: fontsPage, lang: 'en', today: '2026-12-07',
+  pages: [{ url: 'https://union.test/', html: fontsPage, primary: true }, { url: 'https://union.test/blog/', html: adPage }] });
+const hdrUnion = r.files.find(f => f.name === '_headers').content;
+ok(/fonts\.googleapis\.com/.test(hdrUnion) && /ads\.example\.org/.test(hdrUnion), 'csp: both pages hosts in one policy', hdrUnion);
+
+/* pageFile mapping */
+ok(F.pageFile('https://x.test/', 'x.test').file === 'index.html', 'map: root');
+ok(F.pageFile('https://x.test/docs/', 'x.test').file === 'docs/index.html', 'map: directory');
+ok(F.pageFile('https://x.test/a/b.html', 'x.test').file === 'a/b.html', 'map: nested file');
+ok(F.pageFile('https://x.test/contact?x=1', 'x.test').file === 'contact.html', 'map: query dropped');
+ok(F.pageFile('https://x.test/contact', 'x.test').pretty === true, 'map: pretty flagged');
+ok(F.pageFile('https://x.test/a.html', 'x.test').pretty === false, 'map: a real file is not pretty');
+
 /* idempotent: a second pass over the fixed page changes nothing */
 const again = F.build({ scan: scanEx, html: outEx, lang: 'ar', today: '2026-12-07', ids: ['title', 'description', 'viewport', 'lang', 'legal'] });
 const outAgain = again.files.find(f => f.name === 'index.html');
 ok(!outAgain || outAgain.content === outEx, 'idempotent: second pass makes no change');
 
-console.log('\n' + pass + ' passed, ' + fail + ' failed');
-process.exit(fail ? 1 : 0);
+/* ---- 7. the pages themselves, in a DOM (test/ui.js) ---- */
+require('./ui.js')({ ok: ok }).then(function () {
+  console.log('\n' + pass + ' passed, ' + fail + ' failed');
+  process.exit(fail ? 1 : 0);
+}, function (e) {
+  console.log('FAIL  ui: ' + (e && e.message));
+  console.log('\n' + pass + ' passed, ' + (fail + 1) + ' failed');
+  process.exit(1);
+});
