@@ -5,7 +5,7 @@
   var CFG=window.CMS_CONFIG||{};
   var SITE=CFG.siteUrl||'';
   var SCAN=CFG.scanUrl||'';
-  var last=null, picked={};
+  var last=null, picked={}, own=false;
   function ar(){return root.getAttribute('data-lang')==='ar'}
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]})}
   var LAT=/[A-Za-z][A-Za-z0-9._\-\/=:;()'*+]*(?: [A-Za-z0-9][A-Za-z0-9._\-\/=:;()'*+]*)*/g;
@@ -190,6 +190,8 @@
        isManual(x)?'<div class="pick-manual">'+esc(ar()?'محتاجة السيرفر، مش بملف':'Needs the server, not a file')+'</div>':'')+'</div>';
   }
   function render(d){
+    /* the consent belongs to the site it was given for: a different site starts clean */
+    if(last&&last.host&&d.host&&last.host!==d.host) own=false;
     last=d; var c={pass:0,warn:0,fail:0,na:0};
     d.checks.forEach(function(x){if(c[x.status]!=null)c[x.status]++});
     var byId={}; d.checks.forEach(function(x){byId[x.id]=x});
@@ -229,7 +231,7 @@
     Array.prototype.forEach.call(out.querySelectorAll('[data-copy]'),function(b){b.addEventListener('click',function(){copy(FIXTXT[Number(b.getAttribute('data-copy'))]||'',b)})});
     var dk=document.getElementById('deepboxslot'); if(dk){dk.innerHTML=deepBlock(d.host);
       var cb=document.getElementById('ownchk'), db=document.getElementById('deepbtn');
-      if(cb&&db){cb.addEventListener('change',function(){db.disabled=!cb.checked})}
+      if(cb&&db){cb.addEventListener('change',function(){own=cb.checked;db.disabled=!own})}
       if(db){db.addEventListener('click',function(){runDeep(d.host)})}
     }
   }
@@ -305,8 +307,8 @@
     return '<div class="deepbox"><h4>'+esc(ar()?'الفحوصات العميقة':'Deep checks')+'</h4>'+
       '<p class="deep-site" dir="ltr" style="margin:0 0 8px;font-weight:700">'+esc(host||'')+'</p>'+
       '<p>'+esc(ar()?'نبحث عن ملفات مكشوفة مثل .env و.git، ومفاتيح مسربة في الكود، وXSS، وتحويل مفتوح، ومكتبات قديمة. هذه فحوصات نشطة على الموقع، لذلك تعمل فقط بعد تأكيدك أنك مالكه.':'We look for exposed files like .env and .git, keys left in the source, reflected XSS, open redirects and old libraries. These are active checks against the site, so they run only after you confirm you own it.')+'</p>'+
-      '<label class="ownchk"><input type="checkbox" id="ownchk"><span>'+esc(ar()?'أنا مالك هذا الموقع أو لديّ تصريح بفحصه':'I own this site or have permission to check it')+'</span></label>'+
-      '<button class="btn btn-gold btn-sm" type="button" id="deepbtn" disabled>'+esc(ar()?'افحص بعمق':'Run deep checks')+'</button>'+
+      '<label class="ownchk"><input type="checkbox" id="ownchk"'+(own?' checked':'')+'><span>'+esc(ar()?'أنا مالك هذا الموقع أو لديّ تصريح بفحصه':'I own this site or have permission to check it')+'</span></label>'+
+      '<button class="btn btn-gold btn-sm" type="button" id="deepbtn"'+(own?'':' disabled')+'>'+esc(ar()?'افحص بعمق':'Run deep checks')+'</button>'+
       '<div id="deepout"></div></div>';
   }
   function fndRow(f){
