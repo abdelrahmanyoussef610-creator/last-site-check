@@ -1,4 +1,5 @@
-/* The fix page: ask the checker for the page source, build the files, show them whole. */
+/* The fix page: ask the checker for the page source, read the other pages of the
+   same site, build the files, show them whole. */
 (function () {
   'use strict';
   var root = document.documentElement;
@@ -10,7 +11,16 @@
   var q = new URLSearchParams(location.search);
   var target = q.get('u') || '';
   var ids = (q.get('ids') || '').split(',').filter(Boolean);
-  var state = { scan: null, html: null, truncated: false, pack: null, err: '', route: '', blocked: false, code: 0 };
+  var state = {
+    scan: null, html: null, truncated: false, pack: null, err: '', route: '', blocked: false, code: 0,
+    baseUrl: '', multi: true, extra: [], extraPages: [], extraSkipped: [], extraState: ''
+  };
+
+  /* the scanned page plus up to five more: enough for a small site, and a hard stop
+     so we never turn a check into a crawl of somebody's site */
+  var MAX_PAGES = 6;
+  var SKIP_EXT = /\.(pdf|jpe?g|png|gif|webp|avif|svg|ico|bmp|tiff?|css|js|mjs|json|xml|txt|md|zip|gz|tgz|rar|7z|mp4|webm|mov|avi|mp3|wav|ogg|m4a|woff2?|ttf|otf|eot|docx?|xlsx?|pptx?|csv|rss|atom|map|wasm)$/i;
+  var SKIP_PATH = /^\/(wp-admin|wp-login|wp-json|wp-content|cdn-cgi|feed|sitemap|robots\.txt|search)/i;
 
   function ar() { return root.getAttribute('data-lang') === 'ar'; }
   function t(a, b) { return ar() ? a : b; }
@@ -32,6 +42,9 @@
     out.innerHTML = '<div class="sc-err">' + esc(ar() ? e[0] : e[1]) +
       ' <a href="check">' + esc(ar() ? 'ارجع للفحص' : 'Back to the check') + '</a></div>';
   }
+  function note(msg) {
+    out.innerHTML = '<div class="sc-load">' + esc(msg) + '</div>';
+  }
 
   function getJson(url, ms) {
     return new Promise(function (resolve, reject) {
@@ -49,7 +62,7 @@
     return getJson(PAGE + '?u=' + encodeURIComponent(url), 22000)
       .then(function (d) {
         if (!d || d.ok === false || typeof d.html !== 'string' || !d.html.length) return null;
-        return { html: d.html, truncated: !!d.htmlTruncated, status: Number(d.status) || 0, url: d.url || '', route: 'page' };
+        return { html: d.html, truncated: !!d.htmlTruncated, status: Number(d.status) || 0, url: d.url || url, finalUrl: d.finalUrl || d.url || url, route: 'page' };
       })
       .catch(function () { return null; });
   }
@@ -66,24 +79,55 @@
           if (!r.ok || ct.indexOf('html') < 0) throw new Error('skip');
           return r.text();
         })
-        .then(function (txt) { if (to) clearTimeout(to); resolve(txt && txt.length > 200 ? { html: txt, truncated: false, status: 200, url: url, route: 'direct' } : null); })
+        .then(function (txt) { if (to) clearTimeout(to); resolve(txt && txt.length > 200 ? { html: txt, truncated: false, status: 200, url: url, finalUrl: url, route: 'direct' } : null); })
         .catch(function () { if (to) clearTimeout(to); resolve(null); });
     });
   }
 
+  /* Both routes, first one that answers. */
+  function readPage(url) {
+    return pageFetch(url).then(function (src) { return src || directFetch(url); });
+  }
+
+  function decodeEntities(s) {
+    return String(s || '').replace(/&amp;/gi, '&').replace(/&#0?38;/g, '&');
+  }
+
+  /* The other pages of this site, from the links on the page we scanned. Same site
+     only, real page addresses only, each path once, in the order they appear. */
+  function discover(html, baseUrl) {
+    var list = [], seen = {}, base;
+    try { base = new URL(baseUrl); } catch (e) { return list; }
+    var host = base.hostname.toLowerCase();
+    var re = /<a\b[^>]*\bhref\s*=\s*["']([^"']+)["']/gi, m;
+    while ((m = re.exec(String(html || '')))) {
+      var raw = decodeEntities(m[1]).trim();
+      if (!raw || raw.charAt(0) === '#' || /^(mailto|tel|javascript|data|ftp):/i.test(raw)) continue;
+      var u;
+      try { u = new URL(raw, base); } catch (e) { continue; }
+      if (!/^https?:$/.test(u.protocol)) continue;
+      var h = u.hostname.toLowerCase();
+      if (h !== host && h !== 'www.' + host && 'www.' + h !== host) continue;
+      if (u.search) continue;
+      if (SKIP_EXT.test(u.pathname) || SKIP_PATH.test(u.pathname)) continue;
+      var p = (u.pathname || '/').replace(/\/{2,}/g, '/');
+      if (seen[p]) continue;
+      seen[p] = 1;
+      list.push({ url: u.origin + p, path: p });
+    }
+    return list;
+  }
+
   function load() {
     if (!target) { showErr('bad_url'); return; }
-    out.innerHTML = '<div class="sc-load">' + esc(t('جارٍ جلب الصفحة وبناء الملفات.', 'Fetching the page and building the files.')) + '</div>';
+    note(t('جارٍ جلب الصفحة وبناء الملفات.', 'Fetching the page and building the files.'));
     getJson(SCAN + '?url=' + encodeURIComponent(target) + '&html=1')
       .then(function (d) {
         if (!d || !d.ok) { showErr(d && d.error); return; }
         state.scan = d;
         /* the checker's own status check is the first signal that this is a block page */
         state.blocked = (d.checks || []).some(function (c) { return c.id === 'status' && c.status === 'fail'; });
-        return pageFetch(target).then(function (src) {
-          if (!src) return directFetch(d.finalUrl || d.url || target);
-          return src;
-        }).then(function (src) {
+        return readPage(target).then(function (src) {
           if (src) {
             state.route = src.route;
             state.code = src.status || 0;
@@ -91,22 +135,61 @@
             if (src.status && src.status !== 200) state.blocked = true;
             state.html = src.html;
             state.truncated = !!src.truncated;
+            state.baseUrl = src.finalUrl || src.url || target;
+          } else if (d && typeof d.html === 'string' && d.html.length) {
+            /* route 3: the worker's own html=1 field, when it is deployed */
+            state.route = 'worker';
+            state.code = 0;
+            state.html = d.html;
+            state.truncated = !!d.htmlTruncated;
+            state.baseUrl = d.finalUrl || d.url || target;
           } else {
             state.route = 'none';
             state.html = null;
+            state.baseUrl = target;
           }
-          build();
+          if (state.blocked || !state.html) { build(); return; }
+          return readRest();
         });
       })
       .catch(function () { showErr('network'); });
   }
 
+  /* Read the rest of the site, one page at a time, and say how far it has got. */
+  function readRest() {
+    var links = discover(state.html, state.baseUrl);
+    state.extra = links.slice(0, MAX_PAGES - 1);
+    state.extraSkipped = links.slice(MAX_PAGES - 1).map(function (l) { return { url: l.url, path: l.path, reason: 'over_cap' }; });
+    if (!state.extra.length) { build(); return Promise.resolve(); }
+    var got = [];
+    return state.extra.reduce(function (chain, item, i) {
+      return chain.then(function () {
+        note(t('قرأنا الصفحة، وبنجيب باقي صفحات الموقع (' + (i + 1) + ' من ' + state.extra.length + ').',
+               'Page read. Fetching the rest of the site (' + (i + 1) + ' of ' + state.extra.length + ').'));
+        return readPage(item.url).then(function (src) {
+          if (!src) { got.push({ url: item.url, path: item.path, html: null, reason: 'unreachable' }); return; }
+          if (src.status && src.status !== 200) { got.push({ url: item.url, path: item.path, html: null, reason: 'status', code: src.status }); return; }
+          var h = src.html || '';
+          if (!/<\s*(html|body|!doctype)/i.test(h)) { got.push({ url: item.url, path: item.path, html: null, reason: 'not_html' }); return; }
+          got.push({ url: item.url, path: item.path, html: h, truncated: !!src.truncated });
+        });
+      });
+    }, Promise.resolve()).then(function () { state.extraPages = got; build(); });
+  }
+
   function build() {
     if (!window.LSCFix) { showErr('network'); return; }
+    var pages = [];
+    if (state.html) {
+      pages.push({ url: state.baseUrl || target, html: state.html, truncated: state.truncated, primary: true });
+      if (state.multi) {
+        state.extraPages.forEach(function (p) { if (p.html) pages.push({ url: p.url, html: p.html, truncated: !!p.truncated }); });
+      }
+    }
     try {
       state.pack = window.LSCFix.build({
-        scan: state.scan, html: state.html, truncated: state.truncated,
-        lang: ar() ? 'ar' : 'en', ids: ids
+        scan: state.scan, url: state.baseUrl || target, html: state.html, truncated: state.truncated,
+        pages: pages, lang: ar() ? 'ar' : 'en', ids: ids
       });
     } catch (e) { showErr('network'); return; }
     render();
@@ -119,6 +202,7 @@
     document.body.appendChild(a); a.click();
     setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1500);
   }
+  function baseName(p) { return String(p || '').split('/').pop() || 'file'; }
   function crcTable() {
     var t = new Uint32Array(256);
     for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1); t[n] = c >>> 0; }
@@ -173,7 +257,53 @@
     var r = state.route;
     if (r === 'page') return t('كود الصفحة: من خدمة الموقع نفسها' + (state.code && state.code !== 200 ? ' (رد بكود ' + state.code + ')' : '') + '.', 'Page source: from the site\'s own service' + (state.code && state.code !== 200 ? ' (answered ' + state.code + ')' : '') + '.');
     if (r === 'direct') return t('كود الصفحة: قُرئ مباشرة من الموقع.', 'Page source: read directly from the site.');
+    if (r === 'worker') return t('كود الصفحة: من خدمة الفحص.', 'Page source: from the checking service.');
     return t('كود الصفحة: ما وصلناش.', 'Page source: not available.');
+  }
+
+  function pagesCard(p) {
+    var inc = p.pages.filter(function (x) { return x.edited; });
+    var notEdited = p.pages.filter(function (x) { return !x.edited; });
+    var h = '';
+    if (!state.extra.length && !notEdited.length) return '';
+    h += '<div class="card fx-card"><h3>' + esc(t('صفحات الموقع في الملفات دي', 'Pages in this pack')) + '</h3>';
+    if (state.extra.length) {
+      h += '<p class="fx-sub">' + esc(t(
+        'الفاحص قرأ صفحة واحدة. الصفحات التانية دي من روابط نفس الموقع، بنصلح فيها اللي ناقص بس، ومش بنلمس عنوان أو وصف موجود.',
+        'The check reads one page. These are the other pages of the same site, found through its own links. Only what is missing is added to them; a title or description they already have is left alone.')) + '</p>';
+      h += '<label class="fx-multi"><input type="checkbox" id="fx-multi"' + (state.multi ? ' checked' : '') + '><span>' +
+        esc(t('صلّح باقي صفحات الموقع كمان (' + state.extra.length + ')', 'Fix the other ' + state.extra.length + ' pages of this site too')) + '</span></label>';
+    }
+    if (inc.length) {
+      h += '<ul class="fx-list">' + inc.map(function (x) {
+        return '<li><span class="fx-ok">✓</span><span><b dir="ltr">' + esc(x.file) + '</b> <span class="fx-from" dir="ltr">' + esc(x.url) + '</span></span></li>';
+      }).join('') + '</ul>';
+    } else {
+      h += '<p class="fx-note-in">' + esc(t('مفيش صفحة اتغير فيها حاجة.', 'No page needed a change.')) + '</p>';
+    }
+    var missed = notEdited.slice();
+    if (state.multi) {
+      state.extraPages.forEach(function (x) {
+        if (x.html && !x.truncated) return;
+        missed.push({ url: x.url, file: '', reason: x.truncated ? 'too_big' : x.reason, code: x.code });
+      });
+      state.extraSkipped.forEach(function (x) { missed.push({ url: x.url, file: '', reason: 'over_cap' }); });
+    }
+    if (missed.length) {
+      var why = {
+        too_big: t('الصفحة أكبر من الحد، فالكود اللي وصلنا مقطوع', 'over the size cap, so the code we got was cut off'),
+        unreachable: t('ما قدرناش نقراها', 'we could not read it'),
+        not_html: t('مش صفحة HTML', 'not an HTML page'),
+        over_cap: t('فوق حد الصفحات في الملف الواحد', 'past the page limit for one pack')
+      };
+      h += '<p class="fx-sub">' + esc(t('صفحات مش في الملفات:', 'Pages not in the pack:')) + '</p><ul class="fx-list">' +
+        missed.map(function (x) {
+          var r = x.reason === 'status' ? t('ردت بكود ' + (x.code || '؟'), 'answered ' + (x.code || '?')) : (why[x.reason] || x.reason);
+          return '<li><span class="fx-no">•</span><span><span class="fx-from" dir="ltr">' + esc(x.url) + '</span> · ' + esc(r) + '</span></li>';
+        }).join('') + '</ul>';
+    }
+    h += '</div>';
+    return h;
   }
 
   function render() {
@@ -186,9 +316,14 @@
         '<a class="btn btn-ghost btn-sm" href="check?u=' + encodeURIComponent(host) + '">' + esc(t('ارجع لصفحة الفحص', 'Back to the check page')) + '</a></div>';
       return;
     }
+    var pagesUsed = p.pages.filter(function (x) { return x.edited; }).length;
     var h = '<div class="fx-top"><div><h2 dir="ltr">' + esc(host) + '</h2>' +
       '<p>' + esc(p.files.length
-        ? t('المشاكل اللي اخترتها اتصلحت في الملفات دي. كل ملف كامل، يستبدل الأصلي.', 'The issues you picked are fixed in these files. Each one is whole and replaces the original.')
+        ? (pagesUsed > 1
+          ? t('المشاكل اللي اخترتها اتصلحت في الملفات دي، على ' + pagesUsed + ' صفحات من الموقع. كل ملف كامل، يستبدل الأصلي.',
+              'The issues you picked are fixed in these files, across ' + pagesUsed + ' pages of the site. Each file is whole and replaces the original.')
+          : t('المشاكل اللي اخترتها اتصلحت في الملفات دي. كل ملف كامل، يستبدل الأصلي.',
+              'The issues you picked are fixed in these files. Each one is whole and replaces the original.'))
         : t('مفيش ولا واحدة من اللي اخترتها بتتصلح بملف في الموقع. التفاصيل تحت.', 'None of the issues you picked can be fixed with a file on the site. Details below.')) + '</p></div>' +
       '<div class="fx-counts"><span class="pill pass">' + esc(t('اتصلح ', 'fixed ')) + p.fixed.length + '</span>' +
       '<span class="pill na">' + esc(t('ملفات ', 'files ')) + p.files.length + '</span>' +
@@ -196,8 +331,8 @@
       '<p class="fx-src">' + esc(srcLine()) + '</p>';
 
     if (state.truncated && state.html) {
-      h += '<div class="fx-note warn">' + esc(t('الصفحة أكبر من 500 كيلوبايت، فاللي وصلنا منها مقطوع، فما بنيناش index.html. الملفات التانية جاهزة تحت.',
-        'The page is over 500 KB, so what arrived was cut off and no index.html was built. The other files are below.')) + '</div>';
+      h += '<div class="fx-note warn">' + esc(t('الصفحة أكبر من 500 كيلوبايت، فاللي وصلنا منها مقطوع، فما بنيناش ملف لها. الملفات التانية جاهزة تحت.',
+        'The page is over 500 KB, so what arrived was cut off and no file was built for it. The other files are below.')) + '</div>';
     }
     if (!state.html) {
       h += '<div class="fx-note warn">' + esc(t('ما قدرناش نقرا كود الصفحة: خدمة الموقع ما رجّعتهوش، والموقع ما سمحش بقراءته مباشرة. الملفات اللي مش محتاجة الكود جاهزة تحت، أما تعديل HTML فيحتاج مصدر الصفحة.',
@@ -205,7 +340,9 @@
     }
     if (p.fixed.length) {
       h += '<div class="card fx-card"><h3>' + esc(t('اللي اتصلح', 'What was fixed')) + '</h3><ul class="fx-list">' +
-        p.fixed.map(function (f) { return '<li><span class="fx-ok">✓</span><span>' + f.text + '</span></li>'; }).join('') + '</ul></div>';
+        p.fixed.map(function (f) {
+          return '<li><span class="fx-ok">✓</span><span>' + f.text + ' · <b dir="ltr">' + f.files.map(esc).join('</b>, <b dir="ltr">') + '</b></span></li>';
+        }).join('') + '</ul></div>';
     }
     var missed = p.skipped.filter(function (s) { return s.reason !== 'pass' && s.reason !== 'warn' && s.reason !== 'na'; });
     if (missed.length) {
@@ -213,6 +350,8 @@
       h += '<div class="fx-note">' + esc(t('اتخطّت: ', 'Skipped: ')) +
         missed.map(function (s) { return esc(nameOf(s.id)) + ' (' + esc(why[s.reason] || s.reason) + ')'; }).join('، ') + '</div>';
     }
+
+    h += pagesCard(p);
 
     if (p.files.length) {
       h += '<div class="fx-bar"><button class="btn btn-gold btn-sm" type="button" id="fx-all">' +
@@ -255,9 +394,11 @@
     Array.prototype.forEach.call(out.querySelectorAll('[data-save]'), function (b) {
       b.addEventListener('click', function () {
         var f = p.files[Number(b.getAttribute('data-save'))];
-        save(new Blob([f.content], { type: f.mime + ';charset=utf-8' }), f.name);
+        save(new Blob([f.content], { type: f.mime + ';charset=utf-8' }), baseName(f.name));
       });
     });
+    var mb = document.getElementById('fx-multi');
+    if (mb) mb.addEventListener('change', function () { state.multi = !!mb.checked; build(); });
   }
 
   var NAMES = {
