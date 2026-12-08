@@ -135,9 +135,14 @@ module.exports = async function (t) {
   {
     let scans = 0;
     const otherSite = scanFixture({ host: 'other.test', url: 'https://other.test/', finalUrl: 'https://other.test/' });
+    const deepResult = { ok: true, score: 72, grade: 'C', findings: [
+      { severity: 'high', en: 'An exposed .env file answered on this site.', ar: 'ملف .env مكشوف يرد على هذا الموقع.', fixEn: 'Block dotfiles at the edge.', fixAr: 'امنع الملفات المخفية على الحافة.', evidence: '/.env 200' },
+      { severity: 'medium', en: 'An old jQuery is loaded.', ar: 'يُحمَّل jQuery قديم.', fixEn: 'Upgrade it.', fixAr: 'حدّثه.', evidence: 'jquery 1.8.3' }
+    ] };
     const page = open('check.html', {
       scripts: ['scan.js'],
-      route: (u) => (u.indexOf('/scan') >= 0 ? mkRes(scans++ === 0 ? scanFixture() : otherSite) : null)
+      route: (u) => (u.indexOf('/deep') >= 0 ? mkRes(deepResult)
+        : u.indexOf('/scan') >= 0 ? mkRes(scans++ === 0 ? scanFixture() : otherSite) : null)
     });
     const doc = page.doc;
     const out = doc.getElementById('scanout');
@@ -214,6 +219,18 @@ module.exports = async function (t) {
     await until(() => doc.getElementById('ownchk') && doc.getElementById('ownchk').checked, 'the consent box after a switch');
     ok(doc.getElementById('deepbtn').disabled === false, 'scan: consent survives a language switch, button still enabled');
     ok(doc.getElementById('fixcount').textContent === String(FIXABLE), 'scan: the ticks are still there after that switch too');
+
+    /* the deep check is the slow part of the page: a language switch must redraw it, not lose it */
+    doc.getElementById('deepbtn').click();
+    await until(() => doc.querySelectorAll('.fnd').length === 2, 'the deep findings');
+    ok(doc.querySelector('.deep-top b').textContent === '72%', 'scan: the deep score is shown');
+    ok(/exposed \.env file/i.test(doc.body.textContent), 'scan: the deep findings are in the language on screen');
+    doc.documentElement.setAttribute('data-lang', 'ar');
+    doc.getElementById('langbtn').click();
+    await until(() => /ملف \.env مكشوف/.test(doc.body.textContent), 'the deep findings in Arabic after a switch');
+    ok(doc.querySelectorAll('.fnd').length === 2, 'scan: the deep findings survive a language switch, both of them');
+    ok(doc.querySelector('.deep-top b').textContent === '72%', 'scan: the deep score survives the switch');
+    ok(doc.getElementById('ownchk').checked === true, 'scan: the consent is still ticked under the redrawn deep result');
 
     /* a different site is a different consent */
     doc.getElementById('scanurl').value = 'other.test';
