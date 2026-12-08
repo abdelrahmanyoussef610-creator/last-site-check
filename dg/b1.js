@@ -288,7 +288,7 @@ piece({
     var el = mk('<div class="d-panel otp">' +
       '<div class="x-hd"><span class="x-t">' + T('رمز التحقق', 'Verification code') + '</span><span class="x-k">4</span></div>' +
       '<div class="otp-b" role="group" aria-label="' + TA('رمز من أربعة أرقام', 'Four digit code') + '"></div>' +
-      '<p class="otp-s"></p>' +
+      '<p class="otp-s" role="status" aria-live="polite"></p>' +
     '</div>');
     var box = q(el, '.otp-b'), st = q(el, '.otp-s'), ins = [];
     for (var i = 0; i < 4; i++){
