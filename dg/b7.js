@@ -39,7 +39,12 @@ piece({
         return '<li class="lc-o' + (i === at ? ' at' : '') + '" role="option" aria-selected="' + (i === at) + '">' +
           '<span class="lc-n">' + T(c[0], c[1]) + '</span><kbd class="lc-k">' + c[2] + '</kbd></li>';
       }).join('') || '<li class="lc-e">' + T('لا أمر بهذا الاسم', 'No command by that name') + '</li>';
-      say(s, ran ? 'نُفّذ: ' + ran + '.' : 'السهمان ينتقلان.', ran ? 'Ran: ' + ran + '.' : 'The arrows move.');
+      var n = r.length, tot = cmds.length;
+      var cAr = n === 0 ? 'لا أمر مطابق من ' + ar(tot) + '.' : n === 1 ? 'أمر واحد من ' + ar(tot) + '.' :
+                n === 2 ? 'أمران من ' + ar(tot) + '.' : ar(n) + ' من ' + ar(tot) + ' أوامر.';
+      var cEn = n + ' of ' + tot + (n === 1 ? ' command.' : ' commands.');
+      say(s, ran ? 'نُفّذ: ' + ran + '.' : cAr + ' السهمان ينتقلان.',
+             ran ? 'Ran: ' + ran + '.' : cEn + ' The arrows move.');
     }
     function run(){
       var r = rows();
