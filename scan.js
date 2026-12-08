@@ -5,7 +5,7 @@
   var CFG=window.CMS_CONFIG||{};
   var SITE=CFG.siteUrl||'';
   var SCAN=CFG.scanUrl||'';
-  var last=null;
+  var last=null, picked={};
   function ar(){return root.getAttribute('data-lang')==='ar'}
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]})}
   var LAT=/[A-Za-z][A-Za-z0-9._\-\/=:;()'*+]*(?: [A-Za-z0-9][A-Za-z0-9._\-\/=:;()'*+]*)*/g;
@@ -239,11 +239,14 @@
     if(!boxes.length)return;
     bar.hidden=false;
     var go=document.getElementById('fixgo'), cnt=document.getElementById('fixcount'), all=document.getElementById('fixall');
+    /* the language switch redraws the whole report; the ticks already made stay ticked */
+    boxes.forEach(function(b){b.checked=!!picked[b.value]});
     function chosen(){return boxes.filter(function(b){return b.checked}).map(function(b){return b.value})}
     function sync(){
       var n=chosen().length; cnt.textContent=n;
       go.disabled=!n;
       all.textContent=ar()?(n===boxes.length?'ألغِ الكل':'اختر الكل'):(n===boxes.length?'Clear all':'Select all');
+      picked={}; boxes.forEach(function(b){if(b.checked)picked[b.value]=1});
     }
     boxes.forEach(function(b){b.addEventListener('change',sync)});
     all.addEventListener('click',function(){
