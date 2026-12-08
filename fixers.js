@@ -1,6 +1,12 @@
-/* Fix pack engine. No DOM, no network: give it the scan result and the page source,
+/* Fix pack engine. No DOM, no network: give it the scan result and the page sources,
    get back whole files plus the two lists the page shows (fixed here, still manual).
-   Loaded by fix.html and by the Node tests, so both run exactly this code. */
+   Loaded by fix.html and by the Node tests, so both run exactly this code.
+
+   A pack can cover one page or several pages of one site. The scanned page is the
+   first entry of `pages` and gets every fix the checks asked for; the other pages
+   only get what is missing in them, so a good title or description is never
+   overwritten by a guess. Site-wide files (_headers, _redirects, security.txt) are
+   written once for the whole site. */
 (function (root, factory) {
   var api = factory();
   if (typeof module === 'object' && module.exports) module.exports = api;
@@ -14,6 +20,9 @@
   var IN_REDIRECTS = { http_redirect: 1 };
   var IN_FILE = { securitytxt: 1 };
   var MANUAL = { https: 1, redirects: 1, status: 1, speed: 1, cors: 1, cookies: 1, banner: 1, content: 1 };
+
+  /* The order the page-level fixes run in: the footer last, so the language is settled. */
+  var HTML_ORDER = ['title', 'description', 'viewport', 'lang', 'cookienotice', 'legal'];
 
   /* Hosts that cannot set response headers themselves, same list the checker uses. */
   var NOHDR = {
@@ -74,7 +83,11 @@
     if (e) return html.slice(0, e.index) + snippet + html.slice(e.index);
     return html + '\n' + snippet;
   }
-  function hasTitle(html) { return /<title\b[^>]*>[\s\S]*?<\/title>/i.test(html); }
+  function titleText(html) {
+    var m = /<title\b[^>]*>([\s\S]*?)<\/title>/i.exec(html);
+    return m ? textOf(m[1]) : '';
+  }
+  function hasTitle(html) { return titleText(html).length > 0; }
   function setTitle(html, title) {
     var tag = '<title>' + esc(title) + '</title>';
     var re = /<title\b[^>]*>[\s\S]*?<\/title>/i;
@@ -83,13 +96,22 @@
   }
   function getMeta(html, name) {
     var re = new RegExp('<meta\\b[^>]*\\bname\\s*=\\s*["\']' + name + '["\'][^>]*>', 'i');
-    return re.test(html);
+    var m = re.exec(html);
+    if (!m) return '';
+    var c = /\bcontent\s*=\s*["']([^"']*)["']/i.exec(m[0]);
+    return c ? decode(c[1]) : ' ';
   }
   function setMeta(html, name, content) {
     var tag = '<meta name="' + name + '" content="' + attr(content) + '">';
     var re = new RegExp('<meta\\b[^>]*\\bname\\s*=\\s*["\']' + name + '["\'][^>]*>', 'i');
     if (re.test(html)) return html.replace(re, function () { return tag; });
     return headInsert(html, tag + '\n');
+  }
+  function hasLang(html) {
+    var m = /<html\b([^>]*)>/i.exec(html);
+    if (!m) return false;
+    var l = /\blang\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i.exec(m[1]);
+    return !!(l && String(l[1] || l[2] || l[3] || '').trim());
   }
   function setHtmlLang(html, lang) {
     var m = /<html\b([^>]*)>/i.exec(html);
@@ -120,7 +142,7 @@
     return m ? textOf(m[1]) : '';
   }
 
-  /* ---------- CSP built from what the page actually loads ---------- */
+  /* ---------- CSP built from what the pages actually load ---------- */
   function originOf(u) {
     u = String(u || '').trim();
     if (!/^https?:\/\//i.test(u)) return '';
@@ -170,6 +192,48 @@
       "base-uri 'self'",
       "form-action 'self'"
     ].join('; ');
+  }
+
+  /* ---------- which file a page is ---------- */
+  /* One rule, applied to every page: "/" is index.html, a directory is dir/index.html,
+     a path that ends in .html is itself, and anything else is taken to be name.html,
+     which is what Cloudflare Pages, Netlify and GitHub Pages serve for /name. */
+  function pageFile(url, host) {
+    var path = '/';
+    try { path = new URL(String(url || '/'), 'https://' + (host || 'example.invalid')).pathname || '/'; } catch (e) { path = '/'; }
+    path = path.replace(/\/{2,}/g, '/');
+    var pretty = false, file;
+    if (path === '/' || path === '') file = 'index.html';
+    else if (/\/$/.test(path)) file = path.slice(1) + 'index.html';
+    else if (/\.html?$/i.test(path)) file = path.slice(1);
+    else { file = path.slice(1) + '.html'; pretty = true; }
+    return { file: file, path: '/' + file, pretty: pretty };
+  }
+
+  /* The pages this pack covers. `pages` is optional: without it the pack is the one
+     scanned page, which is what every earlier caller passes. */
+  function normPages(opts, host) {
+    var list = opts.pages && opts.pages.length ? opts.pages : [{
+      url: opts.url || (opts.scan && (opts.scan.finalUrl || opts.scan.url)) || ('https://' + host + '/'),
+      html: typeof opts.html === 'string' ? opts.html : null,
+      truncated: !!opts.truncated,
+      primary: true
+    }];
+    var out = [], seen = {};
+    list.forEach(function (p, i) {
+      var url = String(p.url || '');
+      var f = pageFile(url || ('https://' + host + '/'), host);
+      if (!f || seen[f.file]) return;
+      seen[f.file] = 1;
+      out.push({
+        url: url, file: f.file, path: f.path, pretty: f.pretty,
+        html: typeof p.html === 'string' ? p.html : null,
+        truncated: !!p.truncated,
+        primary: i === 0 || !!p.primary
+      });
+    });
+    if (out.length && !out[0].primary) out[0].primary = true;
+    return out;
   }
 
   /* ---------- the files ---------- */
@@ -295,7 +359,7 @@
     return '\n<div id="lsc-cookie" role="region" aria-label="' + attr(ar ? 'إشعار الكوكيز' : 'Cookie notice') + '" style="position:fixed;inset-inline:12px;bottom:12px;z-index:9999;max-width:560px;margin:auto;background:#12172b;color:#eef1fb;border:1px solid #2b3554;border-radius:14px;padding:14px 16px;font:14px/1.7 system-ui,Arial,sans-serif;box-shadow:0 18px 40px rgba(0,0,0,.35);display:flex;gap:12px;align-items:center;flex-wrap:wrap">' +
       '<span style="flex:1 1 220px">' + esc(txt) + ' <a href="privacy.html" style="color:#FFD54A">' + esc(more) + '</a></span>' +
       '<button type="button" id="lsc-cookie-ok" style="background:#FFD54A;color:#141a2e;border:0;border-radius:10px;padding:9px 16px;font:700 14px system-ui,Arial;cursor:pointer">' + esc(ok) + '</button></div>\n' +
-      '<script>(function(){try{var k="lsc_cookie_ok";if(localStorage.getItem(k)){var n=document.getElementById("lsc-cookie");if(n)n.remove();return}}catch(e){}var b=document.getElementById("lsc-cookie-ok");if(b)b.addEventListener("click",function(){try{localStorage.setItem("lsc_cookie_ok","1")}catch(e){}var n=document.getElementById("lsc-cookie");if(n)n.remove()})})();<\/script>\n';
+      '<script>(function(){try{var k="lsc_cookie_ok";if(localStorage.getItem(k)){var n=document.getElementById("lsc-cookie");if(n)n.remove();return}}catch(e){}var b=document.getElementById("lsc-cookie-ok");if(b)b.addEventListener("click",function(){try{localStorage.setItem(k,"1")}catch(e){}var n=document.getElementById("lsc-cookie");if(n)n.remove()})})();<\/script>\n';
   }
 
   function mixedRewrite(html) {
@@ -306,23 +370,30 @@
     return { html: html, count: n, changed: html !== before };
   }
 
-  /* ---------- copy shown to the visitor ---------- */
+  /* ---------- copy shown to the visitor (the file names are added by the page) ---------- */
   var DONE = {
-    title: ['ضبطنا عنوان الصفحة <code>&lt;title&gt;</code> في <b>index.html</b>.', 'Set the page <code>&lt;title&gt;</code> in <b>index.html</b>.'],
-    description: ['أضفنا وصف الصفحة (meta description) في <b>index.html</b>.', 'Added the meta description in <b>index.html</b>.'],
-    viewport: ['أضفنا وسم الهاتف (viewport) في <b>index.html</b>.', 'Added the mobile viewport tag in <b>index.html</b>.'],
-    lang: ['حدّدنا لغة الصفحة في وسم <code>&lt;html&gt;</code> داخل <b>index.html</b>.', 'Set the page language on the <code>&lt;html&gt;</code> tag in <b>index.html</b>.'],
-    legal: ['أضفنا صفحتي <b>privacy.html</b> و<b>terms.html</b>، وروابطهما في <b>index.html</b>.', 'Added <b>privacy.html</b> and <b>terms.html</b>, with links to them in <b>index.html</b>.'],
-    cookienotice: ['أضفنا إشعار كوكيز في <b>index.html</b>.', 'Added a cookie notice in <b>index.html</b>.'],
-    csp: ['أضفنا Content-Security-Policy في <b>_headers</b>، مبنيًا على النطاقات التي تحمّلها صفحتك فعلًا.', 'Added Content-Security-Policy in <b>_headers</b>, built from the hosts your page actually loads.'],
-    framing: ['أضفنا X-Frame-Options في <b>_headers</b>.', 'Added X-Frame-Options in <b>_headers</b>.'],
-    nosniff: ['أضفنا X-Content-Type-Options في <b>_headers</b>.', 'Added X-Content-Type-Options in <b>_headers</b>.'],
-    referrer: ['أضفنا Referrer-Policy في <b>_headers</b>.', 'Added Referrer-Policy in <b>_headers</b>.'],
-    permissions: ['أضفنا Permissions-Policy في <b>_headers</b>.', 'Added Permissions-Policy in <b>_headers</b>.'],
-    hsts: ['أضفنا Strict-Transport-Security في <b>_headers</b>.', 'Added Strict-Transport-Security in <b>_headers</b>.'],
-    http_redirect: ['أضفنا التحويل من http إلى https في <b>_redirects</b>.', 'Added the http to https redirect in <b>_redirects</b>.'],
-    securitytxt: ['أنشأنا <b>security.txt</b> ليُوضع في <code>/.well-known/</code>.', 'Created <b>security.txt</b> to go under <code>/.well-known/</code>.']
+    title: ['ضبطنا عنوان الصفحة <code>&lt;title&gt;</code>', 'Set the page <code>&lt;title&gt;</code>'],
+    description: ['أضفنا وصف الصفحة (meta description)', 'Added the meta description'],
+    viewport: ['أضفنا وسم الهاتف (viewport)', 'Added the mobile viewport tag'],
+    lang: ['حدّدنا لغة الصفحة في وسم <code>&lt;html&gt;</code>', 'Set the page language on the <code>&lt;html&gt;</code> tag'],
+    cookienotice: ['أضفنا إشعار كوكيز', 'Added a cookie notice'],
+    csp: ['أضفنا Content-Security-Policy مبنيًا على النطاقات التي تحمّلها صفحاتك', 'Added Content-Security-Policy, built from the hosts your pages load'],
+    framing: ['أضفنا X-Frame-Options', 'Added X-Frame-Options'],
+    nosniff: ['أضفنا X-Content-Type-Options', 'Added X-Content-Type-Options'],
+    referrer: ['أضفنا Referrer-Policy', 'Added Referrer-Policy'],
+    permissions: ['أضفنا Permissions-Policy', 'Added Permissions-Policy'],
+    hsts: ['أضفنا Strict-Transport-Security', 'Added Strict-Transport-Security'],
+    http_redirect: ['أضفنا التحويل من http إلى https', 'Added the http to https redirect'],
+    securitytxt: ['أنشأنا security.txt ليُوضع في <code>/.well-known/</code>', 'Created security.txt to go under <code>/.well-known/</code>']
   };
+  function legalText(made, uiLang) {
+    var ar = uiLang === 'ar';
+    if (!made.length) return ar ? 'أضفنا روابط الخصوصية والشروط الناقصة' : 'Added the missing privacy and terms links';
+    if (made.length === 2) return ar ? 'أضفنا روابط الخصوصية والشروط وأنشأنا <b>privacy.html</b> و<b>terms.html</b>'
+                                     : 'Added the privacy and terms links and created <b>privacy.html</b> and <b>terms.html</b>';
+    return ar ? 'أضفنا روابط الخصوصية والشروط وأنشأنا <b>' + made[0] + '</b>'
+              : 'Added the privacy and terms links and created <b>' + made[0] + '</b>';
+  }
   var MANUAL_TEXT = {
     https: ['الشهادة نفسها تُصدر من الاستضافة. اختر استضافة تدعم HTTPS مجانًا مثل Cloudflare Pages أو Netlify.', 'The certificate comes from the host. Use one that gives HTTPS free, such as Cloudflare Pages or Netlify.'],
     redirects: ['عدد التحويلات الكبير يُضبط في إعداد الاستضافة أو السيرفر، وليس في ملف من الموقع.', 'The redirect chain is fixed in the host or server settings, not in a file on the site.'],
@@ -336,15 +407,60 @@
   var BLOCKED_HOST_TEXT = ['هيدرز الحماية تحتاج استضافة تتيح تعديلها، وهذه لا تتيح ذلك. الحل نقل الموقع إلى Cloudflare Pages أو Netlify، أو وضع دومين على Cloudflare أمامه.',
     'Protective headers need a host that lets you set them, and this one does not. Move the site to Cloudflare Pages or Netlify, or put a Cloudflare domain in front of it.'];
 
+  /* ---------- one page's HTML edits ---------- */
+  /* mode 'full' is the scanned page: the check failed on it, so the tag is written.
+     mode 'fill' is another page of the same site: only a tag that is missing is
+     added, so a title or description that page already has is never replaced. */
+  function applyHtml(html, ids, mode, ctx) {
+    var out = html, changed = [], lang = ctx.lang;
+    ids.forEach(function (id) {
+      var before = out;
+      if (id === 'title') {
+        if (mode !== 'fill' || !hasTitle(out)) out = setTitle(out, clip(firstHeading(out) || ctx.host, 60));
+      } else if (id === 'description') {
+        if (mode !== 'fill' || !getMeta(out, 'description')) {
+          out = setMeta(out, 'description', clip(firstParagraph(out) || firstHeading(out) || ctx.host, 155));
+        }
+      } else if (id === 'viewport') {
+        if (!/name\s*=\s*["']viewport["']/i.test(out)) {
+          out = headInsert(out, '<meta name="viewport" content="width=device-width,initial-scale=1">\n');
+        }
+      } else if (id === 'lang') {
+        if (mode !== 'fill' || !hasLang(out)) out = setHtmlLang(out, lang);
+      } else if (id === 'cookienotice') {
+        if (!/id\s*=\s*["']lsc-cookie["']/.test(out)) out = bodyInsert(out, cookieNotice({ lang: lang }));
+      } else if (id === 'legal') {
+        var lf = legalFooter({ html: out, lang: lang });
+        if (lf) out = bodyInsert(out, lf);
+      }
+      if (out !== before) changed.push(id);
+    });
+    return { html: out, changed: changed };
+  }
+
+  function pageNote(p, uiLang) {
+    var ar = uiLang === 'ar';
+    if (p.primary) {
+      return ar ? 'استبدل به ملف الصفحة الأصلي. احتفظ بنسخة من القديم قبل الاستبدال.'
+                : 'Replace the original page file with this. Keep a copy of the old one first.';
+    }
+    var dirGuess = p.path.replace(/\.html?$/i, '/index.html');
+    if (ar) {
+      return 'من ' + p.url + '، محفوظ في ' + p.path + '. أضفنا فيه الوسوم الناقصة فقط، ولم نلمس عنوان الصفحة ولا وصفها إن كانا موجودين.' +
+        (p.pretty ? ' ولو كانت استضافتك تقدّم هذا العنوان من ' + dirGuess + '، فضع الملف هناك بدلًا من هنا.' : '');
+    }
+    return 'From ' + p.url + ', saved at ' + p.path + '. Only tags that were missing were added; a title or description the page already has is left as it is.' +
+      (p.pretty ? ' If your host serves that address from ' + dirGuess + ', put the file there instead.' : '');
+  }
+
   /* ---------- build ---------- */
   function build(opts) {
     opts = opts || {};
-    var scan = opts.scan || {}, html = typeof opts.html === 'string' ? opts.html : null;
+    var scan = opts.scan || {};
     var uiLang = opts.lang === 'en' ? 'en' : 'ar';
     var today = opts.today || new Date().toISOString().slice(0, 10);
     var host = String(scan.host || '').toLowerCase();
     var checks = scan.checks || [];
-    var byId = {}; checks.forEach(function (c) { byId[c.id] = c; });
     var ids = opts.ids && opts.ids.length ? opts.ids : [];
     var want = {};
     if (ids.length) { ids.forEach(function (id) { want[id] = 1; }); }
@@ -355,106 +471,98 @@
       });
     }
 
-    var siteLang = html ? detectLang(html) : (uiLang === 'ar' ? 'ar' : 'en');
+    var pages = normPages(opts, host);
+    var primary = pages[0] || { file: 'index.html', path: '/index.html', html: null, truncated: !!opts.truncated, primary: true, url: '' };
+    var allHtml = pages.filter(function (p) { return p.html; }).map(function (p) { return p.html; }).join('\n');
+    var siteLang = primary.html ? detectLang(primary.html) : (uiLang === 'ar' ? 'ar' : 'en');
     var brand = hostBrand(host);
     var headersOk = !brand;
+    var ctx = { host: host, html: allHtml, lang: siteLang, today: today };
 
-    var ctx = { host: host, html: html || '', lang: siteLang, today: today };
-    /* a cut-off page cannot be handed back as a whole file, so no index.html when it was truncated */
-    var html2 = opts.truncated ? null : html;
-    var files = [], fixed = [], manual = [], skipped = [], todo = [];
-    var hdr = [], usedHtml = false, usedLegal = false;
+    /* does the site already have these pages, on any page we read? */
+    var hasPrivacy = /href\s*=\s*["'][^"']*privacy[^"']*["']/i.test(allHtml);
+    var hasTerms = /href\s*=\s*["'][^"']*terms[^"']*["']/i.test(allHtml);
 
-    /* every selected issue, in a stable order */
+    /* the ticked issues, in the checker's order */
+    var htmlIds = [], headerIds = [], redirIds = [], fileIds = [];
     checks.forEach(function (c) {
-      if (!want[c.id]) {
-        if (MANUAL[c.id] && (c.status === 'fail' || c.status === 'warn')) {
-          manual.push({ id: c.id, title: c.id, text: MANUAL_TEXT[c.id][uiLang === 'ar' ? 0 : 1] });
+      if (!want[c.id]) return;
+      if (c.status !== 'fail' && c.status !== 'warn') return;
+      if (IN_HTML[c.id]) htmlIds.push(c.id);
+      else if (IN_HEADERS[c.id]) headerIds.push(c.id);
+      else if (IN_REDIRECTS[c.id]) redirIds.push(c.id);
+      else if (IN_FILE[c.id]) fileIds.push(c.id);
+    });
+    htmlIds.sort(function (a, b) { return HTML_ORDER.indexOf(a) - HTML_ORDER.indexOf(b); });
+
+    var files = [], manual = [], skipped = [], touched = {}, changedAny = {};
+    function mark(id, file) {
+      if (!touched[id]) touched[id] = { files: [] };
+      if (file && touched[id].files.indexOf(file) < 0) touched[id].files.push(file);
+      changedAny[id] = 1;
+    }
+
+    /* ---- the pages ---- */
+    var pageOut = [];
+    pages.forEach(function (p) {
+      var row = { url: p.url, file: p.file, path: p.path, pretty: p.pretty, primary: p.primary, truncated: p.truncated, hasSource: !!p.html, edited: false, changed: [] };
+      pageOut.push(row);
+      if (!p.html || p.truncated) {
+        if (p.primary) {
+          htmlIds.forEach(function (id) {
+            skipped.push({ id: id, reason: p.truncated ? 'too_big' : 'no_html' });
+          });
         }
         return;
       }
-      var status = c.status;
-      if (status !== 'fail' && status !== 'warn') { skipped.push({ id: c.id, reason: status }); return; }
-
-      if (IN_HTML[c.id]) {
-        if (!html2) { skipped.push({ id: c.id, reason: opts.truncated ? 'too_big' : 'no_html' }); return; }
-        usedHtml = true;
-        var before = html2;
-        if (c.id === 'title') {
-          var t = firstHeading(html2) || host;
-          html2 = setTitle(html2, clip(t, 60));
-        } else if (c.id === 'description') {
-          var d = firstParagraph(html2) || firstHeading(html2) || host;
-          html2 = setMeta(html2, 'description', clip(d, 155));
-        } else if (c.id === 'viewport') {
-          if (!/name\s*=\s*["']viewport["']/i.test(html2)) {
-            html2 = headInsert(html2, '<meta name="viewport" content="width=device-width,initial-scale=1">\n');
-          }
-        } else if (c.id === 'lang') {
-          html2 = setHtmlLang(html2, siteLang);
-        } else if (c.id === 'legal') {
-          var lf = legalFooter({ html: html2, lang: siteLang });
-          if (lf) { html2 = bodyInsert(html2, lf); usedLegal = true; }
-        } else if (c.id === 'cookienotice') {
-          if (!/id\s*=\s*["']lsc-cookie["']/.test(html2)) html2 = bodyInsert(html2, cookieNotice({ lang: siteLang }));
-        }
-        if (html2 !== before) fixed.push({ id: c.id, text: DONE[c.id][uiLang === 'ar' ? 0 : 1], file: 'index.html' });
-        else skipped.push({ id: c.id, reason: 'already' });
-        return;
-      }
-
-      if (IN_HEADERS[c.id]) {
-        if (!headersOk) { manual.push({ id: c.id, title: c.id, text: BLOCKED_HOST_TEXT[uiLang === 'ar' ? 0 : 1] }); return; }
-        hdr.push(HEADER_LINES[c.id](ctx));
-        fixed.push({ id: c.id, text: DONE[c.id][uiLang === 'ar' ? 0 : 1], file: '_headers' });
-        return;
-      }
-
-      if (IN_REDIRECTS[c.id]) {
-        if (!headersOk) { manual.push({ id: c.id, title: c.id, text: BLOCKED_HOST_TEXT[uiLang === 'ar' ? 0 : 1] }); return; }
-        files.push({
-          name: '_redirects', path: '/_redirects', mime: 'text/plain',
-          content: 'http://' + host + '/*  https://' + host + '/:splat  301!\n',
-          note: uiLang === 'ar' ? 'يعمل على Cloudflare Pages وNetlify. على استضافة أخرى أضف التحويل من إعداداتها.' : 'Works on Cloudflare Pages and Netlify. On another host, set the redirect in its settings.'
-        });
-        fixed.push({ id: c.id, text: DONE[c.id][uiLang === 'ar' ? 0 : 1], file: '_redirects' });
-        return;
-      }
-
-      if (IN_FILE[c.id]) {
-        files.push({
-          name: 'security.txt', path: '/.well-known/security.txt', mime: 'text/plain',
-          content: securityTxt(host, today),
-          note: uiLang === 'ar' ? 'ضعه في مجلد .well-known في جذر الموقع، واستبدل CHANGE-ME@example.com ببريدك.' : 'Put it in the .well-known folder at the site root, and replace CHANGE-ME@example.com with your email.'
-        });
-        fixed.push({ id: c.id, text: DONE[c.id][uiLang === 'ar' ? 0 : 1], file: 'security.txt' });
-        return;
-      }
-
-      if (MANUAL[c.id]) {
-        manual.push({ id: c.id, title: c.id, text: (uiLang === 'ar' ? MANUAL_TEXT[c.id][0] : MANUAL_TEXT[c.id][1]) });
-      }
+      var lang = detectLang(p.html);
+      var r = applyHtml(p.html, htmlIds, p.primary ? 'full' : 'fill', { host: host, lang: lang });
+      if (!r.changed.length) return;
+      row.edited = true;
+      row.changed = r.changed;
+      r.changed.forEach(function (id) { mark(id, p.file); });
+      files.push({
+        name: p.file, path: p.path, mime: 'text/html', content: r.html,
+        note: pageNote(p, uiLang), primary: p.primary
+      });
     });
 
-    /* the html file last, so every edit is already in it */
-    if (usedHtml && html2 && html2 !== html) {
-      files.unshift({
-        name: 'index.html', path: '/index.html', mime: 'text/html',
-        content: html2,
-        note: uiLang === 'ar' ? 'استبدل به ملف الصفحة الأصلي. احتفظ بنسخة من القديم قبل الاستبدال.' : 'Replace the original page file with this. Keep a copy of the old one first.'
-      });
-    }
-    if (usedLegal) {
+    /* ---- the pages we create: privacy and terms, once for the site ---- */
+    var made = [];
+    if (htmlIds.indexOf('legal') >= 0 && allHtml) {
       var third = [];
       try {
-        var hs = scanHosts(html2 || '');
+        var hs = scanHosts(allHtml);
         ['script', 'style', 'img', 'frame'].forEach(function (k) {
           hs[k].forEach(function (o) { var h = o.replace(/^https?:\/\//, ''); if (third.indexOf(h) < 0 && h !== host) third.push(h); });
         });
       } catch (e) {}
-      files.push({ name: 'privacy.html', path: '/privacy.html', mime: 'text/html', content: privacyPage({ host: host, lang: siteLang, today: today, thirdHosts: third.slice(0, 12) }), note: uiLang === 'ar' ? 'صفحة كاملة جاهزة. راجع الأجزاء المعلّمة بالأصفر واملأها.' : 'A whole page, ready. Review and fill the parts marked in yellow.' });
-      files.push({ name: 'terms.html', path: '/terms.html', mime: 'text/html', content: termsPage({ host: host, lang: siteLang, today: today }), note: uiLang === 'ar' ? 'صفحة كاملة جاهزة. راجع الأجزاء المعلّمة بالأصفر واملأها.' : 'A whole page, ready. Review and fill the parts marked in yellow.' });
+      third = third.slice(0, 12);
+      if (!hasPrivacy) {
+        files.push({
+          name: 'privacy.html', path: '/privacy.html', mime: 'text/html',
+          content: privacyPage({ host: host, lang: siteLang, today: today, thirdHosts: third }),
+          note: uiLang === 'ar' ? 'صفحة كاملة جاهزة. راجع الأجزاء المعلّمة بالأصفر واملأها.' : 'A whole page, ready. Review and fill the parts marked in yellow.'
+        });
+        made.push('privacy.html'); mark('legal', 'privacy.html');
+      }
+      if (!hasTerms) {
+        files.push({
+          name: 'terms.html', path: '/terms.html', mime: 'text/html',
+          content: termsPage({ host: host, lang: siteLang, today: today }),
+          note: uiLang === 'ar' ? 'صفحة كاملة جاهزة. راجع الأجزاء المعلّمة بالأصفر واملأها.' : 'A whole page, ready. Review and fill the parts marked in yellow.'
+        });
+        made.push('terms.html'); mark('legal', 'terms.html');
+      }
     }
+
+    /* ---- the files that belong to the whole site ---- */
+    var hdr = [];
+    headerIds.forEach(function (id) {
+      if (!headersOk) { manual.push({ id: id, title: id, text: BLOCKED_HOST_TEXT[uiLang === 'ar' ? 0 : 1] }); return; }
+      hdr.push(HEADER_LINES[id](ctx));
+      mark(id, '_headers');
+    });
     if (hdr.length) {
       files.push({
         name: '_headers', path: '/_headers', mime: 'text/plain',
@@ -462,17 +570,64 @@
         note: uiLang === 'ar' ? 'يعمل على Cloudflare Pages وNetlify، ويُرفع مع ملفات الموقع في الجذر. على استضافة أخرى أضف الأسطر نفسها في إعداداتها.' : 'Works on Cloudflare Pages and Netlify, uploaded at the site root with the other files. On another host, add the same lines in its settings.'
       });
     }
+    redirIds.forEach(function (id) {
+      if (!headersOk) { manual.push({ id: id, title: id, text: BLOCKED_HOST_TEXT[uiLang === 'ar' ? 0 : 1] }); return; }
+      files.push({
+        name: '_redirects', path: '/_redirects', mime: 'text/plain',
+        content: 'http://' + host + '/*  https://' + host + '/:splat  301!\n',
+        note: uiLang === 'ar' ? 'يعمل على Cloudflare Pages وNetlify. على استضافة أخرى أضف التحويل من إعداداتها.' : 'Works on Cloudflare Pages and Netlify. On another host, set the redirect in its settings.'
+      });
+      mark(id, '_redirects');
+    });
+    fileIds.forEach(function (id) {
+      files.push({
+        name: 'security.txt', path: '/.well-known/security.txt', mime: 'text/plain',
+        content: securityTxt(host, today),
+        note: uiLang === 'ar' ? 'ضعه في مجلد .well-known في جذر الموقع، واستبدل CHANGE-ME@example.com ببريدك.' : 'Put it in the .well-known folder at the site root, and replace CHANGE-ME@example.com with your email.'
+      });
+      mark(id, 'security.txt');
+    });
+
+    /* ---- the two lists the page shows ---- */
+    var fixed = [];
+    checks.forEach(function (c) {
+      if (!touched[c.id]) return;
+      var text = c.id === 'legal' ? legalText(made, uiLang) : (DONE[c.id] ? DONE[c.id][uiLang === 'ar' ? 0 : 1] : c.id);
+      fixed.push({ id: c.id, text: text, files: touched[c.id].files });
+    });
+    if (touched.legal && !checks.some(function (c) { return c.id === 'legal'; })) {
+      fixed.push({ id: 'legal', text: legalText(made, uiLang), files: touched.legal.files });
+    }
+    /* the primary page gets a reason for every ticked issue it did not change itself */
+    htmlIds.forEach(function (id) {
+      if (changedAny[id]) return;
+      if (skipped.some(function (s) { return s.id === id; })) return;
+      skipped.push({ id: id, reason: 'already' });
+    });
+    /* everything that needs the site owner, ticked or not */
+    checks.forEach(function (c) {
+      if (c.status !== 'fail' && c.status !== 'warn') return;
+      if (want[c.id]) return;
+      if (MANUAL[c.id]) manual.push({ id: c.id, title: c.id, text: MANUAL_TEXT[c.id][uiLang === 'ar' ? 0 : 1] });
+    });
+    /* ticked issues that live on the server */
+    checks.forEach(function (c) {
+      if (!want[c.id] || !MANUAL[c.id]) return;
+      if (c.status !== 'fail' && c.status !== 'warn') return;
+      manual.push({ id: c.id, title: c.id, text: MANUAL_TEXT[c.id][uiLang === 'ar' ? 0 : 1] });
+    });
 
     return {
       host: host, lang: uiLang, siteLang: siteLang, brand: brand,
       files: files, fixed: fixed, manual: manual, skipped: skipped,
-      truncated: !!opts.truncated
+      pages: pageOut,
+      truncated: !!(opts.truncated || primary.truncated)
     };
   }
 
   return {
-    build: build, hostBrand: hostBrand, detectLang: detectLang,
-    buildCsp: buildCsp, scanHosts: scanHosts, textOf: textOf, clip: clip,
+    build: build, hostBrand: hostBrand, detectLang: detectLang, pageFile: pageFile,
+    buildCsp: buildCsp, scanHosts: scanHosts, textOf: textOf, clip: clip, hasTitle: hasTitle,
     IN_HTML: IN_HTML, IN_HEADERS: IN_HEADERS, IN_REDIRECTS: IN_REDIRECTS, IN_FILE: IN_FILE, MANUAL: MANUAL
   };
 });
