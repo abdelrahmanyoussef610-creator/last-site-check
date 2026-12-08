@@ -456,3 +456,7 @@ html[lang="ar"] .themebtn{font-size:12.5px}
 [data-theme="light"] .fx-note.warn{background:var(--warn-bg);border-color:rgba(122,82,0,.35);color:var(--warn)}
 [data-theme="light"] .fx-fh{background:var(--wash1)}
 [data-theme="light"] .fixbox pre,[data-theme="light"] .fx-code{background:#F2EEE3;color:#14120F;border-color:var(--line2)}
+.fx-multi{display:flex;gap:10px;align-items:flex-start;margin:0 0 12px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid var(--line);font-size:14px;line-height:1.7;color:var(--body);cursor:pointer}
+.fx-multi input{margin:3px 0 0;flex:0 0 auto;width:16px;height:16px;accent-color:#FFD54A}
+.fx-from{font-size:12px;color:var(--faint);font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all;unicode-bidi:isolate}
+.fx-list .fx-from{margin-inline-start:8px}
