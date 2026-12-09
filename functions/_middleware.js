@@ -35,6 +35,19 @@ function refHost(request) {
   }
 }
 
+// The day used for the fingerprint and for the once-a-day rule flips at Cairo
+// midnight, not at UTC midnight, so a visit at 1 AM and another at 3 AM are the
+// same visit. en-CA formats as YYYY-MM-DD.
+const DAY_FMT = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Africa/Cairo',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+});
+function dayKey(d) {
+  try { return DAY_FMT.format(d); } catch (e) { return d.toISOString().slice(0, 10); }
+}
+
 // The per-site slug pages are rewrites of the root pages, and the checker
 // bounces through them. Record the page underneath instead.
 const SLUG_HOP_RE = /^\/[^/]+\/(check|fix)\/?$/i;
@@ -58,7 +71,7 @@ async function record(request, env) {
   // The fingerprint rotates every day: the date is part of the hash, so the same
   // browser gets a different value tomorrow and visits on one day cannot be
   // linked to visits on another.
-  const day = now.toISOString().slice(0, 10);
+  const day = dayKey(now);
   const visitor = (await sha256hex(ip + '|' + ua + '|' + env.SALT + '|' + day)).slice(0, 32);
   const country = (request.cf && request.cf.country) || null;
   const path = canonPath(new URL(request.url).pathname);
