@@ -44,14 +44,3 @@
   s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(CFG.adsClient);
   document.head.appendChild(s);
 })();
-/* Visitor counter - records country per visit, no personal data */
-(function(){
-  try{
-    var K='lsc-device', id=localStorage.getItem(K);
-    if(!id){ id=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2)); localStorage.setItem(K,id); }
-    var body=JSON.stringify({site:'last-site-check',deviceId:id,referrer:document.referrer||'',path:location.pathname,lang:(navigator.language||'').slice(0,5)});
-    var U='https://last-site-check-count.abdelrahmanyoussef610-d05.workers.dev/visit';
-    fetch(U,{method:'POST',headers:{'Content-Type':'application/json'},body:body,keepalive:true,mode:'cors'}).catch(function(){});
-  }catch(e){}
-})();
-
