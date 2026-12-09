@@ -60,22 +60,17 @@ async function record(request, env) {
   // linked to visits on another.
   const day = now.toISOString().slice(0, 10);
   const visitor = (await sha256hex(ip + '|' + ua + '|' + env.SALT + '|' + day)).slice(0, 32);
-  // One row per browser per day. If this browser is already counted today, this
-  // is another page in the same visit, not a new visit.
-  try {
-    const seen = await env.DB
-      .prepare('SELECT 1 AS seen FROM hits WHERE visitor = ? AND ts >= ? LIMIT 1')
-      .bind(visitor, day + 'T00:00:00.000Z')
-      .first();
-    if (seen) return;
-  } catch (e) {}
-
   const country = (request.cf && request.cf.country) || null;
   const path = canonPath(new URL(request.url).pathname);
+  // One row per browser per day. visitor already carries the day, and the
+  // unique index on visit_key turns a second page load into a no-op instead of
+  // a second row. It has to be the database that refuses the duplicate: a page
+  // that redirects into another page a few milliseconds later would beat any
+  // read-then-insert check, and D1 reads can lag a write by a moment.
   await env.DB.prepare(
-    'INSERT INTO hits (ts, path, ref_host, country, visitor) VALUES (?, ?, ?, ?, ?)'
+    'INSERT OR IGNORE INTO hits (ts, path, ref_host, country, visitor, visit_key) VALUES (?, ?, ?, ?, ?, ?)'
   )
-    .bind(now.toISOString(), path, refHost(request), country, visitor)
+    .bind(now.toISOString(), path, refHost(request), country, visitor, visitor)
     .run();
 
   // Retention: rows older than 90 days are deleted. The prune runs on a small
