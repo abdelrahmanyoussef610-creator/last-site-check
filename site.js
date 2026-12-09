@@ -51,7 +51,7 @@
     if(!id){ id=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2)); localStorage.setItem(K,id); }
     var body=JSON.stringify({site:'last-site-check',deviceId:id,referrer:document.referrer||'',path:location.pathname,lang:(navigator.language||'').slice(0,5)});
     var U='https://last-site-check-count.abdelrahmanyoussef610-d05.workers.dev/visit';
-    if(navigator.sendBeacon){ navigator.sendBeacon(U,new Blob([body],{type:'application/json'})); }
-    else { fetch(U,{method:'POST',headers:{'Content-Type':'application/json'},body:body,keepalive:true,mode:'cors'}); }
+    fetch(U,{method:'POST',headers:{'Content-Type':'application/json'},body:body,keepalive:true,mode:'cors'}).catch(function(){});
   }catch(e){}
 })();
+
