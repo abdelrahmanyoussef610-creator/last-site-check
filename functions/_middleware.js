@@ -1,6 +1,12 @@
-// Visitor counter (additive). Records one row per real page view in D1.
+// Visitor counter (additive). Records one row per visitor per day in D1.
 // Runs for every request but only records top-level page opens; the write is
 // handed to waitUntil so it never delays the response.
+//
+// Two rules keep the number honest:
+//  - one row per browser per day: a later page load by the same browser on the
+//    same day is not recorded, so a row is a visit and not a page load.
+//  - the /<slug>/check and /<slug>/fix rewrites are folded back to /check and
+//    /fix, so one trip through the checker is one page and not three.
 
 const BOT_RE =
   /bot|crawl|spider|slurp|archiver|preview|monitor|uptime|headless|lighthouse|curl|wget|python-requests|go-http-client|facebookexternalhit|whatsapp|telegram|discord|embedly|ahrefs|semrush|mj12|dotbot|yandex|baidu|applebot/i;
@@ -29,6 +35,14 @@ function refHost(request) {
   }
 }
 
+// The per-site slug pages are rewrites of the root pages, and the checker
+// bounces through them. Record the page underneath instead.
+const SLUG_HOP_RE = /^\/[^/]+\/(check|fix)\/?$/i;
+function canonPath(p) {
+  const m = SLUG_HOP_RE.exec(p);
+  return m ? '/' + m[1].toLowerCase() : p;
+}
+
 async function sha256hex(s) {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -46,8 +60,18 @@ async function record(request, env) {
   // linked to visits on another.
   const day = now.toISOString().slice(0, 10);
   const visitor = (await sha256hex(ip + '|' + ua + '|' + env.SALT + '|' + day)).slice(0, 32);
+  // One row per browser per day. If this browser is already counted today, this
+  // is another page in the same visit, not a new visit.
+  try {
+    const seen = await env.DB
+      .prepare('SELECT 1 AS seen FROM hits WHERE visitor = ? AND ts >= ? LIMIT 1')
+      .bind(visitor, day + 'T00:00:00.000Z')
+      .first();
+    if (seen) return;
+  } catch (e) {}
+
   const country = (request.cf && request.cf.country) || null;
-  const path = new URL(request.url).pathname;
+  const path = canonPath(new URL(request.url).pathname);
   await env.DB.prepare(
     'INSERT INTO hits (ts, path, ref_host, country, visitor) VALUES (?, ?, ?, ?, ?)'
   )
