@@ -5,11 +5,12 @@ Site: Last Site Check
 Canonical: https://last-site-check.pages.dev/abdelrahmanyoussef610/
 Summary file: https://last-site-check.pages.dev/llms.txt
 Author: Abdelrahman Youssef
-Purpose: free client-side browser tools (PDF, images, audio, video and programming) plus a public website checker. The tools upload nothing and store nothing. The checker scores a page on HTTPS, security headers, cookie flags, CORS, SEO and mobile basics, and runs deeper checks (exposed files, leaked keys, reflected XSS, open redirects) only after the site owner confirms control.
+Purpose: free client-side browser tools (PDF, images, audio, video and programming, including a code checker for HTML, CSS and JavaScript syntax) plus a public website checker. The tools upload nothing and store nothing. The checker scores a page on HTTPS, security headers, cookie flags, CORS, SEO and mobile basics, and runs deeper checks (exposed files, leaked keys, reflected XSS, open redirects) only after the site owner confirms control.
 Languages: ar, en
 Free: yes
 Login required: no
 Data stored: none
 - [Trim audio](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/audio-trim), [Convert audio](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/audio-convert), [Audio speed](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/audio-speed), [Audio from video](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/video-audio)
 - [Trim video](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/video-trim), [Compress video](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/video-compress), [Resize video](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/video-resize), [Mute video](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/video-mute)
+- [Code checker](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/code-check), [JSON](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/json), [Regex](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/regex), [Text diff](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/diff)
 - [Interactive designs](https://last-site-check.pages.dev/abdelrahmanyoussef610/designs)
