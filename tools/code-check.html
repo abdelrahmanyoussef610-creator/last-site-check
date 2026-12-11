@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/code-check">
+<meta name="author" content="Abdelrahman Youssef">
+<meta name="creator" content="Abdelrahman Youssef">
+<meta name="publisher" content="Abdelrahman Youssef">
+<link rel="author" href="https://last-site-check.pages.dev/abdelrahmanyoussef610/about.html">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-ar="فاحص الكود - Last Site Check" data-en="Code checker - Last Site Check">فاحص الكود - Last Site Check</title>
+<meta name="description" data-ar="الصق كود HTML أو CSS أو JavaScript، ونقول لك السطر اللي فيه الخطأ ونعلّمه بالأصفر ونقول إزاي تصلحه. بنقول بس اللي إحنا متأكدين منه، والكود لا يُرفع." data-en="Paste HTML, CSS or JavaScript and we show the line that is broken, mark it in yellow and say how to fix it. We only report what we are sure of, and nothing is uploaded." content="الصق كود HTML أو CSS أو JavaScript، ونقول لك السطر اللي فيه الخطأ ونعلّمه بالأصفر ونقول إزاي تصلحه. بنقول بس اللي إحنا متأكدين منه، والكود لا يُرفع.">
+<meta name="theme-color" content="#080C1A">
+<meta property="og:site_name" content="Last Site Check">
+<meta property="og:title" content="Code checker - Last Site Check">
+<meta property="og:description" content="الصق كود HTML أو CSS أو JavaScript، ونقول لك السطر اللي فيه الخطأ ونعلّمه بالأصفر ونقول إزاي تصلحه. بنقول بس اللي إحنا متأكدين منه، والكود لا يُرفع.">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/code-check">
+<meta property="og:image" content="https://last-site-check.pages.dev/abdelrahmanyoussef610/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Last Site Check">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Code checker - Last Site Check">
+<meta name="twitter:description" content="الصق كود HTML أو CSS أو JavaScript، ونقول لك السطر اللي فيه الخطأ ونعلّمه بالأصفر ونقول إزاي تصلحه. بنقول بس اللي إحنا متأكدين منه، والكود لا يُرفع.">
+<meta name="twitter:image" content="https://last-site-check.pages.dev/abdelrahmanyoussef610/og.png">
+<meta name="twitter:image:alt" content="Last Site Check">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
+<link rel="apple-touch-icon" sizes="1024x1024" href="/icon-1024.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/tools.css">
+<script src='/lang.js'></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "فاحص الكود - Last Site Check",
+  "url": "https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/code-check",
+  "description": "Paste HTML, CSS or JavaScript and see the line that is broken, marked in yellow, with a plain sentence on how to fix it.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any (web browser)",
+  "inLanguage": ["ar", "en"],
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Person", "name": "Abdelrahman Youssef" }
+}
+</script>
+<style>
+.cchint{font-size:var(--f-sm);color:var(--dim);margin:0 0 var(--u3);line-height:1.7}
+.cctools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:var(--u3) 0 0}
+.cctools .lbl{font-size:var(--f-xs);font-weight:700;color:var(--faint);margin-inline-end:2px}
+textarea#code{min-height:220px;font-size:13.5px;line-height:1.6;direction:ltr;text-align:left;white-space:pre;overflow-wrap:normal;overflow-x:auto;tab-size:2}
+.resline{font-weight:700;font-size:var(--f-md);margin:0 0 var(--u3)}
+.resline.bad{color:var(--warn)}
+.resline.ok{color:var(--pass)}
+.resline.soft{color:var(--dim);font-size:var(--f-sm);font-weight:600}
+.notebox{background:var(--s2);border:1px solid var(--line2);border-inline-start:3px solid var(--warn);border-radius:12px;padding:var(--u3) var(--u4);margin:0 0 var(--u3)}
+.notebox p{margin:0;font-size:var(--f-sm);color:var(--body);line-height:1.75}
+.notebox p+p{margin-top:8px}
+.errlist{list-style:none;margin:0 0 var(--u4);padding:0;display:grid;gap:10px}
+.errlist li{background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:var(--u3) var(--u4)}
+.errtop{margin:0 0 6px}
+.errline-btn{background:var(--warn-bg);border:1px solid rgba(255,199,102,.35);color:var(--warn);font:700 12.5px/1 var(--font);padding:6px 10px;border-radius:999px;cursor:pointer}
+.errline-btn:hover{filter:brightness(1.1)}
+.errmsg{margin:0;font-weight:700;font-size:var(--f-sm);color:var(--txt);line-height:1.7}
+.errfix{margin:4px 0 0;font-size:var(--f-sm);color:var(--body);line-height:1.7}
+.errraw{margin:6px 0 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;color:var(--faint);direction:ltr;text-align:left;word-break:break-word}
+.codeview{background:var(--s2);border:1px solid var(--line);border-radius:12px;max-height:52vh;overflow:auto;direction:ltr;text-align:left;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.65;padding:6px 0}
+.cl{display:flex;gap:10px;padding:0 10px;white-space:pre}
+.cl .cln{flex:0 0 auto;min-width:38px;text-align:right;color:var(--faint);user-select:none;font-variant-numeric:tabular-nums}
+.cl .clt{flex:1 1 auto;white-space:pre;overflow-wrap:normal}
+.cl.bad{background:rgba(255,213,74,.16);box-shadow:inset 3px 0 0 var(--gold)}
+.cl.bad .cln{color:var(--gold);font-weight:700}
+.cl.flash{outline:2px solid var(--gold);outline-offset:-2px}
+.cl.more{color:var(--faint);padding:8px 10px}
+mark.caret{background:rgba(255,213,74,.55);color:var(--ink);border-radius:2px;box-shadow:0 0 0 1px rgba(255,213,74,.85)}
+@media(max-width:700px){.codeview{font-size:12px;max-height:46vh}.cl .cln{min-width:30px}textarea#code{min-height:170px}}
+</style>
+</head>
+<body data-page="tools">
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="../"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x=".5" y=".5" width="33" height="33" rx="9" fill="#1B2240" stroke="rgba(255,255,255,.14)"/><circle cx="14.8" cy="14.8" r="7.2" fill="none" stroke="#FFD54A" stroke-width="2.6"/><path d="M11.7 14.9l2.3 2.4 4.2-4.8" fill="none" stroke="#FFD54A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.3 20.3 26.3 26.3" stroke="#FFD54A" stroke-width="3.2" stroke-linecap="round"/></svg><span>Last Site Check</span></a>
+    <nav class="nav" aria-label="menu"><a class="nav-a on" href="../"><span class="t-ar">الأدوات</span><span class="t-en">Tools</span></a><a class="nav-a" href="../check"><span class="t-ar">الفحص</span><span class="t-en">Check</span></a><a class="nav-a" href="../stats"><span class="t-ar">الإحصائيات</span><span class="t-en">Stats</span></a><a class="nav-a" href="../designs"><span class="t-ar">تصاميم</span><span class="t-en">Designs</span></a><a class="nav-a" href="../about"><span class="t-ar">عن الموقع</span><span class="t-en">About</span></a></nav>
+    <button class="langbtn" id="langbtn" type="button" aria-label="language">EN</button>
+  </div>
+</header>
+<main class="wrap">
+  <h1 class="tool-h"><span class="t-ar">فاحص الكود</span><span class="t-en">Code checker</span></h1>
+  <p class="tool-sub"><span class="t-ar">الصق كود HTML أو CSS أو JavaScript. نقول لك السطر اللي فيه الخطأ، نعلّمه بالأصفر، ونقول إزاي تصلحه. وبنقول بس اللي إحنا متأكدين منه.</span><span class="t-en">Paste HTML, CSS or JavaScript. We show the line that is broken, mark it in yellow and say how to fix it. And we only say what we are sure of.</span></p>
+  <div class="tcard">
+    <label class="tlabel" for="code"><span class="t-ar">الكود</span><span class="t-en">The code</span></label>
+    <textarea class="tin mono" id="code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" dir="ltr" placeholder="&lt;div class=&quot;card&quot;&gt;&lt;/div&gt;"></textarea>
+    <div class="trow" style="margin-top:var(--u4)">
+      <div class="tfield">
+        <span class="tlabel"><span class="t-ar">اللغة</span><span class="t-en">Language</span></span>
+        <div class="seg" role="group" aria-label="language">
+          <label><input type="radio" name="lang" value="auto" checked><span><span class="t-ar">تلقائي</span><span class="t-en">Auto</span></span></label>
+          <label><input type="radio" name="lang" value="html"><span>HTML</span></label>
+          <label><input type="radio" name="lang" value="css"><span>CSS</span></label>
+          <label><input type="radio" name="lang" value="js"><span>JS</span></label>
+        </div>
+      </div>
+    </div>
+    <div class="cctools">
+      <span class="lbl"><span class="t-ar">جرّب مثال فيه خطأ:</span><span class="t-en">Try a broken example:</span></span>
+      <button class="btn btn-ghost btn-sm" id="s-html" type="button">HTML</button>
+      <button class="btn btn-ghost btn-sm" id="s-css" type="button">CSS</button>
+      <button class="btn btn-ghost btn-sm" id="s-js" type="button">JS</button>
+    </div>
+    <div class="dlrow">
+      <button class="btn btn-gold" id="go" type="button"><span class="t-ar">افحص الكود</span><span class="t-en">Check the code</span></button>
+      <button class="btn btn-ghost" id="clear" type="button"><span class="t-ar">مسح</span><span class="t-en">Clear</span></button>
+    </div>
+    <p class="tstatus" id="status" role="status" aria-live="polite"></p>
+    <div class="tout" id="out"></div>
+  </div>
+  <p class="tnote"><span class="t-ar"><b>الكود مش بيخرج من جهازك.</b> الفحص كله جوه الصفحة: لا رفع، ولا تخزين، ولا أي خدمة خارجية. بنفحص النحو بس (أقواس، علامات تنصيص، وسوم مش مقفولة، وأخطاء القراءة) لأن دي الحاجات اللي المحلّل نفسه بيقطع فيها. مش بنفحص المنطق ولا إن الكود بيعمل اللي إنت عايزه. ولو الكود TypeScript أو JSX أو Sass أو قوالب PHP، بنقول إننا مش متأكدين بدل ما نطلّع أخطاء غلط.</span><span class="t-en"><b>Your code does not leave your device.</b> All of it runs inside the page: no upload, no storage, no outside service. We check syntax only (brackets, quotes, tags that are never closed, parse errors), because that is what a parser can settle for certain. We do not check logic, or whether the code does what you meant. If the code is TypeScript, JSX, Sass or a PHP template, we say we are not sure instead of showing a false error.</span></p>
+  <div class="tcard"><h2><span class="t-ar">أدوات أخرى</span><span class="t-en">Other tools</span></h2><div class="sib"><a href="json"><span class="t-ar">منسّق JSON</span><span class="t-en">JSON formatter</span></a><a href="regex"><span class="t-ar">اختبار التعبيرات النمطية</span><span class="t-en">Regex tester</span></a><a href="diff"><span class="t-ar">مقارنة النصوص</span><span class="t-en">Text diff</span></a><a href="base64"><span class="t-ar">ترميز Base64</span><span class="t-en">Base64</span></a></div></div>
+</main>
+<footer class="ftr">
+  <div class="wrap ftr-in">
+    <div class="ftr-brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x=".5" y=".5" width="33" height="33" rx="9" fill="#1B2240" stroke="rgba(255,255,255,.14)"/><circle cx="14.8" cy="14.8" r="7.4" fill="none" stroke="#FFD54A" stroke-width="2.6"/><path d="M14.8 9.6l4.6 1.8v4.1c0 2.8-2.1 4.8-4.6 5.8-2.5-1-4.6-3-4.6-5.8v-4.1z" fill="#FFD54A"/><path d="M12.5 14.6l1.8 1.9 3.1-3.5" fill="none" stroke="#12172B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.8 20.8 26.4 26.4" stroke="#FFD54A" stroke-width="3" stroke-linecap="round"/></svg><span>Last Site Check</span></div>
+    <div class="ftr-links">
+      <a href="../checks"><span class="t-ar">ما الذي نفحصه</span><span class="t-en">What we check</span></a><a href="../stats"><span class="t-ar">إحصاءات</span><span class="t-en">Stats</span></a><a href="../about"><span class="t-ar">عن الموقع</span><span class="t-en">About</span></a><a href="../privacy"><span class="t-ar">الخصوصية</span><span class="t-en">Privacy</span></a><a href="../terms"><span class="t-ar">الشروط</span><span class="t-en">Terms</span></a><a href="https://abdelrahmanyoussef610-creator.github.io/Imposter_Squad/" target="_blank" rel="noopener"><span class="t-ar">ألعابي</span><span class="t-en">My games</span></a>
+    </div>
+    <p class="ftr-cc">© <span id="yr">2026</span> Last Site Check</p>
+    <p class="ftr-credit"><span class="t-ar">المحرّكات: <a href="https://lame.sourceforge.net" target="_blank" rel="noopener">LAME</a> و<a href="https://github.com/Vanilagy/mediabunny" target="_blank" rel="noopener">MediaBunny</a>، والتراخيص في <a href="/vendor/LICENSES.md">LICENSES.md</a>.</span><span class="t-en">Engines: <a href="https://lame.sourceforge.net" target="_blank" rel="noopener">LAME</a> and <a href="https://github.com/Vanilagy/mediabunny" target="_blank" rel="noopener">MediaBunny</a>, licences in <a href="/vendor/LICENSES.md">LICENSES.md</a>.</span></p>
+  </div>
+</footer>
+<script src="/vendor/acorn.min.js" defer></script>
+<script src="/site.js" defer></script>
+<script src="/tools/common.js" defer></script>
+<script src="/tools/code-check.js" defer></script>
+</body>
+</html>
