@@ -196,6 +196,35 @@
     });
   }
 
+  /* What the encoder will actually produce, worked out before anything runs, so
+     the page can say the output format up front instead of after the fact. The
+     choice mirrors video(): MP4 when the browser can encode H.264 and AAC,
+     otherwise WebM, because MP4 with Opus is a bad trade. */
+  function videoPlan(file, opts){
+    opts = opts || {};
+    return mb().then(function(M){
+      var input = new M.Input({ source: new M.BlobSource(file), formats: M.ALL_FORMATS });
+      return input.getPrimaryVideoTrack().then(function(vt){
+        if (!vt) throw new Error('no_video');
+        var inCodec = vt.codec || '';
+        var inputIsMp4 = ['avc', 'hevc', 'av1', 'mpeg4'].indexOf(inCodec) >= 0;
+        var wantMp4 = inputIsMp4;
+        var size = { width: opts.width || vt.displayWidth, height: opts.height || vt.displayHeight };
+        return M.canEncodeVideo(wantMp4 ? 'avc' : 'vp9', size).then(function(canV){
+          return M.canEncodeAudio(wantMp4 ? 'aac' : 'opus').then(function(canA){
+            if (wantMp4 && !(canV && canA)) wantMp4 = false;
+            return M.getFirstEncodableVideoCodec(wantMp4 ? ['avc', 'vp9', 'vp8'] : ['vp9', 'vp8', 'avc'], size).then(function(vc){
+              if (!vc) throw new Error('no_encoder');
+              return M.getFirstEncodableAudioCodec(wantMp4 ? ['aac'] : ['opus', 'aac']).then(function(ac){
+                return { ext: wantMp4 ? 'mp4' : 'webm', videoCodec: vc, audioCodec: ac || 'opus', inCodec: inCodec, inputIsMp4: inputIsMp4 };
+              });
+            });
+          });
+        });
+      });
+    });
+  }
+
   /* Wire one file input plus its drop zone: show the name, keep the file, enable the button. */
   function pick(opts){
     var input = opts.input, drop = opts.drop, nameEl = opts.name, goEl = opts.go;
@@ -230,6 +259,6 @@
   window.LSCMedia = {
     decode: decode, slice: slice, changeSpeed: changeSpeed,
     toWav: toWav, toMp3: toMp3, encodeAudio: encodeAudio,
-    probe: probe, video: video, mb: mb, pick: pick
+    probe: probe, video: video, videoPlan: videoPlan, mb: mb, pick: pick
   };
 })();

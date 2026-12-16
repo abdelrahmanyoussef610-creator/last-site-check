@@ -62,7 +62,7 @@
     rate: ['قيّم', 'Rate'],
     star: ['نجمة', 'star'],
     none: ['لسه مفيش تقييم', 'no ratings yet'],
-    one: ['تقييم واحد', '1 rating'],
+    one: ['تقييم واحد', 'rating'],
     many: ['تقييمات', 'ratings'],
     saved: ['اتحفظ تقييمك', 'Your rating is saved'],
     failed: ['مقدرتش أحفظ التقييم', 'Could not save the rating']

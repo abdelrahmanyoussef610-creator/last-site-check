@@ -7,7 +7,7 @@
   var go = document.getElementById('go');
   var brEl = document.getElementById('br');
   var wEl = document.getElementById('maxw');
-  var file = null, info = null;
+  var file = null, info = null, plan = null;
 
   function fail(err){
     var m = String(err && err.message || err);
@@ -36,8 +36,28 @@
     line += ' ' + t('المتوقع بعد الضغط حوالي ' + L.bytes(estimate(parseInt(brEl.value, 10) || 1000000, info.duration)) + '.',
                     'About ' + L.bytes(estimate(parseInt(brEl.value, 10) || 1000000, info.duration)) + ' expected after compressing.');
     var warn = limits(info, file.size);
+    line += ' ' + planLine();
     if (warn.length) L.status(st, 'warn', line + ' ' + warn.join(' '));
     else L.status(st, 'ok', line);
+  }
+
+  /* The output format, said before anything runs and said plainly when it is
+     not the format that went in. An MP4 that comes back as WebM can be bigger
+     and some players will not open it, and that is the visitor's call to make
+     before they wait for the encode, not after. */
+  function inExt(){
+    var m = /\.([a-z0-9]+)$/i.exec(file && file.name || '');
+    return m ? m[1].toLowerCase() : '';
+  }
+  function planLine(){
+    if (!plan) return '';
+    var out = plan.ext.toUpperCase() + ' (' + plan.videoCodec.toUpperCase() + ' + ' + plan.audioCodec.toUpperCase() + ')';
+    var from = inExt();
+    if (from && from !== plan.ext){
+      return t('الملف يخرج ' + out + '، أي أنه يغيّر الصيغة من ' + from.toUpperCase() + ' إلى ' + plan.ext.toUpperCase() + ': قد يكون أكبر من الأصل، وبعض المشغلات والأجهزة القديمة قد لا تفتحه.',
+               'The result is ' + out + ', so the format changes from ' + from.toUpperCase() + ' to ' + plan.ext.toUpperCase() + ': it may end up bigger than the original, and some players and older devices will not open it.');
+    }
+    return t('الملف يخرج ' + out + '.', 'The result is ' + out + '.');
   }
 
   var p = M.pick({
@@ -47,11 +67,22 @@
       file = f; info = null; out.textContent = '';
       if (!f) return;
       L.status(st, 'busy', t('جارٍ قراءة الفيديو…', 'Reading the video…'));
-      M.probe(f).then(function(i){ info = i; summary(); }).catch(fail);
+      M.probe(f).then(function(i){
+        info = i; plan = null; summary();
+        var maxW = parseInt(wEl.value, 10) || 0;
+        var dims = (maxW && i.width > maxW) ? { width: maxW, height: Math.round(maxW * i.height / i.width) } : {};
+        M.videoPlan(f, dims).then(function(pl){ plan = pl; summary(); }).catch(function(){});
+      }).catch(fail);
     }
   });
 
   brEl.addEventListener('change', summary);
+  wEl.addEventListener('change', function(){
+    if (!file) return;
+    var maxW = parseInt(wEl.value, 10) || 0;
+    var dims = (maxW && info && info.width > maxW) ? { width: maxW, height: Math.round(maxW * info.height / info.width) } : {};
+    M.videoPlan(file, dims).then(function(pl){ plan = pl; summary(); }).catch(function(){});
+  });
 
   go.addEventListener('click', function(){
     if (!file) return;
@@ -69,7 +100,10 @@
       var name = 'compressed.' + res.ext;
       L.save(res.blob, name);
       var pct = Math.round((1 - res.blob.size / before) * 100);
-      L.status(st, 'ok', t('الملف الآن ' + L.bytes(res.blob.size) + ' بدل ' + L.bytes(before) + (pct > 0 ? '، أي أصغر بنسبة ' + pct + '٪' : '، ولم يصغر') + '. المقاس ' + res.width + '×' + res.height + '، والصيغة ' + res.ext.toUpperCase() + ' بترميز ' + res.codec + (res.audio ? '، والصوت ' + res.audio : '، وبلا صوت') + '.',
+      var changedFrom = inExt(), changed = changedFrom && changedFrom !== res.ext;
+      var head = changed ? t('انتبه: الصيغة تغيّرت من ' + changedFrom.toUpperCase() + ' إلى ' + res.ext.toUpperCase() + '. ',
+                             'Note: the format changed from ' + changedFrom.toUpperCase() + ' to ' + res.ext.toUpperCase() + '. ') : '';
+      L.status(st, 'ok', head + t('الملف الآن ' + L.bytes(res.blob.size) + ' بدل ' + L.bytes(before) + (pct > 0 ? '، أي أصغر بنسبة ' + pct + '٪' : '، ولم يصغر') + '. المقاس ' + res.width + '×' + res.height + '، والصيغة ' + res.ext.toUpperCase() + ' بترميز ' + res.codec + (res.audio ? '، والصوت ' + res.audio : '، وبلا صوت') + '.',
         'The file is now ' + L.bytes(res.blob.size) + ' instead of ' + L.bytes(before) + (pct > 0 ? ', ' + pct + '% smaller' : ', no smaller') + '. ' + res.width + '×' + res.height + ', ' + res.ext.toUpperCase() + ' with ' + res.codec + (res.audio ? ', audio ' + res.audio : ', no audio') + '.'));
       out.textContent = '';
       var row = L.el('div', 'dlrow');
