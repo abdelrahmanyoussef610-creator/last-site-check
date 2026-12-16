@@ -231,8 +231,17 @@
     Array.prototype.forEach.call(out.querySelectorAll('[data-copy]'),function(b){b.addEventListener('click',function(){copy(FIXTXT[Number(b.getAttribute('data-copy'))]||'',b)})});
     var dk=document.getElementById('deepboxslot'); if(dk){dk.innerHTML=deepBlock(d.host);
       var cb=document.getElementById('ownchk'), db=document.getElementById('deepbtn');
-      if(cb&&db){cb.addEventListener('change',function(){own=cb.checked;db.disabled=!own})}
-      if(db){db.addEventListener('click',function(){runDeep(d.host)})}
+      var need=document.getElementById('deepneed');
+      /* the button stays live even when the box is unticked: a disabled button
+         answers a click with nothing at all, and "nothing happened" is the
+         worst thing a check can say */
+      function syncNeed(){ if(need) need.hidden = !!own; }
+      if(cb&&db){cb.addEventListener('change',function(){own=cb.checked;syncNeed()})}
+      syncNeed();
+      if(db){db.addEventListener('click',function(){
+        if(!own){syncNeed();if(need){need.textContent=ar()?'قبل الفحص العميق، علّم المربع فوق لتؤكد أنك مالك الموقع أو لديك تصريح بفحصه.':'Before the deep check, tick the box above to confirm you own the site or have permission to check it.';need.hidden=false;try{need.scrollIntoView({block:'nearest'})}catch(e){}}return}
+        if(need)need.hidden=true;
+        runDeep(d.host)})}
       /* a deep check already run for this site is drawn again in the new language,
          not rebuilt empty: the slow part of the page should not die on a toggle */
       if(deepRes&&deepRes.host===d.host)renderDeep(deepRes.x);
@@ -306,12 +315,25 @@
   }
   var DEEP=CFG.deepUrl||'';
   var SEVC={high:'#ff7a68',medium:'#ffc766',low:'#9aa4c8'};
+  /* A link has to look like one before it costs a round trip: "asdfgh" is a
+     typo, not a private site, and saying "public sites only" to it is wrong. */
+  function looksLikeSite(v){
+    var s=String(v||'').trim();
+    if(!s)return false;
+    s=s.replace(/^[a-z][a-z0-9+.\-]*:\/\//i,'');
+    var host=s.split(/[/?#]/)[0].replace(/^[^@]*@/,'');
+    host=host.split(':')[0];
+    if(!host||/[\s]/.test(host))return false;
+    if(host==='localhost')return true;
+    return /^[a-z0-9\u00a1-\uffff]([a-z0-9\u00a1-\uffff-]*[a-z0-9\u00a1-\uffff])?(\.[a-z0-9\u00a1-\uffff]([a-z0-9\u00a1-\uffff-]*[a-z0-9\u00a1-\uffff])?)+$/i.test(host);
+  }
   function deepBlock(host){
     return '<div class="deepbox"><h4>'+esc(ar()?'الفحوصات العميقة':'Deep checks')+'</h4>'+
       '<p class="deep-site" dir="ltr" style="margin:0 0 8px;font-weight:700">'+esc(host||'')+'</p>'+
       '<p>'+esc(ar()?'نبحث عن ملفات مكشوفة مثل .env و.git، ومفاتيح مسربة في الكود، وXSS، وتحويل مفتوح، ومكتبات قديمة. هذه فحوصات نشطة على الموقع، لذلك تعمل فقط بعد تأكيدك أنك مالكه.':'We look for exposed files like .env and .git, keys left in the source, reflected XSS, open redirects and old libraries. These are active checks against the site, so they run only after you confirm you own it.')+'</p>'+
       '<label class="ownchk"><input type="checkbox" id="ownchk"'+(own?' checked':'')+'><span>'+esc(ar()?'أنا مالك هذا الموقع أو لديّ تصريح بفحصه':'I own this site or have permission to check it')+'</span></label>'+
-      '<button class="btn btn-gold btn-sm" type="button" id="deepbtn"'+(own?'':' disabled')+'>'+esc(ar()?'افحص بعمق':'Run deep checks')+'</button>'+
+      '<button class="btn btn-gold btn-sm" type="button" id="deepbtn" aria-describedby="deepneed">'+esc(ar()?'افحص بعمق':'Run deep checks')+'</button>'+
+      '<p class="deep-need" id="deepneed" hidden></p>'+
       '<div id="deepout"></div></div>';
   }
   function fndRow(f){
@@ -371,6 +393,7 @@
   function run(v){
     v=(v||'').trim(); if(!v)return;
     deepRes=null;   /* a fresh scan is a fresh page: the old deep result does not belong under it */
+    if(!looksLikeSite(v)){showErr('bad_url');return}
     if(!SCAN){showErr('network');return}
     btn.disabled=true;
     out.innerHTML='<div class="sc-load">'+esc(ar()?'جارٍ جلب الصفحة وفحصها. قد يستغرق لحظة.':'Fetching the page and checking it. This can take a moment.')+'</div>';

@@ -9,6 +9,7 @@
   var buf = null;
 
   function fail(err){
+    out.textContent = '';
     var m = String(err && err.message || err);
     if (m.indexOf('decode') >= 0 || m === 'decode_failed' || m.indexOf('EncodingError') >= 0){
       L.status(st, 'err', t('تعذّر فك ترميز هذا الملف: قد تكون صيغته غير مدعومة في هذا المتصفح.', 'This file could not be decoded: its format may not be supported in this browser.'));

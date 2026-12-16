@@ -69,6 +69,7 @@
       row.appendChild(again);
       out.appendChild(row);
     }).catch(function(err){
+      out.textContent = '';
       var m = String(err && err.message || '');
       if (m.indexOf('bad:') === 0) {
         var parts = m.split(':'), name = parts.slice(1, -1).join(':'), why = parts[parts.length - 1];

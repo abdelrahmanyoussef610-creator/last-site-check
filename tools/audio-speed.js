@@ -8,6 +8,7 @@
   var buf = null;
 
   function fail(err){
+    out.textContent = '';
     var m = String(err && err.message || err);
     L.status(st, 'err', m.indexOf('decode') >= 0
       ? t('تعذّر فك ترميز هذا الملف: قد تكون صيغته غير مدعومة في هذا المتصفح.', 'This file could not be decoded: its format may not be supported in this browser.')

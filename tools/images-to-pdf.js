@@ -90,6 +90,7 @@
       row.appendChild(again);
       out.textContent = ''; out.appendChild(row);
     }).catch(function(err){
+      out.textContent = '';
       L.status(st, 'err', t('تعذّرت قراءة إحدى الصور أو بناؤها في ملف. تأكد أن الملفات صور صحيحة، ثم حاول مرة أخرى.',
                             'One of the images could not be read or placed. Check that the files are valid images, then try again.'));
     }).then(function(){ go.disabled = list.size() < 1; });

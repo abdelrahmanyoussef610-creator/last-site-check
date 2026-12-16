@@ -19,7 +19,16 @@ function readList(k){ try { var v = JSON.parse(localStorage.getItem(k) || '[]');
 var SAVED = readList(SKEY), copyMode = 'link';
 try { var cm = localStorage.getItem(CKEY); if (cm === 'code' || cm === 'link') copyMode = cm; } catch(e){}
 function isSaved(id){ return SAVED.indexOf(id) > -1; }
-function persistSaved(){ try { localStorage.setItem(SKEY, JSON.stringify(SAVED)); } catch(e){} }
+/* The one place dg-saved is ever written, and it is only ever called from the
+   bookmark on a card. The filter and the search read the list; they never write
+   it. The guard is the belt to that brace: a write that would empty the list is
+   dropped unless the click that asked for it was an actual removal, because a
+   visitor who lost every saved piece has no way to get them back. */
+var removedNow = false;
+function persistSaved(){
+  if (!SAVED.length && !removedNow) return;
+  try { localStorage.setItem(SKEY, JSON.stringify(SAVED)); } catch(e){}
+}
 function num(n){
   var s = String(n);
   return K.lang() === 'en' ? s : s.replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; });
@@ -125,6 +134,9 @@ if (MOUNT_ALL) cards.forEach(function(c){ c.classList.add('is-live'); mount(c); 
     var b = e.target.closest ? e.target.closest('.dg-chip') : null;
     if (!b) return;
     cat = b.getAttribute('data-cat');
+    /* the saved filter shows what is stored on this device, read fresh, so it
+       can never show a list that some other code path emptied by accident */
+    if (cat === '__saved') SAVED = readList(SKEY);
     leaveSolo();
     var all = chips.querySelectorAll('.dg-chip');
     for (var i = 0; i < all.length; i++) all[i].setAttribute('aria-pressed', all[i] === b ? 'true' : 'false');
@@ -260,6 +272,14 @@ function apply(){
   } else {
     emptyEl.innerHTML = K.T('لا تصميم بهذا الاسم. جرّب كلمة أعمّ.', 'No piece by that name. Try a broader word.');
   }
+  /* an empty result with the reason off the top of the screen reads as a page
+     that did nothing, so the message is brought into view when it is out of it */
+  if (shown === 0 && emptyEl.getBoundingClientRect){
+    var er = emptyEl.getBoundingClientRect();
+    if (er.top < 0 || er.bottom > (window.innerHeight || 0)){
+      try { emptyEl.scrollIntoView({block: 'nearest', behavior: 'auto'}); } catch(e){}
+    }
+  }
   savedCount();
   prime();
 }
@@ -280,7 +300,10 @@ document.addEventListener('keydown', function(e){
 grid.addEventListener('click', function(e){
   var sv = e.target.closest ? e.target.closest('.dg-save') : null;
   if (sv){
-    var sc = sv.closest('.dg-card'), sid = sc.getAttribute('data-id'), at = SAVED.indexOf(sid);
+    var sc = sv.closest('.dg-card'), sid = sc ? sc.getAttribute('data-id') : '';
+    if (!sid) return;
+    var at = SAVED.indexOf(sid);
+    removedNow = at > -1;
     if (at > -1) SAVED.splice(at, 1); else SAVED.push(sid);
     persistSaved(); markCard(sc); savedCount();
     if (cat === '__saved'){ reset(); apply(); }
@@ -412,6 +435,7 @@ function localize(){
   for (var m2 = 0; m2 < cb.length; m2++) numEl(cb[m2], +cb[m2].getAttribute('data-n') || 0);
   countEl.textContent = num(shownN) + ' / ' + num(cards.length);
   if (en) countEl.removeAttribute('data-num'); else countEl.setAttribute('data-num', '1');
+  if (window.LSC_MARK_LANG) window.LSC_MARK_LANG(en ? 'en' : 'ar');
 }
 try {
   new MutationObserver(function(){ localize(); })

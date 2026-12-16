@@ -98,6 +98,7 @@
       row.appendChild(again);
       out.textContent = ''; out.appendChild(row);
     }).catch(function(err){
+      out.textContent = '';
       L.status(st, 'err', (err && err.message) ? err.message : t('حدثت مشكلة. حاول مرة أخرى.', 'Something went wrong. Try again.'));
     }).then(function(){ go.disabled = !file; });
   });
