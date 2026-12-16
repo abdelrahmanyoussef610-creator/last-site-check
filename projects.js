@@ -62,7 +62,7 @@
     rate: ['قيّم', 'Rate'],
     star: ['نجمة', 'star'],
     none: ['لسه مفيش تقييم', 'no ratings yet'],
-    one: ['تقييم واحد', 'rating'],
+    one: ['تقييم واحد', '1 rating'],
     many: ['تقييمات', 'ratings'],
     saved: ['اتحفظ تقييمك', 'Your rating is saved'],
     failed: ['مقدرتش أحفظ التقييم', 'Could not save the rating']
@@ -96,7 +96,9 @@
       avgc.textContent = T('none');
     } else {
       avgv.textContent = '★ ' + r.avg.toFixed(1);
-      avgc.textContent = '· ' + r.count + ' ' + (r.count === 1 ? T('one') : T('many'));
+      /* one rating already carries its own number in both languages ("1 rating",
+         "تقييم واحد"), so the count is only put in front of the plural */
+      avgc.textContent = '· ' + (r.count === 1 ? T('one') : (r.count + ' ' + T('many')));
     }
     rate.setAttribute('data-mine', String(mine));
   }
