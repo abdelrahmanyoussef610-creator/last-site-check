@@ -648,4 +648,164 @@ piece({
     stage.appendChild(el);
   }
 });
+
+/* 16 card that tilts ------------------------------------------------------ */
+piece({
+  id: 'tilt-card', cat: 'card', accent: 'violet', form: 'square',
+  ar: 'كارت يميل ثلاثي الأبعاد', en: 'A card that tilts in three dimensions',
+  ar_note: 'الكارت يميل ناحية المؤشر بزاوية صغيرة، ولمعة تتحرك معه. من يطلب تقليل الحركة يراه ثابتًا تمامًا، ولا يفقد شيئًا لأن الميل زينة لا معلومة.',
+  en_note: 'The card leans a few degrees toward the pointer, with a sheen that follows it. Anyone who asked for less motion sees it perfectly still, and loses nothing: the tilt is decoration, not information.',
+  tags: 'tilt 3d card hover pointer depth',
+  keys_ar: 'لا شيء يعتمد على الميل؛ المحتوى يُقرأ كما هو.',
+  keys_en: 'Nothing depends on the tilt; the content reads the same.',
+  build: function(stage){
+    var el = mk('<div class="d-panel tl"><div class="tl-w"><div class="tl-c">' +
+      '<span class="tl-k">' + T('عضوية', 'Membership') + '</span>' +
+      '<b class="tl-n">' + T('سارة أحمد', 'Sara Ahmed') + '</b>' +
+      '<span class="tl-s">' + T('صالح حتى ٢٠٢٧', 'Valid until 2027') + '</span>' +
+    '</div></div></div>');
+    var w = q(el, '.tl-w'), c = q(el, '.tl-c');
+    on(w, 'pointermove', function(e){
+      if (reduce) return;
+      var r = c.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      c.style.transform = 'rotateY(' + ((px - .5) * 22).toFixed(2) + 'deg) rotateX(' + ((.5 - py) * 22).toFixed(2) + 'deg)';
+      c.style.setProperty('--gx', (px * 100).toFixed(1) + '%');
+      c.style.setProperty('--gy', (py * 100).toFixed(1) + '%');
+    });
+    on(w, 'pointerleave', function(){ c.style.transform = ''; });
+    stage.appendChild(el);
+  }
+});
+
+/* 17 password with a strength meter --------------------------------------- */
+piece({
+  id: 'password-strength', cat: 'field', accent: 'vermilion', form: 'frame',
+  ar: 'كلمة سر وقوتها', en: 'A password field with its strength',
+  ar_note: 'حقل كلمة سر بزر يظهرها ويخفيها، وأربع خانات تقول كم هي قوية ولماذا. الزر موضوع بـ padding منطقي، فيقع في آخر الحقل في العربية والإنجليزية معًا.',
+  en_note: 'A password field with a button that shows and hides it, and four marks that say how strong it is and why. The button is placed with logical padding, so it sits at the end of the field in Arabic and English alike.',
+  tags: 'password strength show hide eye rtl meter',
+  keys_ar: 'Tab إلى الزر ثم Enter لإظهار الكلمة أو إخفائها.',
+  keys_en: 'Tab to the button, then Enter, to show or hide it.',
+  build: function(stage){
+    var cols = ['#FF5C7A', '#FFB84D', '#C9E04D', '#3DDC97'];
+    var names = [['ضعيفة جدًا', 'Very weak'], ['ضعيفة', 'Weak'], ['جيدة', 'Good'], ['قوية', 'Strong']];
+    var el = mk('<div class="d-panel pwx">' +
+      '<div class="pw-f">' +
+        '<input class="pw-i" type="password" autocomplete="new-password" placeholder="' + K.TA('كلمة السر', 'Password') + '" aria-label="' + K.TA('كلمة السر', 'Password') + '" aria-describedby="pw-st">' +
+        '<button class="pw-e" type="button" aria-label="' + K.TA('إظهار كلمة السر', 'Show the password') + '" aria-pressed="false">' +
+          '<svg class="pw-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>' +
+        '</button>' +
+      '</div>' +
+      '<div class="pw-bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>' +
+      '<span class="pw-s" id="pw-st" role="status" aria-live="polite"></span>' +
+    '</div>');
+    var i = q(el, '.pw-i'), e = q(el, '.pw-e'), bars = [].slice.call(el.querySelectorAll('.pw-bar i')), st = q(el, '.pw-s');
+    on(e, 'click', function(){
+      var show = i.type === 'password';
+      i.type = show ? 'text' : 'password';
+      e.setAttribute('aria-pressed', show ? 'true' : 'false');
+      e.setAttribute('aria-label', show ? K.TA('إخفاء كلمة السر', 'Hide the password') : K.TA('إظهار كلمة السر', 'Show the password'));
+      i.focus();
+    });
+    on(i, 'input', function(){
+      var v = i.value, s = 0;
+      if (v.length >= 8) s++;
+      if (/[A-Z]/.test(v) && /[a-z]/.test(v)) s++;
+      if (/\d/.test(v)) s++;
+      if (/[^A-Za-z0-9]/.test(v) && v.length >= 10) s++;
+      var lv = v ? Math.max(s, 1) : 0;
+      bars.forEach(function(b, k){
+        b.classList.toggle('on', k < lv);
+        b.style.setProperty('--c', cols[Math.max(lv - 1, 0)]);
+      });
+      el.setAttribute('data-lv', String(lv));
+      if (!v) { say(st, '', ''); return; }
+      say(st, 'القوة: ' + names[lv - 1][0] + '.', 'Strength: ' + names[lv - 1][1] + '.');
+    });
+    stage.appendChild(el);
+  }
+});
+
+/* 18 floating label field ------------------------------------------------- */
+piece({
+  id: 'float-label', cat: 'field', accent: 'blue', form: 'frame',
+  ar: 'حقل بعنوان عائم', en: 'A field with a floating label',
+  ar_note: 'العنوان يجلس داخل الحقل، ويصعد فوقه حين تبدأ الكتابة أو يصل التركيز إليه. العنوان مرتبط بالحقل بـ for، فيُقرأ مرة واحدة لا مرتين.',
+  en_note: 'The label sits inside the field and rises above it once you type or focus. It is tied to the field with for, so it is read once and not twice.',
+  tags: 'input label float focus form',
+  keys_ar: 'Tab يصل إلى الحقل، والكتابة تُبقي العنوان فوق.',
+  keys_en: 'Tab reaches the field; typing keeps the label up.',
+  build: function(stage){
+    var el = mk('<div class="d-panel flx"><div class="fl-f">' +
+      '<input class="fl-i" type="text" id="fl-x" placeholder=" " autocomplete="off">' +
+      '<label class="fl-l" for="fl-x">' + T('اسمك بالكامل', 'Your full name') + '</label>' +
+    '</div><p class="fl-st" role="status" aria-live="polite"></p></div>');
+    var i = q(el, '.fl-i'), st = q(el, '.fl-st');
+    on(i, 'input', function(){
+      el.setAttribute('data-has', i.value ? '1' : '0');
+      say(st, i.value ? 'كتبت ' + i.value.length + ' حرفًا.' : '', i.value ? 'You have typed ' + i.value.length + ' characters.' : '');
+    });
+    stage.appendChild(el);
+  }
+});
+
+/* 19 chips you can pick several of ---------------------------------------- */
+piece({
+  id: 'chips-multi', cat: 'list', accent: 'teal', form: 'square',
+  ar: 'شرائح اختيار متعدد', en: 'Chips you can pick several of',
+  ar_note: 'كل شريحة زر يقول مضغوط أو لا، وتُعلن المجموعة المختارة كلمةً. تعمل بالنقر وبالمسافة، والعلامة داخل الشريحة لا تعتمد على اللون وحده.',
+  en_note: 'Each chip is a button that says whether it is pressed, and the chosen set is announced in words. It works by click and by Space, and the tick inside the chip does not rely on colour alone.',
+  tags: 'chips tags multiselect filter press',
+  keys_ar: 'Tab بين الشرائح، والمسافة تختار وتلغي.',
+  keys_en: 'Tab between the chips; Space picks and unpicks.',
+  build: function(stage){
+    var items = [['تصميم', 'Design'], ['برمجة', 'Code'], ['موسيقى', 'Music'], ['سفر', 'Travel'], ['ألعاب', 'Games'], ['طبخ', 'Cooking']];
+    var el = mk('<div class="d-panel ch"><div class="ch-w" role="group" aria-label="' + K.TA('اهتمامات', 'Interests') + '"></div><p class="ch-st" role="status" aria-live="polite"></p></div>');
+    var box = q(el, '.ch-w'), st = q(el, '.ch-st');
+    function announce(){
+      var picked = [].slice.call(box.querySelectorAll('.ch-b[aria-pressed="true"]')).map(function(b){ return b.getAttribute('data-label'); });
+      say(st, picked.length ? 'المختار: ' + picked.join('، ') + '.' : 'لم تختر شيئًا.', picked.length ? 'Chosen: ' + picked.join(', ') + '.' : 'Nothing chosen yet.');
+    }
+    items.forEach(function(it){
+      var b = mk('<button class="ch-b" type="button" aria-pressed="false" data-label="' + it[1] + '">' +
+        '<svg class="ch-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' +
+        '<span>' + T(it[0], it[1]) + '</span></button>');
+      on(b, 'click', function(){ b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); announce(); });
+      box.appendChild(b);
+    });
+    announce();
+    stage.appendChild(el);
+  }
+});
+
+/* 20 notification bell ---------------------------------------------------- */
+piece({
+  id: 'bell-count', cat: 'overlay', accent: 'amber', form: 'square',
+  ar: 'جرس إشعارات', en: 'A notification bell',
+  ar_note: 'الجرس يحمل عدد الإشعارات، ويتوقف عند ٩+ بدل أن يتمدد، ويهتز عند وصول إشعار. العدد يُعلن في اسم الزر نفسه، والاهتزاز يُلغى لمن يطلب تقليل الحركة.',
+  en_note: 'The bell carries the count, stops at 9+ instead of stretching, and rings when something arrives. The count is part of the button name, and the ring is dropped for anyone who asked for less motion.',
+  tags: 'bell notification badge count alert',
+  keys_ar: 'Enter أو المسافة تضيف إشعارًا.',
+  keys_en: 'Enter or Space adds a notification.',
+  build: function(stage){
+    var el = mk('<div class="d-panel bl"><button class="bl-b" type="button" aria-label="' + K.TA('الإشعارات، لا شيء جديد', 'Notifications, nothing new') + '">' +
+      '<svg class="bl-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9zM10 20a2 2 0 0 0 4 0"/></svg>' +
+      '<b class="bl-c" hidden>0</b></button>' +
+      '<p class="bl-st" role="status" aria-live="polite"></p></div>');
+    var b = q(el, '.bl-b'), c = q(el, '.bl-c'), st = q(el, '.bl-st'), k = 0;
+    on(b, 'click', function(){
+      k++;
+      c.hidden = false;
+      c.textContent = k > 9 ? '9+' : String(k);
+      b.setAttribute('aria-label', K.TA('الإشعارات، ' + k + ' جديد', 'Notifications, ' + k + ' new'));
+      say(st, k === 1 ? 'إشعار واحد.' : 'الإشعارات: ' + k + '.', k === 1 ? 'One notification.' : 'Notifications: ' + k + '.');
+      if (!reduce){
+        el.removeAttribute('data-ring'); void el.offsetWidth; el.setAttribute('data-ring', '1');
+        later(function(){ el.removeAttribute('data-ring'); }, 700);
+      }
+    });
+    stage.appendChild(el);
+  }
+});
 })();
