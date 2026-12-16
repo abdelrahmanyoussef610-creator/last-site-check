@@ -108,6 +108,11 @@ const html = `<!doctype html>
 <meta property="og:title" content="${esc(data.title)}">
 <meta property="og:description" content="${esc(data.description)}">
 <meta property="og:url" content="${esc(data.canonical)}">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="${esc(data.title)}">
+<meta name="twitter:description" content="${esc(data.description)}">
 <link rel="icon" href="${data.prefix || ''}favicon.ico" sizes="any">
 <link rel="icon" href="${data.prefix || ''}favicon.svg" type="image/svg+xml">
 <link rel="icon" href="${data.prefix || ''}icon-192.png" sizes="192x192" type="image/png">

@@ -3,7 +3,7 @@
 'use strict';
 var bag = null, loops = [], raf = 0, reduced = false;
 try { reduced = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(e){}
-function T(ar, en){ return '<span class="t-ar">' + ar + '</span><span class="t-en">' + en + '</span>'; }
+function T(ar, en){ return '<span class="t-ar" lang="ar">' + ar + '</span><span class="t-en" lang="en">' + en + '</span>'; }
 function mk(html){ var t = document.createElement('template'); t.innerHTML = String(html).trim(); return t.content.firstElementChild; }
 function q(r, s){ return r.querySelector(s); }
 function qa(r, s){ return Array.prototype.slice.call(r.querySelectorAll(s)); }
