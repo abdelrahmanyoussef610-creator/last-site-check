@@ -383,7 +383,7 @@ function copyText(txt){
   return Promise.resolve();
 }
 function doCopy(card, id){
-  var txt = copyMode === 'code' ? buildExport(card, id) : location.origin + location.pathname + '#p=' + id;
+  var txt = copyMode === 'code' ? buildExport(card, id) : location.origin + piecePath(id);
   var label = card.querySelector('.dg-copy');
   copyText(txt).then(function(){
     card.setAttribute('data-copied', '1');
@@ -393,6 +393,12 @@ function doCopy(card, id){
 }
 
 /* ---- one piece on its own, from a hash --------------------------------- */
+/* Every piece now has a real page at /designs/<id>. The old links used a hash,
+   which no server ever saw: this sends them to the page instead, so a link
+   shared months ago still lands on the piece it named. */
+function piecePath(id){
+  return location.pathname.replace(/\/+$/, '') + '/' + id;
+}
 function leaveSolo(){
   grid.classList.remove('is-solo');
   for (var i = 0; i < cards.length; i++) cards[i].classList.remove('is-target');
@@ -400,17 +406,11 @@ function leaveSolo(){
 function focusHash(){
   var m = /#p=([\w-]+)/.exec(location.hash || '');
   if (!m) { leaveSolo(); return false; }
-  var card = document.querySelector('.dg-card[data-id="' + m[1] + '"]');
-  if (!card) return false;
+  if (byId[m[1]]){
+    try { location.replace(piecePath(m[1])); return true; } catch(e){}
+  }
   leaveSolo();
-  grid.classList.add('is-solo');
-  card.classList.add('is-target');
-  card.hidden = false;
-  if (card.getAttribute('data-mounted') !== '1') mount(card);
-  var go = function(){ try { card.scrollIntoView({block: 'center', behavior: 'auto'}); } catch(e){ card.scrollIntoView(); } };
-  go();
-  setTimeout(go, 90);
-  return true;
+  return false;
 }
 window.addEventListener('hashchange', function(){ focusHash(); });
 
