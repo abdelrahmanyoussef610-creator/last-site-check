@@ -97,14 +97,18 @@
     L.status(st, 'busy', t('جارٍ الضغط…', 'Compressing…'));
     var before = file.size;
     M.video(file, opts).then(function(res){
-      var name = 'compressed.' + res.ext;
+      /* MediaBunny reports the extension with a leading dot (".webm"), so it is
+         normalised once here: without this the file lands as "compressed..webm"
+         and every result would look like a format change, even MP4 to MP4. */
+      var outExt = String(res.ext || '').replace(/^\./, '').toLowerCase();
+      var name = 'compressed.' + outExt;
       L.save(res.blob, name);
       var pct = Math.round((1 - res.blob.size / before) * 100);
-      var changedFrom = inExt(), changed = changedFrom && changedFrom !== res.ext;
-      var head = changed ? t('انتبه: الصيغة تغيّرت من ' + changedFrom.toUpperCase() + ' إلى ' + res.ext.toUpperCase() + '. ',
-                             'Note: the format changed from ' + changedFrom.toUpperCase() + ' to ' + res.ext.toUpperCase() + '. ') : '';
-      L.status(st, 'ok', head + t('الملف الآن ' + L.bytes(res.blob.size) + ' بدل ' + L.bytes(before) + (pct > 0 ? '، أي أصغر بنسبة ' + pct + '٪' : '، ولم يصغر') + '. المقاس ' + res.width + '×' + res.height + '، والصيغة ' + res.ext.toUpperCase() + ' بترميز ' + res.codec + (res.audio ? '، والصوت ' + res.audio : '، وبلا صوت') + '.',
-        'The file is now ' + L.bytes(res.blob.size) + ' instead of ' + L.bytes(before) + (pct > 0 ? ', ' + pct + '% smaller' : ', no smaller') + '. ' + res.width + '×' + res.height + ', ' + res.ext.toUpperCase() + ' with ' + res.codec + (res.audio ? ', audio ' + res.audio : ', no audio') + '.'));
+      var changedFrom = inExt(), changed = changedFrom && changedFrom !== outExt;
+      var head = changed ? t('انتبه: الصيغة تغيّرت من ' + changedFrom.toUpperCase() + ' إلى ' + outExt.toUpperCase() + '. ',
+                             'Note: the format changed from ' + changedFrom.toUpperCase() + ' to ' + outExt.toUpperCase() + '. ') : '';
+      L.status(st, 'ok', head + t('الملف الآن ' + L.bytes(res.blob.size) + ' بدل ' + L.bytes(before) + (pct > 0 ? '، أي أصغر بنسبة ' + pct + '٪' : '، ولم يصغر') + '. المقاس ' + res.width + '×' + res.height + '، والصيغة ' + outExt.toUpperCase() + ' بترميز ' + res.codec + (res.audio ? '، والصوت ' + res.audio : '، وبلا صوت') + '.',
+        'The file is now ' + L.bytes(res.blob.size) + ' instead of ' + L.bytes(before) + (pct > 0 ? ', ' + pct + '% smaller' : ', no smaller') + '. ' + res.width + '×' + res.height + ', ' + outExt.toUpperCase() + ' with ' + res.codec + (res.audio ? ', audio ' + res.audio : ', no audio') + '.'));
       out.textContent = '';
       var row = L.el('div', 'dlrow');
       var btn = L.el('button', 'btn btn-ghost btn-sm', t('تنزيل الملف مرة أخرى', 'Download the file again'));
