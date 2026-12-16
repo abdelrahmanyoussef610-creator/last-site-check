@@ -235,12 +235,15 @@
       /* the button stays live even when the box is unticked: a disabled button
          answers a click with nothing at all, and "nothing happened" is the
          worst thing a check can say */
-      function syncNeed(){ if(need) need.hidden = !!own; }
-      if(cb&&db){cb.addEventListener('change',function(){own=cb.checked;syncNeed()})}
-      syncNeed();
+      function clearNeed(){ if(need){need.textContent='';need.hidden=true;} }
+      clearNeed();
+      if(cb&&db){cb.addEventListener('change',function(){own=cb.checked;clearNeed()})}
       if(db){db.addEventListener('click',function(){
-        if(!own){syncNeed();if(need){need.textContent=ar()?'قبل الفحص العميق، علّم المربع فوق لتؤكد أنك مالك الموقع أو لديك تصريح بفحصه.':'Before the deep check, tick the box above to confirm you own the site or have permission to check it.';need.hidden=false;try{need.scrollIntoView({block:'nearest'})}catch(e){}}return}
-        if(need)need.hidden=true;
+        if(!own){
+          if(need){need.textContent=ar()?'قبل الفحص العميق، علّم المربع فوق لتؤكد أنك مالك الموقع أو لديك تصريح بفحصه.':'Before the deep check, tick the box above to confirm you own the site or have permission to check it.';need.hidden=false;try{need.scrollIntoView({block:'nearest'})}catch(e){}}
+          return;
+        }
+        clearNeed();
         runDeep(d.host)})}
       /* a deep check already run for this site is drawn again in the new language,
          not rebuilt empty: the slow part of the page should not die on a toggle */
