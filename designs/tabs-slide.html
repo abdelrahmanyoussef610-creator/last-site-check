@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-ar="تبويبات بخلفية منزلقة - Last Site Check" data-en="Tabs with a sliding background - Last Site Check">تبويبات بخلفية منزلقة - Last Site Check</title>
+<meta name="description" data-ar="خلفية واحدة تنزلق بين التبويبات. كل تبويب مرتبط بلوحته: aria-controls على التبويب، وaria-labelledby على اللوحة، والأسهم تنقل بين التبويبات كما يتوقع قارئ الشاشة." data-en="One background slides between the tabs. Each tab is tied to its panel: aria-controls on the tab, aria-labelledby on the panel, and the arrow keys move between tabs the way a screen reader expects." content="خلفية واحدة تنزلق بين التبويبات. كل تبويب مرتبط بلوحته: aria-controls على التبويب، وaria-labelledby على اللوحة، والأسهم تنقل بين التبويبات كما يتوقع قارئ الشاشة.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://last-site-check.pages.dev/abdelrahmanyoussef610/designs/tabs-slide">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Last Site Check">
+<meta property="og:title" content="تبويبات بخلفية منزلقة - Last Site Check">
+<meta name="twitter:title" content="تبويبات بخلفية منزلقة - Last Site Check">
+<meta property="og:description" content="خلفية واحدة تنزلق بين التبويبات. كل تبويب مرتبط بلوحته: aria-controls على التبويب، وaria-labelledby على اللوحة، والأسهم تنقل بين التبويبات كما يتوقع قارئ الشاشة.">
+<meta name="twitter:description" content="خلفية واحدة تنزلق بين التبويبات. كل تبويب مرتبط بلوحته: aria-controls على التبويب، وaria-labelledby على اللوحة، والأسهم تنقل بين التبويبات كما يتوقع قارئ الشاشة.">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://last-site-check.pages.dev/abdelrahmanyoussef610/designs/tabs-slide">
+<meta property="og:image" content="https://last-site-check.pages.dev/abdelrahmanyoussef610/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://last-site-check.pages.dev/abdelrahmanyoussef610/og.png">
+<meta name="theme-color" content="#080C1A">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/designs.css">
+<link rel="stylesheet" href="/dg/pieces.css">
+<link rel="stylesheet" href="/dg/piece-shared.css">
+<style>.tb{display:grid;gap:12px}
+.tb-tl{position:relative;display:inline-flex;gap:4px;padding:4px;border:1px solid var(--sf-line);border-radius:999px;background:var(--sf-well)}
+.tb-ind{position:absolute;inset-block:4px;inset-inline-start:4px;width:0;border-radius:999px;background:var(--sf-bg);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.tb-t{position:relative;z-index:1;border:0;background:none;padding:7px 14px;border-radius:999px;font:700 12.5px/1 var(--font);color:var(--sf-dim);cursor:pointer;white-space:nowrap}
+.tb-t[aria-selected="true"]{color:var(--sf-txt)}
+.tb-t:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.tb-p p{margin:0;font-size:13px;color:var(--sf-body)}
+.tb-st{margin:0;font-size:12.5px;color:var(--sf-dim);min-height:1.2em}
+@media (prefers-reduced-motion:reduce){.tb-ind{transition:none!important}}
+.pc-wrap{max-width:760px;margin:0 auto;padding:32px 20px 56px}
+.pc-h{font-size:clamp(26px,5vw,36px);line-height:1.25;margin:0 0 6px;font-weight:800}
+.pc-cat{font-size:13px;font-weight:700;letter-spacing:.4px;color:var(--dim,#6E6557);text-transform:uppercase}
+.pc-note{color:var(--body,#3B352C);font-size:16px;margin:10px 0 0}
+.pc-stage{margin:24px 0 8px}
+.pc-back{display:inline-block;margin-top:22px;font-weight:700}
+</style>
+<script src='/lang.js'></script>
+<script src='/theme.js'></script>
+</head>
+<body data-page="designs">
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="/abdelrahmanyoussef610/"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x=".5" y=".5" width="33" height="33" rx="9" fill="#1B2240" stroke="rgba(255,255,255,.14)"/><circle cx="14.8" cy="14.8" r="7.2" fill="none" stroke="#FFD54A" stroke-width="2.6"/><path d="M11.7 14.9l2.3 2.4 4.2-4.8" fill="none" stroke="#FFD54A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.3 20.3 26.3 26.3" stroke="#FFD54A" stroke-width="3.2" stroke-linecap="round"/></svg><span>Last Site Check</span></a>
+    <nav class="nav" aria-label="menu"><a class="nav-a" href="/abdelrahmanyoussef610/"><span class="t-ar" lang="ar">الأدوات</span><span class="t-en" lang="en">Tools</span></a><a class="nav-a" href="/abdelrahmanyoussef610/check"><span class="t-ar" lang="ar">الفحص</span><span class="t-en" lang="en">Check</span></a><a class="nav-a" href="/abdelrahmanyoussef610/stats"><span class="t-ar" lang="ar">الإحصائيات</span><span class="t-en" lang="en">Stats</span></a><a class="nav-a on" href="/abdelrahmanyoussef610/designs"><span class="t-ar" lang="ar">تصاميم</span><span class="t-en" lang="en">Designs</span></a><a class="nav-a" href="/abdelrahmanyoussef610/projects"><span class="t-ar" lang="ar">المشاريع</span><span class="t-en" lang="en">Projects</span></a><a class="nav-a" href="/abdelrahmanyoussef610/about"><span class="t-ar" lang="ar">عن الموقع</span><span class="t-en" lang="en">About</span></a></nav>
+    <button class="langbtn" id="langbtn" type="button" aria-label="language">EN</button><button class="themebtn" id="themebtn" type="button" aria-pressed="false" aria-label="theme"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg><span class="t-ar" lang="ar">ليلي</span><span class="t-en" lang="en">Dark</span></button>
+  </div>
+</header>
+<main class="pc-wrap">
+  <p class="pc-cat"><span class="t-ar" lang="ar">تنقّل</span><span class="t-en" lang="en">Navigation</span></p>
+  <h1 class="pc-h"><span class="t-ar" lang="ar">تبويبات بخلفية منزلقة</span><span class="t-en" lang="en">Tabs with a sliding background</span></h1>
+  <p class="pc-note"><span class="t-ar" lang="ar">خلفية واحدة تنزلق بين التبويبات. كل تبويب مرتبط بلوحته: aria-controls على التبويب، وaria-labelledby على اللوحة، والأسهم تنقل بين التبويبات كما يتوقع قارئ الشاشة.</span><span class="t-en" lang="en">One background slides between the tabs. Each tab is tied to its panel: aria-controls on the tab, aria-labelledby on the panel, and the arrow keys move between tabs the way a screen reader expects.</span></p>
+  <div class="pc-stage">
+    <article class="dg-card" data-id="tabs-slide" data-cat="nav" data-s="chalk" data-a="violet" data-f="frame">
+      <div class="dg-stage dg-on" id="stage"><div class="d-panel tb"><div class="tb-tl" role="tablist" aria-label="حالة الطلبات"><span class="tb-ind" aria-hidden="true" style="width: 0px; transform: translateX(0px); transition: transform 0.22s, width 0.22s;"></span><button class="tb-t" type="button" role="tab" id="tb-t-all" aria-controls="tb-p-all" aria-selected="true" tabindex="0"><span class="t-ar" lang="ar">الكل</span><span class="t-en" lang="en">All</span></button><button class="tb-t" type="button" role="tab" id="tb-t-active" aria-controls="tb-p-active" aria-selected="false" tabindex="-1"><span class="t-ar" lang="ar">نشط</span><span class="t-en" lang="en">Active</span></button><button class="tb-t" type="button" role="tab" id="tb-t-archived" aria-controls="tb-p-archived" aria-selected="false" tabindex="-1"><span class="t-ar" lang="ar">مؤرشف</span><span class="t-en" lang="en">Archived</span></button></div><div class="tb-p" role="tabpanel" id="tb-p-all" aria-labelledby="tb-t-all"><p><span class="t-ar" lang="ar">كل الطلبات، الأحدث أولًا.</span><span class="t-en" lang="en">Every order, newest first.</span></p></div><div class="tb-p" role="tabpanel" id="tb-p-active" aria-labelledby="tb-t-active" hidden=""><p><span class="t-ar" lang="ar">الطلبات التي لم تُسلّم بعد.</span><span class="t-en" lang="en">The orders that have not been delivered yet.</span></p></div><div class="tb-p" role="tabpanel" id="tb-p-archived" aria-labelledby="tb-t-archived" hidden=""><p><span class="t-ar" lang="ar">طلبات مكتملة أو ملغاة.</span><span class="t-en" lang="en">Orders that are finished or cancelled.</span></p></div><p class="tb-st" role="status" aria-live="polite" data-ar="المحدد: الكل." data-en="Selected: All.">المحدد: الكل.</p></div></div>
+    </article>
+  </div>
+  <a class="pc-back" href="/abdelrahmanyoussef610/designs"><span class="t-ar" lang="ar">كل التصاميم</span><span class="t-en" lang="en">All the designs</span></a>
+</main>
+<footer class="ftr">
+  <div class="wrap ftr-in">
+    <div class="ftr-brand"><span>Last Site Check</span></div>
+    <div class="ftr-links">
+      <a href="/abdelrahmanyoussef610/checks"><span class="t-ar" lang="ar">ما الذي نفحصه</span><span class="t-en" lang="en">What we check</span></a>
+      <a href="/abdelrahmanyoussef610/designs"><span class="t-ar" lang="ar">تصاميم</span><span class="t-en" lang="en">Designs</span></a>
+      <a href="/abdelrahmanyoussef610/about"><span class="t-ar" lang="ar">عن الموقع</span><span class="t-en" lang="en">About</span></a>
+      <a href="/abdelrahmanyoussef610/privacy"><span class="t-ar" lang="ar">الخصوصية</span><span class="t-en" lang="en">Privacy</span></a>
+    </div>
+    <p class="ftr-cc">© <span id="yr">2026</span> Last Site Check</p>
+  </div>
+</footer>
+<script src="/config.js"></script>
+<script src="/site.js" defer></script>
+<script src="/dg/kit.js"></script>
+<script src="/dg/pieces.js"></script>
+<script src="/dg/b29.js"></script>
+<script>
+/* The markup above is already the piece. This runs its own build again so the
+   interactions work, and does nothing at all if that fails. */
+(function(){
+  try {
+    var stage = document.getElementById('stage');
+    var p = (window.DG_PIECES || []).filter(function(x){ return x.id === "tabs-slide"; })[0];
+    if (!p || !stage) return;
+    var html = stage.innerHTML;
+    try { stage.innerHTML = ''; p.build(stage); } catch (e) { stage.innerHTML = html; }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
