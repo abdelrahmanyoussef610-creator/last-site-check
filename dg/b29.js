@@ -251,4 +251,177 @@ piece({
     stage.appendChild(el);
   }
 });
+
+/* 06 slider with a floating value ----------------------------------------- */
+piece({
+  id: 'slider-value', cat: 'range', accent: 'violet', form: 'frame',
+  ar: 'سلايدر بقيمة عائمة', en: 'A slider with a floating value',
+  ar_note: 'القيمة تطفو فوق المقبض وتتحرك معه، ويُعلنها قارئ الشاشة عند كل تغيير. المسار من اليسار لليمين لأن الأرقام تُقرأ هكذا، والنص يبقى بلغة الصفحة.',
+  en_note: 'The value floats above the thumb and travels with it, and a screen reader hears it on every change. The track runs left to right because numbers read that way, while the text stays in the page language.',
+  tags: 'slider range value output floating',
+  keys_ar: 'الأسهم تغيّر القيمة، وHome وEnd إلى الطرفين.',
+  keys_en: 'Arrows change the value; Home and End jump to either end.',
+  build: function(stage){
+    var el = mk('<div class="d-panel sv">' +
+      '<div class="sv-w" dir="ltr"><output class="sv-o" aria-hidden="true">50</output>' +
+      '<input class="sv-i" type="range" min="0" max="100" value="50" aria-label="' + K.TA('القيمة', 'Value') + '"></div>' +
+      '<p class="sv-st" role="status" aria-live="polite"></p>' +
+    '</div>');
+    var w = q(el, '.sv-w'), i = q(el, '.sv-i'), o = q(el, '.sv-o'), st = q(el, '.sv-st');
+    function update(){
+      var v = +i.value, p = (v - i.min) / (i.max - i.min) * 100;
+      i.style.setProperty('--v', p + '%');
+      o.style.insetInlineStart = 'calc(' + p + '% + ' + (12 - p * 0.24) + 'px)';
+      o.textContent = v;
+      say(st, 'القيمة ' + v + '.', 'Value ' + v + '.');
+    }
+    on(i, 'input', update);
+    update();
+    stage.appendChild(el);
+  }
+});
+
+/* 07 one-time code -------------------------------------------------------- */
+piece({
+  id: 'otp-input', cat: 'field', accent: 'blue', form: 'frame',
+  ar: 'رمز تحقق من ست خانات', en: 'A six-box one-time code',
+  ar_note: 'ست خانات تنتقل تلقائيًا، وتقبل اللصق كاملًا، وBackspace يرجع للخانة السابقة، والأسهم تتنقل. كل خانة معلّمة برقمها لقارئ الشاشة، والرمز يُعلن عند اكتماله.',
+  en_note: 'Six boxes that move on their own, take a whole pasted code, step back on Backspace and move with the arrows. Each box is labelled with its number for a screen reader, and the code is announced once it is complete.',
+  tags: 'otp code verification input paste keyboard',
+  keys_ar: 'اكتب أو الصق الرمز، وBackspace يرجع، والأسهم تتنقل.',
+  keys_en: 'Type or paste the code; Backspace steps back and the arrows move.',
+  build: function(stage){
+    var el = mk('<div class="d-panel ot"><div class="ot-box" dir="ltr"></div><p class="ot-st" role="status" aria-live="polite"></p></div>');
+    var box = q(el, '.ot-box'), st = q(el, '.ot-st'), ins = [];
+    for (var k = 0; k < 6; k++){
+      var e = mk('<input class="ot-i" type="text" inputmode="numeric" maxlength="1" autocomplete="' + (k ? 'off' : 'one-time-code') + '" aria-label="' + K.TA('الخانة ' + (k + 1) + ' من ٦', 'Box ' + (k + 1) + ' of 6') + '">');
+      box.appendChild(e); ins.push(e);
+    }
+    function check(){
+      var v = ins.map(function(x){ return x.value; }).join('');
+      var ok = v.length === 6;
+      el.setAttribute('data-ok', ok ? '1' : '0');
+      say(st, ok ? 'الرمز ' + v + ' جاهز.' : 'اكتب أو الصق ستة أرقام.', ok ? 'The code ' + v + ' is ready.' : 'Type or paste six digits.');
+    }
+    ins.forEach(function(inp, idx){
+      on(inp, 'input', function(){
+        inp.value = inp.value.replace(/\D/g, '').slice(0, 1);
+        if (inp.value && ins[idx + 1]) ins[idx + 1].focus();
+        check();
+      });
+      on(inp, 'keydown', function(ev){
+        if (ev.key === 'Backspace' && !inp.value && ins[idx - 1]){ ins[idx - 1].focus(); ins[idx - 1].value = ''; check(); }
+        if (ev.key === 'ArrowLeft' && ins[idx - 1]) ins[idx - 1].focus();
+        if (ev.key === 'ArrowRight' && ins[idx + 1]) ins[idx + 1].focus();
+      });
+      on(inp, 'focus', function(){ inp.select(); });
+      on(inp, 'paste', function(ev){
+        ev.preventDefault();
+        var d = (ev.clipboardData.getData('text') || '').replace(/\D/g, '').slice(0, 6);
+        d.split('').forEach(function(c, j){ ins[j].value = c; });
+        (ins[Math.min(d.length, 5)]).focus(); check();
+      });
+    });
+    check();
+    stage.appendChild(el);
+  }
+});
+
+/* 08 accordion ------------------------------------------------------------ */
+piece({
+  id: 'accordion-smooth', cat: 'list', accent: 'teal', form: 'frame',
+  ar: 'أكورديون سلس', en: 'A smooth accordion',
+  ar_note: 'كل عنوان زر يقول مفتوح أو مغلق، وكل لوحة مرتبطة بزرها بـ aria-controls، والفتح والغلق بحركة قصيرة تُلغى لمن يطلب تقليل الحركة.',
+  en_note: 'Each heading is a button that says whether it is open, and each panel is tied to its button with aria-controls. The open and close animation is short, and it is dropped for anyone who asked for less motion.',
+  tags: 'accordion disclosure expand collapse list',
+  keys_ar: 'Enter أو المسافة تفتح وتغلق.',
+  keys_en: 'Enter or Space opens and closes.',
+  build: function(stage){
+    var data = [
+      ['ما هو الاشتراك؟', 'What is the subscription?', 'اشتراك شهري يمكن إلغاؤه في أي وقت.', 'A monthly plan you can cancel at any time.'],
+      ['هل بياناتي آمنة؟', 'Is my data safe?', 'كل شيء يعمل داخل متصفحك ولا يُرفع.', 'Everything runs inside your browser and nothing is uploaded.'],
+      ['كيف أتواصل معكم؟', 'How do I reach you?', 'من صفحة عن الموقع.', 'From the About page.']
+    ];
+    var el = mk('<div class="d-panel ac"></div>');
+    data.forEach(function(d, i){
+      var it = mk('<div class="ac-it">' +
+        '<button class="ac-hd" type="button" aria-expanded="' + (i === 0 ? 'true' : 'false') + '" aria-controls="ac-b' + i + '">' +
+          '<span>' + T(d[0], d[1]) + '</span>' +
+          '<svg class="ac-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>' +
+        '</button>' +
+        '<div class="ac-bd" id="ac-b' + i + '" role="region"><div><p>' + T(d[2], d[3]) + '</p></div></div>' +
+      '</div>');
+      el.appendChild(it);
+      on(q(it, '.ac-hd'), 'click', function(){
+        var open = this.getAttribute('aria-expanded') === 'true';
+        this.setAttribute('aria-expanded', open ? 'false' : 'true');
+      });
+    });
+    stage.appendChild(el);
+  }
+});
+
+/* 09 toast with undo ------------------------------------------------------ */
+piece({
+  id: 'toast-undo', cat: 'overlay', accent: 'amber', form: 'frame',
+  ar: 'توست مع تراجع', en: 'A toast with undo',
+  ar_note: 'حذف يعطيك أربع ثوانٍ للتراجع، وشريط أسفل التوست يقول كم بقي. التراجع يلغي المؤقت ويقول إنه تم. من يطلب تقليل الحركة يرى التوست بدون حركة دخول.',
+  en_note: 'A delete that gives you four seconds to take it back, with a bar under the toast showing what is left. Undo cancels the timer and says so. Anyone who asked for less motion gets the toast without the entrance animation.',
+  tags: 'toast undo delete snackbar timer',
+  keys_ar: 'Tab إلى زر التراجع ثم Enter.',
+  keys_en: 'Tab to the undo button, then Enter.',
+  build: function(stage){
+    var el = mk('<div class="d-panel to">' +
+      '<button class="to-del" type="button">' + T('احذف الرسالة', 'Delete the message') + '</button>' +
+      '<div class="to-t" role="status" aria-live="polite" hidden><span class="to-m"></span><button class="to-u" type="button">' + T('تراجع', 'Undo') + '</button><i class="to-bar" aria-hidden="true"></i></div>' +
+    '</div>');
+    var del = q(el, '.to-del'), t = q(el, '.to-t'), msg = q(el, '.to-m'), undo = q(el, '.to-u'), bar = q(el, '.to-bar');
+    var id = 0;
+    function hide(){ t.hidden = true; }
+    on(del, 'click', function(){
+      clearTimeout(id);
+      t.hidden = false; el.setAttribute('data-on', '1');
+      say(msg, 'تم حذف الرسالة.', 'The message was deleted.');
+      if (!reduce){ bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; }
+      id = later(hide, 4000);
+    });
+    on(undo, 'click', function(){
+      clearTimeout(id);
+      say(msg, 'تم التراجع.', 'Undone.');
+      bar.style.animation = 'none';
+      id = later(hide, 1200);
+    });
+    stage.appendChild(el);
+  }
+});
+
+/* 10 skeleton while loading ----------------------------------------------- */
+piece({
+  id: 'skeleton-load', cat: 'data', accent: 'graphite', form: 'frame',
+  ar: 'سكيليتون أثناء التحميل', en: 'A skeleton while it loads',
+  ar_note: 'هيكل رمادي يقول إن شيئًا قادم بدل صفحة فارغة، ثم يحل مكانه المحتوى. الحركة اللامعة تُلغى لمن يطلب تقليل الحركة ويبقى الهيكل ثابتًا.',
+  en_note: 'A grey shape that says something is coming instead of an empty page, then the real content replaces it. The shimmer is dropped for anyone who asked for less motion, and the skeleton simply sits still.',
+  tags: 'skeleton loading placeholder shimmer',
+  keys_ar: 'زر إعادة التحميل يعيد الحالة.',
+  keys_en: 'The reload button starts it again.',
+  build: function(stage){
+    var el = mk('<div class="d-panel sk" data-load="1">' +
+      '<div class="sk-row sk-fake"><div class="sk-av sk-sh"></div><div class="sk-lines"><div class="sk-ln sk-sh"></div><div class="sk-ln sk-sh" style="width:60%"></div></div></div>' +
+      '<div class="sk-row sk-real"><div class="sk-av sk-me"></div><div><b class="sk-name"></b><div class="sk-role"></div></div></div>' +
+      '<button class="sk-b" type="button">' + T('أعد التحميل', 'Load it again') + '</button>' +
+    '</div>');
+    var b = q(el, '.sk-b'), name = q(el, '.sk-name'), role = q(el, '.sk-role');
+    say(name, 'سارة أحمد', 'Sara Ahmed');
+    say(role, 'مهندسة واجهات', 'Interface engineer');
+    var t = 0;
+    function load(){
+      clearTimeout(t);
+      el.removeAttribute('data-loaded');
+      t = later(function(){ el.setAttribute('data-loaded', '1'); }, 1800);
+    }
+    on(b, 'click', load);
+    load();
+    stage.appendChild(el);
+  }
+});
 })();
