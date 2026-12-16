@@ -21,25 +21,22 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 
 const theme = data.theme || {};
 const css = `
-:root{color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:${theme.bg};color:${theme.txt};font-family:"Cairo","Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.8;font-size:16px}
-.wrap{max-width:760px;margin:0 auto;padding:48px 20px 72px}
-header.top{border-bottom:1px solid ${theme.line};padding-bottom:22px;margin-bottom:8px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;color:${theme.gold};text-decoration:none}
-h1{font-size:clamp(26px,5vw,36px);line-height:1.25;margin:18px 0 10px;font-weight:800}
-.lead{margin:0;color:${theme.dim};font-size:16px}
+/* the page wears the site's own colours, so the header and footer it now carries
+   are the same room as the words under them, in either theme */
+body{margin:0;background:var(--bg,${theme.bg});color:var(--txt,${theme.txt});font-family:"Cairo","Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.8;font-size:16px}
+main.wrap{max-width:760px;margin:0 auto;padding:40px 20px 64px}
+header.top{border-bottom:1px solid var(--line,${theme.line});padding-bottom:22px;margin-bottom:8px}
+h1{font-size:clamp(26px,5vw,36px);line-height:1.25;margin:0 0 10px;font-weight:800}
+.lead{margin:0;color:var(--dim,${theme.dim});font-size:16px}
 ol.list{list-style:none;margin:28px 0 0;padding:0}
-li.entry{padding:22px 0;border-bottom:1px solid ${theme.line}}
+li.entry{padding:22px 0;border-bottom:1px solid var(--line,${theme.line})}
 li.entry:last-child{border-bottom:0}
-time{display:inline-block;font-weight:700;color:${theme.gold};font-size:14px;letter-spacing:.3px}
+time{display:inline-block;font-weight:700;color:var(--gold,${theme.gold});font-size:14px;letter-spacing:.3px}
 .ar{margin:8px 0 4px;font-size:17px;font-weight:600}
-.en{margin:0;color:${theme.dim};font-size:15px}
-footer{margin-top:36px;padding-top:18px;border-top:1px solid ${theme.line};font-size:14px;color:${theme.dim}}
-footer a{color:${theme.dim}}
-p.dates{margin:8px 0 0;color:${theme.dim};font-size:14px}
-main.wrap{padding-top:36px}
-@media (max-width:520px){.wrap{padding:32px 16px 56px}}
+.en{margin:0;color:var(--dim,${theme.dim});font-size:15px}
+p.dates{margin:8px 0 0;color:var(--dim,${theme.dim});font-size:14px}
+@media (max-width:520px){main.wrap{padding:28px 16px 52px}}
 `;
 
 const entries = (data.entries || []).slice().sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
