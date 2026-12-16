@@ -424,4 +424,228 @@ piece({
     stage.appendChild(el);
   }
 });
+
+/* 11 heart with a burst --------------------------------------------------- */
+piece({
+  id: 'heart-burst', cat: 'toggle', accent: 'vermilion', form: 'square',
+  ar: 'قلب بانفجار', en: 'A heart that bursts',
+  ar_note: 'زر إعجاب يقول مضغوط أو لا بـ aria-pressed، وحين يُضغط تخرج منه أشعة قصيرة. من يطلب تقليل الحركة يحصل على القلب وحده بلا أشعة.',
+  en_note: 'A like button that says whether it is pressed with aria-pressed, and a short burst of rays when it is. Anyone who asked for less motion gets the heart alone, with no burst.',
+  tags: 'like heart favourite burst toggle press',
+  keys_ar: 'Enter أو المسافة تضغط وتُلغيه.',
+  keys_en: 'Enter or Space presses and releases it.',
+  build: function(stage){
+    var el = mk('<div class="d-panel hb"><button class="hb-b" type="button" aria-pressed="false" aria-label="' + K.TA('إعجاب', 'Like') + '">' +
+      '<svg class="hb-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.5 5c2 0 3.7 1.1 5.5 3 1.8-1.9 3.5-3 5.5-3C21 5 23 8.6 21.6 11.8 19.5 16.4 12 21 12 21z"/></svg>' +
+      '<span class="hb-r" aria-hidden="true"></span></button>' +
+      '<p class="hb-st" role="status" aria-live="polite"></p></div>');
+    var b = q(el, '.hb-b'), rays = q(el, '.hb-r'), st = q(el, '.hb-st');
+    for (var i = 0; i < 8; i++){
+      var x = document.createElement('b');
+      x.style.setProperty('--r', (i * 45) + 'deg');
+      rays.appendChild(x);
+    }
+    function state(){
+      var on = b.getAttribute('aria-pressed') === 'true';
+      say(st, on ? 'أُعجب به.' : 'أُلغي الإعجاب.', on ? 'Liked.' : 'Like removed.');
+      b.setAttribute('aria-label', on ? K.TA('إلغاء الإعجاب', 'Remove the like') : K.TA('إعجاب', 'Like'));
+    }
+    on(b, 'click', function(){
+      var on = b.getAttribute('aria-pressed') !== 'true';
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (on && !reduce){
+        el.removeAttribute('data-burst'); void el.offsetWidth; el.setAttribute('data-burst', '1');
+        later(function(){ el.removeAttribute('data-burst'); }, 650);
+      }
+      state();
+    });
+    stage.appendChild(el);
+  }
+});
+
+/* 12 star rating ---------------------------------------------------------- */
+piece({
+  id: 'star-rating', cat: 'range', accent: 'amber', form: 'square',
+  ar: 'تقييم بالنجوم', en: 'A star rating',
+  ar_note: 'خمس نجوم كمجموعة أزرار اختيار: كل نجمة تقول أي واحدة هي، والأسهم تنقل الاختيار، والمرور بالفأرة يعاين بلا أن يختار. التقييم يُعلن بكلمة ورقم.',
+  en_note: 'Five stars as a radio group: each star says which one it is, the arrow keys move the choice, and hovering only previews. The rating is announced as a word and a number.',
+  tags: 'stars rating radio review score',
+  keys_ar: 'الأسهم تختار، وHome وEnd إلى الأولى والخامسة.',
+  keys_en: 'Arrows choose; Home and End go to the first and the fifth.',
+  build: function(stage){
+    var words = [['ضعيف', 'Poor'], ['مقبول', 'Fair'], ['جيد', 'Good'], ['ممتاز', 'Very good'], ['رائع', 'Excellent']];
+    var el = mk('<div class="d-panel sr"><div class="sr-g" role="radiogroup" aria-label="' + K.TA('التقييم', 'Rating') + '"></div><p class="sr-st" role="status" aria-live="polite"></p></div>');
+    var box = q(el, '.sr-g'), st = q(el, '.sr-st'), bs = [], value = 0;
+    for (var i = 1; i <= 5; i++){
+      (function(n){
+        var b = mk('<button class="sr-b" type="button" role="radio" aria-checked="false" tabindex="' + (n === 1 ? '0' : '-1') + '" aria-label="' + K.TA(n + ' من ٥', n + ' of 5') + '">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></button>');
+        on(b, 'mouseenter', function(){ paint(n); });
+        on(b, 'focus', function(){ paint(n); });
+        on(b, 'click', function(){ choose(n); });
+        on(b, 'keydown', function(e){
+          var next = -1;
+          if (e.key === 'ArrowRight' || e.key === 'ArrowUp') next = n % 5 + 1;
+          else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') next = (n + 3) % 5 + 1;
+          else if (e.key === 'Home') next = 1;
+          else if (e.key === 'End') next = 5;
+          if (next > 0){ e.preventDefault(); choose(next); bs[next - 1].focus(); }
+        });
+        box.appendChild(b); bs.push(b);
+      })(i);
+    }
+    function paint(k){ bs.forEach(function(x, j){ x.classList.toggle('on', j < k); }); }
+    function choose(n){
+      value = n;
+      bs.forEach(function(x, j){
+        x.setAttribute('aria-checked', j + 1 === n ? 'true' : 'false');
+        x.setAttribute('tabindex', j + 1 === n ? '0' : '-1');
+      });
+      paint(n);
+      say(st, 'تقييمك: ' + words[n - 1][0] + ' (' + n + ' من ٥).', 'Your rating: ' + words[n - 1][1] + ' (' + n + ' of 5).');
+    }
+    on(box, 'mouseleave', function(){ paint(value); });
+    on(box, 'focusout', function(){ paint(value); });
+    stage.appendChild(el);
+  }
+});
+
+/* 13 plus and minus ------------------------------------------------------- */
+piece({
+  id: 'counter-stepper', cat: 'field', accent: 'teal', form: 'square',
+  ar: 'عدّاد بالزيادة والنقص', en: 'A plus and minus counter',
+  ar_note: 'العدد بين زرين، والحد الأدنى صفر والأقصى عشرون، والأزرار تتعطّل عند الطرفين بدل أن تصمت. الرقم يُعلن عند كل تغيير، ويمكن الكتابة داخل الصندوق.',
+  en_note: 'The number sits between two buttons, from zero to twenty, and a button goes disabled at its end instead of doing nothing quietly. The number is announced on every change, and you can type into it too.',
+  tags: 'counter stepper quantity number plus minus',
+  keys_ar: 'Enter أو المسافة على الزر، أو اكتب الرقم مباشرة.',
+  keys_en: 'Enter or Space on a button, or type the number in.',
+  build: function(stage){
+    var el = mk('<div class="d-panel cs"><div class="cs-w">' +
+      '<button class="cs-b cs-m" type="button" aria-label="' + K.TA('أنقص', 'Decrease') + '">−</button>' +
+      '<span class="cs-n" contenteditable="true" role="spinbutton" aria-valuemin="0" aria-valuemax="20" aria-valuenow="1" aria-live="polite">1</span>' +
+      '<button class="cs-b cs-p" type="button" aria-label="' + K.TA('أزد', 'Increase') + '">+</button>' +
+    '</div><p class="cs-st" role="status" aria-live="polite"></p></div>');
+    var minus = q(el, '.cs-m'), plus = q(el, '.cs-p'), num = q(el, '.cs-n'), st = q(el, '.cs-st');
+    var v = 1, MIN = 0, MAX = 20;
+    function draw(announce){
+      num.textContent = v;
+      num.setAttribute('aria-valuenow', v);
+      minus.disabled = v <= MIN;
+      plus.disabled = v >= MAX;
+      if (announce) say(st, 'العدد ' + v + '.', 'The number is ' + v + '.');
+    }
+    function set(n){
+      n = Math.max(MIN, Math.min(MAX, n));
+      if (n === v) return;
+      v = n; draw(true);
+    }
+    on(plus, 'click', function(){ set(v + 1); });
+    on(minus, 'click', function(){ set(v - 1); });
+    on(num, 'blur', function(){
+      var n = parseInt(String(num.textContent).replace(/[^\d-]/g, ''), 10);
+      num.textContent = v;
+      if (!isNaN(n)) set(n);
+    });
+    on(num, 'keydown', function(e){
+      if (e.key === 'Enter'){ e.preventDefault(); num.blur(); }
+      if (e.key === 'ArrowUp'){ e.preventDefault(); set(v + 1); }
+      if (e.key === 'ArrowDown'){ e.preventDefault(); set(v - 1); }
+    });
+    draw(false);
+    stage.appendChild(el);
+  }
+});
+
+/* 14 ripple on press ------------------------------------------------------ */
+piece({
+  id: 'ripple-press', cat: 'btn', accent: 'blue', form: 'square',
+  ar: 'تموّج عند الضغط', en: 'A ripple on press',
+  ar_note: 'دائرة تخرج من موضع الإصبع نفسه وتتلاشى، وتُنظَّف بعدها. من يطلب تقليل الحركة لا يرى التموّج، والزر يعمل عاديًا.',
+  en_note: 'A circle starts where the finger landed and fades out, then it is removed. Anyone who asked for less motion sees no ripple at all, and the button still works.',
+  tags: 'ripple material press button touch',
+  keys_ar: 'Enter أو المسافة تضغط.',
+  keys_en: 'Enter or Space presses it.',
+  build: function(stage){
+    var el = mk('<div class="d-panel rp"><button class="rp-b" type="button">' + T('اضغط هنا', 'Press here') + '</button></div>');
+    var b = q(el, '.rp-b');
+    on(b, 'pointerdown', function(e){
+      if (reduce) return;
+      var r = b.getBoundingClientRect();
+      var size = Math.max(r.width, r.height) * 2;
+      var i = document.createElement('i');
+      i.className = 'rp-i';
+      i.style.width = i.style.height = size + 'px';
+      i.style.left = (e.clientX - r.left - size / 2) + 'px';
+      i.style.top = (e.clientY - r.top - size / 2) + 'px';
+      b.appendChild(i);
+      later(function(){ i.remove(); }, 650);
+    });
+    stage.appendChild(el);
+  }
+});
+
+/* 15 swipe to confirm ----------------------------------------------------- */
+piece({
+  id: 'swipe-confirm', cat: 'motion', accent: 'teal', form: 'frame',
+  ar: 'اسحب للتأكيد', en: 'Swipe to confirm',
+  ar_note: 'مقبض يُسحب إلى الطرف الآخر فيتمّ الدفع، وإن تركته قبل التسعين بالمئة يرجع. لوحة المفاتيح تكفي: Enter أو المسافة تؤكد بلا سحب.',
+  en_note: 'A thumb you drag to the far end to pay; let go before ninety percent and it slides back. The keyboard is enough too: Enter or Space confirms without dragging.',
+  tags: 'swipe slide confirm pay gesture drag',
+  keys_ar: 'Enter أو المسافة تؤكد.',
+  keys_en: 'Enter or Space confirms.',
+  build: function(stage){
+    var el = mk('<div class="d-panel sw"><div class="sw-w">' +
+      '<div class="sw-f" aria-hidden="true"></div>' +
+      '<span class="sw-t">' + T('اسحب لإتمام الدفع', 'Swipe to pay') + '</span>' +
+      '<button class="sw-h" type="button" aria-label="' + K.TA('اسحب أو اضغط Enter للتأكيد', 'Swipe, or press Enter, to confirm') + '">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>' +
+      '</div><p class="sw-st" role="status" aria-live="polite"></p></div>');
+    var w = q(el, '.sw-w'), th = q(el, '.sw-h'), fill = q(el, '.sw-f'), tx = q(el, '.sw-t'), st = q(el, '.sw-st');
+    var dragging = false, startX = 0, max = 0, x = 0;
+    function set(v){
+      x = Math.max(0, Math.min(max, v));
+      th.style.transform = 'translateX(' + x + 'px)';
+      fill.style.width = (x + 46) + 'px';
+    }
+    function done(){
+      el.setAttribute('data-done', '1');
+      say(tx, 'تم الدفع.', 'Paid.');
+      say(st, 'تم الدفع.', 'Paid.');
+      set(max);
+      later(function(){
+        el.removeAttribute('data-done');
+        th.style.transition = fill.style.transition = reduce ? '' : 'transform .3s, width .3s';
+        say(tx, 'اسحب لإتمام الدفع', 'Swipe to pay');
+        say(st, '', '');
+        set(0);
+        later(function(){ th.style.transition = fill.style.transition = ''; }, 350);
+      }, 1800);
+    }
+    on(th, 'pointerdown', function(e){
+      if (el.getAttribute('data-done')) return;
+      dragging = true; max = w.clientWidth - 52; startX = e.clientX - x;
+      try { th.setPointerCapture(e.pointerId); } catch(err){}
+    });
+    on(th, 'pointermove', function(e){ if (dragging) set(e.clientX - startX); });
+    function up(){
+      if (!dragging) return;
+      dragging = false;
+      if (x > max * 0.9) done();
+      else {
+        th.style.transition = fill.style.transition = reduce ? '' : 'transform .3s, width .3s';
+        set(0);
+        later(function(){ th.style.transition = fill.style.transition = ''; }, 350);
+      }
+    }
+    on(th, 'pointerup', up);
+    on(th, 'pointercancel', up);
+    on(th, 'keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        if (!el.getAttribute('data-done')){ max = w.clientWidth - 52; done(); }
+      }
+    });
+    stage.appendChild(el);
+  }
+});
 })();
