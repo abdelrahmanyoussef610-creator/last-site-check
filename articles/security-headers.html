@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://last-site-check.pages.dev/abdelrahmanyoussef610/articles/security-headers">
+<meta name="author" content="Abdelrahman Youssef">
+<meta name="creator" content="Abdelrahman Youssef">
+<meta name="publisher" content="Abdelrahman Youssef">
+<link rel="author" href="https://last-site-check.pages.dev/abdelrahmanyoussef610/about.html">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-ar="الهيدرز الأمنية الستة - Last Site Check" data-en="The six security headers - Last Site Check">الهيدرز الأمنية الستة - Last Site Check</title>
+<meta name="description" data-ar="ما تفعله كل واحدة من الهيدرز الأمنية الستة الأساسية، وكيف تكتبها، ولماذا لا تستطيع إضافتها على بعض الاستضافات المجانية." data-en="What each of the six core security headers does, how to write it, and why some free hosts will not let you add them." content="ما تفعله كل واحدة من الهيدرز الأمنية الستة الأساسية، وكيف تكتبها، ولماذا لا تستطيع إضافتها على بعض الاستضافات المجانية.">
+<meta name="theme-color" content="#080C1A">
+<meta property="og:site_name" content="Last Site Check">
+<meta property="og:title" content="الهيدرز الأمنية الستة - Last Site Check">
+<meta property="og:description" content="ما تفعله كل واحدة من الهيدرز الأمنية الستة الأساسية، وكيف تكتبها، ولماذا لا تستطيع إضافتها على بعض الاستضافات المجانية.">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://last-site-check.pages.dev/abdelrahmanyoussef610/articles/security-headers">
+<meta property="og:image" content="https://last-site-check.pages.dev/abdelrahmanyoussef610/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Last Site Check">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="الهيدرز الأمنية الستة - Last Site Check">
+<meta name="twitter:description" content="ما تفعله كل واحدة من الهيدرز الأمنية الستة الأساسية، وكيف تكتبها، ولماذا لا تستطيع إضافتها على بعض الاستضافات المجانية.">
+<meta name="twitter:image" content="https://last-site-check.pages.dev/abdelrahmanyoussef610/og.png">
+<meta name="twitter:image:alt" content="Last Site Check">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
+<link rel="apple-touch-icon" sizes="1024x1024" href="/icon-1024.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<script src='/lang.js'></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "الهيدرز الأمنية الستة التي تفرق فعلًا",
+  "description": "ما تفعله كل واحدة من الهيدرز الأمنية الستة الأساسية، وكيف تكتبها، ولماذا لا تستطيع إضافتها على بعض الاستضافات المجانية.",
+  "inLanguage": [
+    "ar",
+    "en"
+  ],
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "mainEntityOfPage": "https://last-site-check.pages.dev/abdelrahmanyoussef610/articles/security-headers",
+  "author": {
+    "@type": "Person",
+    "name": "Abdelrahman Youssef"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Last Site Check"
+  }
+}
+</script>
+</head>
+<body data-page="guides">
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="../"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x=".5" y=".5" width="33" height="33" rx="9" fill="#1B2240" stroke="rgba(255,255,255,.14)"/><circle cx="14.8" cy="14.8" r="7.2" fill="none" stroke="#FFD54A" stroke-width="2.6"/><path d="M11.7 14.9l2.3 2.4 4.2-4.8" fill="none" stroke="#FFD54A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.3 20.3 26.3 26.3" stroke="#FFD54A" stroke-width="3.2" stroke-linecap="round"/></svg><span>Last Site Check</span></a>
+    <nav class="nav" aria-label="menu"><a class="nav-a" href="../"><span class="t-ar" lang="ar">الأدوات</span><span class="t-en" lang="en">Tools</span></a><a class="nav-a" href="../check"><span class="t-ar" lang="ar">الفحص</span><span class="t-en" lang="en">Check</span></a><a class="nav-a" href="../stats"><span class="t-ar" lang="ar">الإحصائيات</span><span class="t-en" lang="en">Stats</span></a><a class="nav-a" href="../designs"><span class="t-ar" lang="ar">تصاميم</span><span class="t-en" lang="en">Designs</span></a><a class="nav-a" href="../projects"><span class="t-ar" lang="ar">المشاريع</span><span class="t-en" lang="en">Projects</span></a><a class="nav-a" href="../about"><span class="t-ar" lang="ar">عن الموقع</span><span class="t-en" lang="en">About</span></a></nav>
+    <button class="langbtn" id="langbtn" type="button" aria-label="language">EN</button>
+  </div>
+</header>
+<main class="wrap sec prose">
+  <p class="page-sub"><span class="t-ar" lang="ar"><a href="../articles">مقالات</a> · ٢٢ ديسمبر ٢٠٢٦</span><span class="t-en" lang="en"><a href="../articles">Articles</a> · 22 December 2026</span></p>
+  <h1 class="page-h"><span class="t-ar" lang="ar">الهيدرز الأمنية الستة التي تفرق فعلًا</span><span class="t-en" lang="en">The six security headers that actually matter</span></h1>
+  <p class="lead"><span class="t-ar" lang="ar">هيدرز الحماية أسطر صغيرة ترسلها الاستضافة مع كل صفحة، وتقول للمتصفح ما يجب ألا يفعله. لا تصلح ثغرة في كودك، لكنها تغلق أنواعًا كاملة من الهجمات بلا كود ولا مكتبة: إطار يزرع صفحتك داخل صفحته، أو سكربت يُحقن، أو ملف يُفسّر على أنه شيء آخر. هذه ستة هيدرز تغطي معظم ما يهم، مع مثال جاهز لكل واحد.</span><span class="t-en" lang="en">Security headers are small lines the host sends with every page, telling the browser what it must not do. They do not fix a bug in your code, but they close whole classes of attack with no code and no library: a frame that plants your page inside another, a script that gets injected, a file interpreted as something it is not. These six cover most of what matters, with a ready example for each.</span></p>
+  <p class="note"><span class="t-ar" lang="ar">قراءة في نحو ٧ دقائق</span><span class="t-en" lang="en">About a 7 minute read</span></p>
+  <h2><span class="t-ar" lang="ar">١. Content-Security-Policy: أهمها وأصعبها</span><span class="t-en" lang="en">1. Content-Security-Policy: the most important, the hardest</span></h2>
+<div class="t-ar" lang="ar"><p>CSP تقول للمتصفح من أين يُسمح بتحميل السكربتات والأنماط والصور. إن نجح مهاجم في حقن وسم سكربت في صفحتك، فالمتصفح يرفض تشغيله لأنه من مصدر غير مسموح. هذا أخطر ما تحميه الهيدرز وأكثره أثرًا.</p><p>مثال محافظ لموقع ثابت لا يستخدم سكربتات خارجية: <code>Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'</code></p><p>ملاحظة صريحة: <code>'unsafe-inline'</code> في الأنماط تُضعف الحماية قليلًا. وإن كنت تستخدم خطوط Google أو تحليلات خارجية، يجب إضافتها إلى القائمة، وإلا توقّفت. ابدأ بسياسة صارمة، ووسّعها فقط حين ينكسر شيء فعلًا.</p></div>
+<div class="t-en" lang="en"><p>CSP tells the browser where scripts, styles and images may be loaded from. If an attacker manages to inject a script tag into your page, the browser refuses to run it because its source is not allowed. This is the most valuable of the headers and the one with the most impact.</p><p>A conservative example for a static site that loads nothing external: <code>Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'</code></p><p>Stated plainly: <code>'unsafe-inline'</code> in styles weakens it a little. If you use Google Fonts or outside analytics, they must be listed or they stop working. Start strict and widen only when something actually breaks.</p></div>
+<h2><span class="t-ar" lang="ar">٢. Strict-Transport-Security: HTTPS ليس اختياريًا</span><span class="t-en" lang="en">2. Strict-Transport-Security: HTTPS stops being optional</span></h2>
+<div class="t-ar" lang="ar"><p>HSTS يقول للمتصفح: هذا الموقع لا يُفتح إلا بـ HTTPS، لمدة كذا. لكن الحماية تبدأ من الزيارة التالية لا من الزيارة الأولى: المتصفح لا يعمل بالهيدر إلا بعد أن يستقبله عبر HTTPS مرة واحدة. أما أول زيارة على HTTP فتبقى قابلة للاعتراض، ولا بد لها من تحويل على السيرفر من HTTP إلى HTTPS، أو من أن يكون النطاق مدرجًا في قائمة preload التي تأتي مدمجة داخل المتصفحات. والهيدر نفسه لا يُرسل على HTTP أصلًا، ولو أُرسل تجاهله المتصفح.</p><p><code>Strict-Transport-Security: max-age=31536000; includeSubDomains</code></p><p>ابدأ بمدة قصيرة (ساعة) وتأكد أن HTTPS يعمل على كل النطاقات الفرعية قبل أن ترفعها إلى سنة. و<code>includeSubDomains</code> يعني ما تقوله: كل نطاق فرعي يجب أن يدعم HTTPS، وإلا صار غير قابل للوصول.</p></div>
+<div class="t-en" lang="en"><p>HSTS tells the browser that this site is HTTPS only, for a given time. The protection starts with the next visit, not the first: a browser only obeys the header once it has received it over HTTPS. A first visit over plain HTTP can still be intercepted, which is why a server-side redirect from HTTP to HTTPS is needed, or the domain being on the preload list that ships inside browsers. The header itself is not sent over HTTP at all, and a browser ignores it if it is.</p><p><code>Strict-Transport-Security: max-age=31536000; includeSubDomains</code></p><p>Start with a short window (an hour) and confirm HTTPS works on every subdomain before raising it to a year. And <code>includeSubDomains</code> means what it says: every subdomain must support HTTPS or it becomes unreachable.</p></div>
+<h2><span class="t-ar" lang="ar">٣. X-Content-Type-Options: لا تخمّن النوع</span><span class="t-en" lang="en">3. X-Content-Type-Options: do not guess the type</span></h2>
+<div class="t-ar" lang="ar"><p>بعض المتصفحات القديمة كانت تخمّن نوع الملف من محتواه، فقد يُرفع ملف نصي يُفسَّر كصفحة HTML ويُنفَّذ. هذا الهيدر يمنع التخمين: النوع هو ما يقوله السيرفر فقط.</p><p><code>X-Content-Type-Options: nosniff</code></p><p>سطر واحد، بلا آثار جانبية، ويُضاف دائمًا. وهو أيضًا أحد الشروط التي تشترطها أدوات تقييم المواقع لتقييم جيد.</p></div>
+<div class="t-en" lang="en"><p>Some older browsers guessed a file's type from its content, so an uploaded text file could be interpreted as an HTML page and executed. This header stops the guessing: the type is what the server says it is.</p><p><code>X-Content-Type-Options: nosniff</code></p><p>One line, no side effects, always added. It is also one of the conditions site-quality tools check for a good score.</p></div>
+<h2><span class="t-ar" lang="ar">٤. منع التأطير: X-Frame-Options أو frame-ancestors</span><span class="t-en" lang="en">4. Blocking framing: X-Frame-Options or frame-ancestors</span></h2>
+<div class="t-ar" lang="ar"><p>إن سمحت لصفحتك أن تُعرض داخل إطار في موقع آخر، يستطيع أحدهم أن يضع صفحتك فوق صفحته ويخدع الزائر ليكتب كلمة مروره في مكان لا يتوقعه. هذا هو clickjacking.</p><p><code>X-Frame-Options: DENY</code> أو <code>SAMEORIGIN</code></p><p>وفي CSP الحديث: <code>frame-ancestors 'none'</code>. إن استخدمت الاثنين، فـ CSP هو الذي يطبّقه المتصفح الحديث، والقديم يقرأ X-Frame-Options.</p></div>
+<div class="t-en" lang="en"><p>If your page may be shown inside a frame on another site, someone can put your page over theirs and trick a visitor into typing a password where they do not expect to. That is clickjacking.</p><p><code>X-Frame-Options: DENY</code> or <code>SAMEORIGIN</code></p><p>In modern CSP: <code>frame-ancestors 'none'</code>. If you set both, a current browser applies the CSP rule and an old one reads X-Frame-Options.</p></div>
+<h2><span class="t-ar" lang="ar">٥. Referrer-Policy: لا تسرّب عنوانك</span><span class="t-en" lang="en">5. Referrer-Policy: stop leaking your addresses</span></h2>
+<div class="t-ar" lang="ar"><p>افتراضيًا يرسل المتصفح عنوان الصفحة التي جاء منها الزائر إلى الموقع التالي. معنى ذلك أن رابطًا داخليًا فيه معرّف أو رمز قد يظهر في سجل موقع آخر.</p><p><code>Referrer-Policy: strict-origin-when-cross-origin</code></p><p>هذه القيمة ترسل العنوان الكامل داخل موقعك، والأصل فقط (النطاق) عند الانتقال لموقع آخر. وهي القيمة الافتراضية في المتصفحات الحديثة، لكن كتابتها صريحة تضمن السلوك في القديمة أيضًا.</p></div>
+<div class="t-en" lang="en"><p>By default the browser sends the address of the page a visitor came from to the next site. That means an internal link containing an id or a token can end up in another site's logs.</p><p><code>Referrer-Policy: strict-origin-when-cross-origin</code></p><p>This value sends the full address inside your own site and only the origin, meaning the domain, when going elsewhere. It is the default in current browsers, but writing it explicitly keeps the behaviour in older ones too.</p></div>
+<h2><span class="t-ar" lang="ar">٦. Permissions-Policy: أغلق ما لا تستخدمه</span><span class="t-en" lang="en">6. Permissions-Policy: turn off what you do not use</span></h2>
+<div class="t-ar" lang="ar"><p>المتصفح يتيح للموقع طلب الكاميرا والميكروفون والموقع الجغرافي. إن كان موقعك لا يحتاجها، فأغلقها صريحًا حتى لا يستطيع كود مُحقن أن يطلبها.</p><p><code>Permissions-Policy: camera=(), microphone=(), geolocation=()</code></p><p>وإن كنت تستخدم واحدة منها فعلًا، افتحها لها وحدها. القاعدة العامة: أغلق كل شيء، وافتح عند الحاجة.</p></div>
+<div class="t-en" lang="en"><p>A browser lets a site request the camera, the microphone and the location. If your site does not need them, close them explicitly so that injected code cannot ask for them either.</p><p><code>Permissions-Policy: camera=(), microphone=(), geolocation=()</code></p><p>If you do use one, open that one alone. The general rule: close everything, open on need.</p></div>
+<h2><span class="t-ar" lang="ar">لماذا لا تظهر على كل استضافة</span><span class="t-en" lang="en">Why they are missing on some hosts</span></h2>
+<div class="t-ar" lang="ar"><p>الهيدرز ترسلها الاستضافة، لا ملف HTML. على Netlify أو Cloudflare Pages تكتبها في ملف <code>_headers</code>. على Apache في <code>.htaccess</code>، وعلى Nginx في الإعداد. أما GitHub Pages فلا تسمح بإضافة هيدرز مخصّصة إطلاقًا، ولذلك يبقى موقعك بلا حماية هيدرز مهما كان كوده نظيفًا.</p><p>في صفحة الفحص على هذا الموقع، الهيدرز وحدها 28 نقطة من 100. ولهذا قد يأخذ موقع جيد العمل على استضافة مجانية درجة C أو D: النقص في الاستضافة لا في عملك. التفاصيل الكاملة في <a href='../checks'>ما الذي نفحصه</a>.</p></div>
+<div class="t-en" lang="en"><p>Headers come from the host, not from the HTML file. On Netlify or Cloudflare Pages you write them in a <code>_headers</code> file; on Apache in <code>.htaccess</code>, and on Nginx in its configuration. GitHub Pages does not allow custom headers at all, so a site there stays without them however clean its code is.</p><p>On this site's check page, headers alone are 28 of the 100 points. That is why a well-built site on a free host can land on a C or a D: the gap is in the hosting, not in your work. The full breakdown is on <a href='../checks'>what we check</a>.</p></div>
+  <h2><span class="t-ar" lang="ar">أدوات تساعدك في هذا</span><span class="t-en" lang="en">Tools that help with this</span></h2>
+  <ul><li><a href="../check"><span class="t-ar" lang="ar">افحص هيدرز موقعك</span><span class="t-en" lang="en">Check your site's headers</span></a></li><li><a href="../guides/code-check"><span class="t-ar" lang="ar">دليل فاحص الكود</span><span class="t-en" lang="en">The code checker guide</span></a></li><li><a href="../articles/page-speed"><span class="t-ar" lang="ar">سرعة الصفحة</span><span class="t-en" lang="en">Page speed</span></a></li></ul>
+  <p class="dlrow"><a class="btn btn-ghost" href="../articles"><span class="t-ar" lang="ar">كل المقالات</span><span class="t-en" lang="en">All articles</span></a><a class="btn btn-ghost" href="../guides"><span class="t-ar" lang="ar">كل الأدلة</span><span class="t-en" lang="en">All guides</span></a></p>
+</main>
+<footer class="ftr">
+  <div class="wrap ftr-in">
+    <div class="ftr-brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x=".5" y=".5" width="33" height="33" rx="9" fill="#1B2240" stroke="rgba(255,255,255,.14)"/><circle cx="14.8" cy="14.8" r="7.4" fill="none" stroke="#FFD54A" stroke-width="2.6"/><path d="M14.8 9.6l4.6 1.8v4.1c0 2.8-2.1 4.8-4.6 5.8-2.5-1-4.6-3-4.6-5.8v-4.1z" fill="#FFD54A"/><path d="M12.5 14.6l1.8 1.9 3.1-3.5" fill="none" stroke="#12172B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.8 20.8 26.4 26.4" stroke="#FFD54A" stroke-width="3" stroke-linecap="round"/></svg><span>Last Site Check</span></div>
+    <div class="ftr-links"><a href="/guides"><span class="t-ar" lang="ar">الأدلة</span><span class="t-en" lang="en">Guides</span></a><a href="/articles"><span class="t-ar" lang="ar">مقالات</span><span class="t-en" lang="en">Articles</span></a>
+      <a href="../checks"><span class="t-ar" lang="ar">ما الذي نفحصه</span><span class="t-en" lang="en">What we check</span></a><a href="../stats"><span class="t-ar" lang="ar">إحصاءات</span><span class="t-en" lang="en">Stats</span></a><a href="../about"><span class="t-ar" lang="ar">عن الموقع</span><span class="t-en" lang="en">About</span></a><a href="../privacy"><span class="t-ar" lang="ar">الخصوصية</span><span class="t-en" lang="en">Privacy</span></a><a href="../terms"><span class="t-ar" lang="ar">الشروط</span><span class="t-en" lang="en">Terms</span></a><a href="https://impostersquad.pages.dev/" target="_blank" rel="noopener"><span class="t-ar" lang="ar">إمبوستر سكواد</span><span class="t-en" lang="en">Imposter Squad</span></a>
+    </div>
+    <p class="ftr-cc">© <span id="yr">2026</span> Last Site Check</p>
+    <p class="ftr-credit"><span class="t-ar" lang="ar">المحرّكات: <a href="https://lame.sourceforge.net" target="_blank" rel="noopener">LAME</a> و<a href="https://github.com/Vanilagy/mediabunny" target="_blank" rel="noopener">MediaBunny</a>، والتراخيص في <a href="/vendor/LICENSES.md">LICENSES.md</a>.</span><span class="t-en" lang="en">Engines: <a href="https://lame.sourceforge.net" target="_blank" rel="noopener">LAME</a> and <a href="https://github.com/Vanilagy/mediabunny" target="_blank" rel="noopener">MediaBunny</a>, licences in <a href="/vendor/LICENSES.md">LICENSES.md</a>.</span></p>
+  </div>
+</footer>
+<script src="/site.js" defer></script>
+</body>
+</html>

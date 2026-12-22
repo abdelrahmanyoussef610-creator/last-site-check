@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://last-site-check.pages.dev/abdelrahmanyoussef610/guides/diff">
+<meta name="author" content="Abdelrahman Youssef">
+<meta name="creator" content="Abdelrahman Youssef">
+<meta name="publisher" content="Abdelrahman Youssef">
+<link rel="author" href="https://last-site-check.pages.dev/abdelrahmanyoussef610/about.html">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-ar="مقارنة النصوص: دليل الأداة - Last Site Check" data-en="Text diff: the tool guide - Last Site Check">مقارنة النصوص: دليل الأداة - Last Site Check</title>
+<meta name="description" data-ar="كيف تقارن نصين أو ملفي كود وتعرف ما أُضيف وما حُذف، ومتى تتجاهل المسافات وحالة الأحرف، وحدود المقارنة بالسطر." data-en="How to compare two texts or code files and see what was added and removed, when to ignore whitespace and case, and the limits of a line comparison." content="كيف تقارن نصين أو ملفي كود وتعرف ما أُضيف وما حُذف، ومتى تتجاهل المسافات وحالة الأحرف، وحدود المقارنة بالسطر.">
+<meta name="theme-color" content="#080C1A">
+<meta property="og:site_name" content="Last Site Check">
+<meta property="og:title" content="مقارنة النصوص: دليل الأداة - Last Site Check">
+<meta property="og:description" content="كيف تقارن نصين أو ملفي كود وتعرف ما أُضيف وما حُذف، ومتى تتجاهل المسافات وحالة الأحرف، وحدود المقارنة بالسطر.">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://last-site-check.pages.dev/abdelrahmanyoussef610/guides/diff">
+<meta property="og:image" content="https://last-site-check.pages.dev/abdelrahmanyoussef610/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Last Site Check">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="مقارنة النصوص: دليل الأداة - Last Site Check">
+<meta name="twitter:description" content="كيف تقارن نصين أو ملفي كود وتعرف ما أُضيف وما حُذف، ومتى تتجاهل المسافات وحالة الأحرف، وحدود المقارنة بالسطر.">
+<meta name="twitter:image" content="https://last-site-check.pages.dev/abdelrahmanyoussef610/og.png">
+<meta name="twitter:image:alt" content="Last Site Check">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
+<link rel="apple-touch-icon" sizes="1024x1024" href="/icon-1024.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<script src='/lang.js'></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": [
+    "ar",
+    "en"
+  ],
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "هل يعمل مع الكود؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "نعم، وهو من أكثر استخداماته. لكنه لا يفهم الكود: سطر تعليق متغيّر يظهر فرقًا كاملًا ولو لم يتغيّر المنطق."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "لماذا كل الأسطر مختلفة؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "غالبًا لأن أحد النصين يستخدم نهايات أسطر مختلفة أو مسافات بادئة بعلامة جدولة. جرّب «تجاهل المسافات» أولًا."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل تُحفظ النصوص؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "لا. المقارنة تجري في الصفحة، ولا يُحفظ أي من النصين بعد إغلاقها."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل يمكن مقارنة أكثر من نصين؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "لا، نصان في المرة. للمقارنة بين ثلاث نسخ، قارن الأولى بالثانية ثم الثانية بالثالثة."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body data-page="guides">
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="../"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x=".5" y=".5" width="33" height="33" rx="9" fill="#1B2240" stroke="rgba(255,255,255,.14)"/><circle cx="14.8" cy="14.8" r="7.2" fill="none" stroke="#FFD54A" stroke-width="2.6"/><path d="M11.7 14.9l2.3 2.4 4.2-4.8" fill="none" stroke="#FFD54A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.3 20.3 26.3 26.3" stroke="#FFD54A" stroke-width="3.2" stroke-linecap="round"/></svg><span>Last Site Check</span></a>
+    <nav class="nav" aria-label="menu"><a class="nav-a" href="../"><span class="t-ar" lang="ar">الأدوات</span><span class="t-en" lang="en">Tools</span></a><a class="nav-a" href="../check"><span class="t-ar" lang="ar">الفحص</span><span class="t-en" lang="en">Check</span></a><a class="nav-a" href="../stats"><span class="t-ar" lang="ar">الإحصائيات</span><span class="t-en" lang="en">Stats</span></a><a class="nav-a" href="../designs"><span class="t-ar" lang="ar">تصاميم</span><span class="t-en" lang="en">Designs</span></a><a class="nav-a" href="../projects"><span class="t-ar" lang="ar">المشاريع</span><span class="t-en" lang="en">Projects</span></a><a class="nav-a" href="../about"><span class="t-ar" lang="ar">عن الموقع</span><span class="t-en" lang="en">About</span></a></nav>
+    <button class="langbtn" id="langbtn" type="button" aria-label="language">EN</button>
+  </div>
+</header>
+<main class="wrap sec prose">
+  <p class="page-sub"><span class="t-ar" lang="ar"><a href="../guides">الأدلة</a> · <a href="../tools/diff">مقارنة النصوص</a></span><span class="t-en" lang="en"><a href="../guides">Guides</a> · <a href="../tools/diff">Text diff</a></span></p>
+  <h1 class="page-h"><span class="t-ar" lang="ar">مقارنة نصين سطرًا بسطر</span><span class="t-en" lang="en">Comparing two texts line by line</span></h1>
+  <p class="lead"><span class="t-ar" lang="ar">حين تصل نسخة ثانية من نص أو ملف كود، لا تحتاج أن تقرأها كلها: تحتاج أن تعرف ما تغيّر فيها. هذه المقارنة تعرض النصين متجاورين وتعلّم ما أُضيف وما حُذف سطرًا بسطر. مفيدة قبل إرسال تعديل، أو لمراجعة نص عُدّل من غيرك، أو للتأكد أن ملفًا لم يتغيّر إلا في سطر واحد.</span><span class="t-en" lang="en">When a second version of a text or a code file arrives, you do not need to read all of it: you need to know what changed. This comparison puts the two side by side and marks what was added and removed, line by line. It is useful before sending an edit, reviewing a text someone else changed, or confirming that a file changed on exactly one line.</span></p>
+  <div class="card"><ul><li><span class="t-ar" lang="ar">مقارنة سطرًا بسطر مع تعليم الإضافة والحذف.</span><span class="t-en" lang="en">Line-by-line comparison marking additions and removals.</span></li><li><span class="t-ar" lang="ar">خياران: تجاهل المسافات، وتجاهل حالة الأحرف.</span><span class="t-en" lang="en">Two options: ignore whitespace, and ignore letter case.</span></li><li><span class="t-ar" lang="ar">زر لتبديل النصين في مكانيهما.</span><span class="t-en" lang="en">A button to swap the two texts.</span></li></ul></div>
+  <h2><span class="t-ar" lang="ar">كيف تستخدمها، خطوة بخطوة</span><span class="t-en" lang="en">How to use it, step by step</span></h2>
+  <div class="steps"><div class="step"><b><span class="t-ar" lang="ar">ضع النص القديم أولًا</span><span class="t-en" lang="en">Put the old text first</span></b><span><span class="t-ar" lang="ar">النص الأول هو الأصل، والثاني هو النسخة الجديدة. الترتيب مهم لأن ما في الثاني ولا في الأول يُعلَّم إضافة.</span><span class="t-en" lang="en">The first text is the original, the second is the new version. Order matters, because what is in the second and not the first is marked as an addition.</span></span></div><div class="step"><b><span class="t-ar" lang="ar">اختر ما تتجاهله</span><span class="t-en" lang="en">Choose what to ignore</span></b><span><span class="t-ar" lang="ar">«تجاهل المسافات» يفيد مع الكود الذي أُعيد تنسيقه، و«تجاهل حالة الأحرف» يفيد مع نص تغيّر فيه ABC إلى abc بلا معنى.</span><span class="t-en" lang="en">Ignore whitespace helps with code that was reformatted, and ignore case helps when ABC became abc with no change in meaning.</span></span></div><div class="step"><b><span class="t-ar" lang="ar">قارن</span><span class="t-en" lang="en">Compare</span></b><span><span class="t-ar" lang="ar">اضغط «قارن» واقرأ النتيجة من أعلى. الأسطر المحذوفة والمضافة معلَّمة، والباقي كما هو في النصين.</span><span class="t-en" lang="en">Press Compare and read from the top. Removed and added lines are marked, and the rest is unchanged in both texts.</span></span></div><div class="step"><b><span class="t-ar" lang="ar">راجع التعديل في سياقه</span><span class="t-en" lang="en">Read the change in context</span></b><span><span class="t-ar" lang="ar">انظر إلى السطر الذي قبل التغيير وبعده. تغيير سطر واحد قد يكون صحيحًا في مكانه وخاطئًا في مكان آخر، والمقارنة لا تعرف المعنى.</span><span class="t-en" lang="en">Look at the line before and after the change. A one-line edit can be right in one place and wrong in another, and the comparison does not know meaning.</span></span></div></div>
+  <h2><span class="t-ar" lang="ar">حدود الأداة</span><span class="t-en" lang="en">Where the tool stops</span></h2>
+  <ul><li><span class="t-ar" lang="ar">المقارنة على مستوى السطر: تغيير حرف واحد في سطر طويل يعلّم السطر كله محذوفًا ومضافًا.</span><span class="t-en" lang="en">The comparison is at line level: one changed character in a long line marks the whole line as removed and added.</span></li><li><span class="t-ar" lang="ar">لا تدمج ولا تعدّل النصين، تعرض الفرق فقط.</span><span class="t-en" lang="en">It does not merge or edit either text; it only shows the difference.</span></li><li><span class="t-ar" lang="ar">لا تقارن ملفات Word أو PDF مباشرة؛ حوّلها إلى نص أولًا.</span><span class="t-en" lang="en">It does not compare Word or PDF files directly; convert them to text first.</span></li><li><span class="t-ar" lang="ar">وإن أردت مقارنة نسختين من ملف إعدادات أو كود، فاحفظ النسختين قبل أي تعديل: المقارنة تحتاج النصين معًا في اللحظة نفسها، ولا يمكنها استرجاع نسخة قديمة بعد أن تُستبدل في مكانها.</span><span class="t-en" lang="en">If you are comparing two versions of a config or code file, keep both copies before editing anything: the comparison needs both texts at the same moment, and it cannot recover an old version once it has been overwritten in place.</span></li></ul>
+  <h2><span class="t-ar" lang="ar">إن لم تعمل كما تتوقع</span><span class="t-en" lang="en">If it does not work as expected</span></h2>
+  <p><span class="t-ar" lang="ar">إن ظهر النصان مختلفين تمامًا، فغالبًا أحدهما محفوظ بترميز مختلف أو فيه مسافات في نهايات الأسطر. جرّب «تجاهل المسافات». وإن ظهر فرق في سطر واحد طويل، فالمقارنة على مستوى السطر لا الحرف.</span><span class="t-en" lang="en">If the two texts look completely different, one is probably saved in a different encoding or has trailing spaces. Try ignore whitespace. If the difference lands on one long line, the comparison works at line level, not character level.</span></p>
+  <h2><span class="t-ar" lang="ar">أسئلة شائعة</span><span class="t-en" lang="en">Questions people ask</span></h2>
+  <div class="card"><h3><span class="t-ar" lang="ar">هل يعمل مع الكود؟</span><span class="t-en" lang="en">Does it work with code?</span></h3><p><span class="t-ar" lang="ar">نعم، وهو من أكثر استخداماته. لكنه لا يفهم الكود: سطر تعليق متغيّر يظهر فرقًا كاملًا ولو لم يتغيّر المنطق.</span><span class="t-en" lang="en">Yes, and that is one of its main uses. It does not understand code, though: a changed comment shows as a full difference even when the logic is identical.</span></p><h3><span class="t-ar" lang="ar">لماذا كل الأسطر مختلفة؟</span><span class="t-en" lang="en">Why does every line look different?</span></h3><p><span class="t-ar" lang="ar">غالبًا لأن أحد النصين يستخدم نهايات أسطر مختلفة أو مسافات بادئة بعلامة جدولة. جرّب «تجاهل المسافات» أولًا.</span><span class="t-en" lang="en">Usually because one text uses different line endings or tabs for indentation. Try Ignore whitespace first.</span></p><h3><span class="t-ar" lang="ar">هل تُحفظ النصوص؟</span><span class="t-en" lang="en">Are the texts stored?</span></h3><p><span class="t-ar" lang="ar">لا. المقارنة تجري في الصفحة، ولا يُحفظ أي من النصين بعد إغلاقها.</span><span class="t-en" lang="en">No. The comparison runs in the page, and neither text is kept after you close it.</span></p><h3><span class="t-ar" lang="ar">هل يمكن مقارنة أكثر من نصين؟</span><span class="t-en" lang="en">Can I compare more than two texts?</span></h3><p><span class="t-ar" lang="ar">لا، نصان في المرة. للمقارنة بين ثلاث نسخ، قارن الأولى بالثانية ثم الثانية بالثالثة.</span><span class="t-en" lang="en">No, two at a time. For three versions, compare the first with the second, then the second with the third.</span></p></div>
+  <h2><span class="t-ar" lang="ar">أدوات قريبة منها</span><span class="t-en" lang="en">Tools that go with it</span></h2>
+  <ul><li><a href="json"><span class="t-ar" lang="ar">منسّق JSON</span><span class="t-en" lang="en">JSON formatter</span></a></li><li><a href="code-check"><span class="t-ar" lang="ar">فاحص الكود</span><span class="t-en" lang="en">Code checker</span></a></li><li><a href="regex"><span class="t-ar" lang="ar">اختبار التعبيرات النمطية</span><span class="t-en" lang="en">Regex tester</span></a></li></ul>
+  <p class="dlrow"><a class="btn btn-gold" href="../tools/diff"><span class="t-ar" lang="ar">افتح الأداة</span><span class="t-en" lang="en">Open the tool</span></a><a class="btn btn-ghost" href="../guides"><span class="t-ar" lang="ar">كل الأدلة</span><span class="t-en" lang="en">All guides</span></a></p>
+</main>
+<footer class="ftr">
+  <div class="wrap ftr-in">
+    <div class="ftr-brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x=".5" y=".5" width="33" height="33" rx="9" fill="#1B2240" stroke="rgba(255,255,255,.14)"/><circle cx="14.8" cy="14.8" r="7.4" fill="none" stroke="#FFD54A" stroke-width="2.6"/><path d="M14.8 9.6l4.6 1.8v4.1c0 2.8-2.1 4.8-4.6 5.8-2.5-1-4.6-3-4.6-5.8v-4.1z" fill="#FFD54A"/><path d="M12.5 14.6l1.8 1.9 3.1-3.5" fill="none" stroke="#12172B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.8 20.8 26.4 26.4" stroke="#FFD54A" stroke-width="3" stroke-linecap="round"/></svg><span>Last Site Check</span></div>
+    <div class="ftr-links"><a href="/guides"><span class="t-ar" lang="ar">الأدلة</span><span class="t-en" lang="en">Guides</span></a><a href="/articles"><span class="t-ar" lang="ar">مقالات</span><span class="t-en" lang="en">Articles</span></a>
+      <a href="../checks"><span class="t-ar" lang="ar">ما الذي نفحصه</span><span class="t-en" lang="en">What we check</span></a><a href="../stats"><span class="t-ar" lang="ar">إحصاءات</span><span class="t-en" lang="en">Stats</span></a><a href="../about"><span class="t-ar" lang="ar">عن الموقع</span><span class="t-en" lang="en">About</span></a><a href="../privacy"><span class="t-ar" lang="ar">الخصوصية</span><span class="t-en" lang="en">Privacy</span></a><a href="../terms"><span class="t-ar" lang="ar">الشروط</span><span class="t-en" lang="en">Terms</span></a><a href="https://impostersquad.pages.dev/" target="_blank" rel="noopener"><span class="t-ar" lang="ar">إمبوستر سكواد</span><span class="t-en" lang="en">Imposter Squad</span></a>
+    </div>
+    <p class="ftr-cc">© <span id="yr">2026</span> Last Site Check</p>
+    <p class="ftr-credit"><span class="t-ar" lang="ar">المحرّكات: <a href="https://lame.sourceforge.net" target="_blank" rel="noopener">LAME</a> و<a href="https://github.com/Vanilagy/mediabunny" target="_blank" rel="noopener">MediaBunny</a>، والتراخيص في <a href="/vendor/LICENSES.md">LICENSES.md</a>.</span><span class="t-en" lang="en">Engines: <a href="https://lame.sourceforge.net" target="_blank" rel="noopener">LAME</a> and <a href="https://github.com/Vanilagy/mediabunny" target="_blank" rel="noopener">MediaBunny</a>, licences in <a href="/vendor/LICENSES.md">LICENSES.md</a>.</span></p>
+  </div>
+</footer>
+<script src="/site.js" defer></script>
+</body>
+</html>

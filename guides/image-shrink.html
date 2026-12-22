@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://last-site-check.pages.dev/abdelrahmanyoussef610/guides/image-shrink">
+<meta name="author" content="Abdelrahman Youssef">
+<meta name="creator" content="Abdelrahman Youssef">
+<meta name="publisher" content="Abdelrahman Youssef">
+<link rel="author" href="https://last-site-check.pages.dev/abdelrahmanyoussef610/about.html">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-ar="ضغط الصور: دليل الأداة - Last Site Check" data-en="Compressing images: the tool guide - Last Site Check">ضغط الصور: دليل الأداة - Last Site Check</title>
+<meta name="description" data-ar="كيف تصغّر صور JPEG وPNG وWebP داخل المتصفح باختيار الجودة والعرض، ومتى تفقد الشفافية، وما لا تستطيعه الأداة." data-en="How to shrink JPEG, PNG and WebP images inside the browser by choosing quality and width, when transparency is lost, and what the tool cannot do." content="كيف تصغّر صور JPEG وPNG وWebP داخل المتصفح باختيار الجودة والعرض، ومتى تفقد الشفافية، وما لا تستطيعه الأداة.">
+<meta name="theme-color" content="#080C1A">
+<meta property="og:site_name" content="Last Site Check">
+<meta property="og:title" content="ضغط الصور: دليل الأداة - Last Site Check">
+<meta property="og:description" content="كيف تصغّر صور JPEG وPNG وWebP داخل المتصفح باختيار الجودة والعرض، ومتى تفقد الشفافية، وما لا تستطيعه الأداة.">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://last-site-check.pages.dev/abdelrahmanyoussef610/guides/image-shrink">
+<meta property="og:image" content="https://last-site-check.pages.dev/abdelrahmanyoussef610/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Last Site Check">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ضغط الصور: دليل الأداة - Last Site Check">
+<meta name="twitter:description" content="كيف تصغّر صور JPEG وPNG وWebP داخل المتصفح باختيار الجودة والعرض، ومتى تفقد الشفافية، وما لا تستطيعه الأداة.">
+<meta name="twitter:image" content="https://last-site-check.pages.dev/abdelrahmanyoussef610/og.png">
+<meta name="twitter:image:alt" content="Last Site Check">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
+<link rel="apple-touch-icon" sizes="1024x1024" href="/icon-1024.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<script src='/lang.js'></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": [
+    "ar",
+    "en"
+  ],
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "أي جودة أختار لموقع إلكتروني؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ابدأ من 75٪ وعرض 1600 بكسل. جرّب WebP: يعطي حجمًا أصغر بجودة قريبة، وتدعمه كل المتصفحات الحديثة."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "لماذا خرجت صورتي أكبر من الأصل؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "يحدث حين تكون الصورة مضغوطة أصلًا بجودة منخفضة، فإعادة ترميزها بجودة أعلى تكبر حجمها. الأداة تعرض الحجمين وتنبّهك، فاحتفظ بالأصل في هذه الحالة."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل تُحفظ الصور على السيرفر؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "لا. الصور تُقرأ وتُكتب داخل الصفحة، ولا تخرج من جهازك. أغلقت الصفحة؟ انتهى كل شيء."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل يمكن ضغط ملفات HEIC؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "لا، الأداة لا تقرأ HEIC. حوّلها إلى JPEG من إعدادات الهاتف أو من أي محوّل، ثم اضغطها."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body data-page="guides">
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="../"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x=".5" y=".5" width="33" height="33" rx="9" fill="#1B2240" stroke="rgba(255,255,255,.14)"/><circle cx="14.8" cy="14.8" r="7.2" fill="none" stroke="#FFD54A" stroke-width="2.6"/><path d="M11.7 14.9l2.3 2.4 4.2-4.8" fill="none" stroke="#FFD54A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.3 20.3 26.3 26.3" stroke="#FFD54A" stroke-width="3.2" stroke-linecap="round"/></svg><span>Last Site Check</span></a>
+    <nav class="nav" aria-label="menu"><a class="nav-a" href="../"><span class="t-ar" lang="ar">الأدوات</span><span class="t-en" lang="en">Tools</span></a><a class="nav-a" href="../check"><span class="t-ar" lang="ar">الفحص</span><span class="t-en" lang="en">Check</span></a><a class="nav-a" href="../stats"><span class="t-ar" lang="ar">الإحصائيات</span><span class="t-en" lang="en">Stats</span></a><a class="nav-a" href="../designs"><span class="t-ar" lang="ar">تصاميم</span><span class="t-en" lang="en">Designs</span></a><a class="nav-a" href="../projects"><span class="t-ar" lang="ar">المشاريع</span><span class="t-en" lang="en">Projects</span></a><a class="nav-a" href="../about"><span class="t-ar" lang="ar">عن الموقع</span><span class="t-en" lang="en">About</span></a></nav>
+    <button class="langbtn" id="langbtn" type="button" aria-label="language">EN</button>
+  </div>
+</header>
+<main class="wrap sec prose">
+  <p class="page-sub"><span class="t-ar" lang="ar"><a href="../guides">الأدلة</a> · <a href="../tools/image-shrink">ضغط الصور</a></span><span class="t-en" lang="en"><a href="../guides">Guides</a> · <a href="../tools/image-shrink">Compress images</a></span></p>
+  <h1 class="page-h"><span class="t-ar" lang="ar">ضغط الصور وتصغيرها</span><span class="t-en" lang="en">Compressing and resizing images</span></h1>
+  <p class="lead"><span class="t-ar" lang="ar">معظم الصور الثقيلة ليست بحاجة إلى كل ما فيها: صورة من كاميرا الهاتف بعرض 4000 بكسل تُعرض على شاشة بعرض 400 بكسل. الأداة تتيح لك اختيار العرض والجودة، وتقول لك حجم كل صورة قبل الضغط وبعده، وإن لم تصغر صورة تقول ذلك بدل أن تجمّل النتيجة. كل شيء يجري داخل المتصفح.</span><span class="t-en" lang="en">Most heavy images do not need what they carry: a 4000-pixel phone photo is shown on a 400-pixel-wide screen. The tool lets you pick the width and the quality, tells you each image's size before and after, and says so when an image did not get smaller instead of dressing the result up. Everything runs in the browser.</span></p>
+  <div class="card"><ul><li><span class="t-ar" lang="ar">JPEG أو PNG أو WebP، صورة أو عدة صور معًا.</span><span class="t-en" lang="en">JPEG, PNG or WebP, one image or several at once.</span></li><li><span class="t-ar" lang="ar">جودة بالنسبة المئوية، وأقصى عرض بالبكسل.</span><span class="t-en" lang="en">Quality as a percentage, and a maximum width in pixels.</span></li><li><span class="t-ar" lang="ar">حجم كل صورة قبل الضغط وبعده، وصور لم تصغر تُذكر صريحًا.</span><span class="t-en" lang="en">Each image's size before and after, and any image that did not shrink is named.</span></li></ul></div>
+  <h2><span class="t-ar" lang="ar">كيف تستخدمها، خطوة بخطوة</span><span class="t-en" lang="en">How to use it, step by step</span></h2>
+  <div class="steps"><div class="step"><b><span class="t-ar" lang="ar">أضف الصور</span><span class="t-en" lang="en">Add the images</span></b><span><span class="t-ar" lang="ar">اسحب الصور أو اخترها. يمكنك إضافة مجموعة كاملة ومعالجتها بضغطة واحدة.</span><span class="t-en" lang="en">Drag the images in or pick them. You can add a whole set and handle it with one press.</span></span></div><div class="step"><b><span class="t-ar" lang="ar">اختر الجودة والعرض</span><span class="t-en" lang="en">Choose quality and width</span></b><span><span class="t-ar" lang="ar">الجودة 70–80٪ تكفي للشاشة في معظم الحالات، و2560 أو 1920 بكسل عرضًا تغطي شاشات الهاتف والحاسوب. الأقل يعني ملفًا أصغر وتفاصيل أقل.</span><span class="t-en" lang="en">Quality of 70 to 80 percent is enough for screens in most cases, and a width of 2560 or 1920 covers phones and computers. Lower means a smaller file and fewer details.</span></span></div><div class="step"><b><span class="t-ar" lang="ar">اختر صيغة الناتج</span><span class="t-en" lang="en">Pick the output format</span></b><span><span class="t-ar" lang="ar">«نفس الصيغة» تحفظ ما كان، وJPEG أصغر للمعظم، وWebP أصغر عادة مع جودة قريبة. الصورة الشفافة تفقد شفافيتها إن خرجت JPEG، فاختر لها WebP أو PNG.</span><span class="t-en" lang="en">Same format keeps what you had, JPEG is smallest for most, and WebP is usually smaller still at similar quality. A transparent image loses transparency if it comes out as JPEG, so use WebP or PNG for it.</span></span></div><div class="step"><b><span class="t-ar" lang="ar">اضغط ونزّل</span><span class="t-en" lang="en">Compress and download</span></b><span><span class="t-ar" lang="ar">اضغط «اضغط الصور» وراجع جدول الأحجام. نزّل كل صورة وحدها أو نزّل الكل في ملف واحد.</span><span class="t-en" lang="en">Press Compress images and read the size table. Download each image on its own, or all of them in one file.</span></span></div></div>
+  <h2><span class="t-ar" lang="ar">حدود الأداة</span><span class="t-en" lang="en">Where the tool stops</span></h2>
+  <ul><li><span class="t-ar" lang="ar">لا تقرأ HEIC ولا صيغ الكاميرا الخام؛ حوّلها إلى JPEG أولًا.</span><span class="t-en" lang="en">It does not read HEIC or camera raw files; convert to JPEG first.</span></li><li><span class="t-ar" lang="ar">لا تعيد الرسم ولا تحسّن الصورة: الضغط يزيل تفاصيل، ولا يضيفها.</span><span class="t-en" lang="en">It does not redraw or enhance the image: compression removes detail, it never adds any.</span></li><li><span class="t-ar" lang="ar">لا ترفع صورة إلى حجم أكبر، فالتصغير فقط؛ ولذلك قد لا تصغر صورة صغيرة أصلًا وتقول لك ذلك.</span><span class="t-en" lang="en">It does not enlarge an image, only shrink it, so a small image may not get smaller and the tool says so.</span></li></ul>
+  <h2><span class="t-ar" lang="ar">إن لم تعمل كما تتوقع</span><span class="t-en" lang="en">If it does not work as expected</span></h2>
+  <p><span class="t-ar" lang="ar">إن خرجت الصورة بلا شفافية، فالسبب أنها حُفظت JPEG. أعد الضغط بصيغة WebP أو PNG. وإن لم تصغر صورة، فهي مضغوطة أصلًا بكفاءة عالية أو صغيرة الأبعاد؛ احتفظ بالأصل. وإن توقف الهاتف، اضغط الصور على دفعات.</span><span class="t-en" lang="en">If an image loses its transparency, it was saved as JPEG. Compress it again as WebP or PNG. If an image did not shrink, it was already efficient or already small; keep the original. If the phone stops, compress in batches.</span></p>
+  <h2><span class="t-ar" lang="ar">أسئلة شائعة</span><span class="t-en" lang="en">Questions people ask</span></h2>
+  <div class="card"><h3><span class="t-ar" lang="ar">أي جودة أختار لموقع إلكتروني؟</span><span class="t-en" lang="en">Which quality should I use for a website?</span></h3><p><span class="t-ar" lang="ar">ابدأ من 75٪ وعرض 1600 بكسل. جرّب WebP: يعطي حجمًا أصغر بجودة قريبة، وتدعمه كل المتصفحات الحديثة.</span><span class="t-en" lang="en">Start at 75 percent and 1600 pixels wide. Try WebP: it gives a smaller file at similar quality, and every current browser supports it.</span></p><h3><span class="t-ar" lang="ar">لماذا خرجت صورتي أكبر من الأصل؟</span><span class="t-en" lang="en">Why did my image come out bigger than the original?</span></h3><p><span class="t-ar" lang="ar">يحدث حين تكون الصورة مضغوطة أصلًا بجودة منخفضة، فإعادة ترميزها بجودة أعلى تكبر حجمها. الأداة تعرض الحجمين وتنبّهك، فاحتفظ بالأصل في هذه الحالة.</span><span class="t-en" lang="en">It happens when the image was already compressed at low quality, so re-encoding it at higher quality makes it bigger. The tool shows both sizes and warns you; keep the original in that case.</span></p><h3><span class="t-ar" lang="ar">هل تُحفظ الصور على السيرفر؟</span><span class="t-en" lang="en">Are the images saved on a server?</span></h3><p><span class="t-ar" lang="ar">لا. الصور تُقرأ وتُكتب داخل الصفحة، ولا تخرج من جهازك. أغلقت الصفحة؟ انتهى كل شيء.</span><span class="t-en" lang="en">No. Images are read and written inside the page and never leave your device. Close the page and nothing remains.</span></p><h3><span class="t-ar" lang="ar">هل يمكن ضغط ملفات HEIC؟</span><span class="t-en" lang="en">Can it compress HEIC files?</span></h3><p><span class="t-ar" lang="ar">لا، الأداة لا تقرأ HEIC. حوّلها إلى JPEG من إعدادات الهاتف أو من أي محوّل، ثم اضغطها.</span><span class="t-en" lang="en">No, it does not read HEIC. Convert to JPEG from the phone settings or with any converter, then compress.</span></p></div>
+  <h2><span class="t-ar" lang="ar">أدوات قريبة منها</span><span class="t-en" lang="en">Tools that go with it</span></h2>
+  <ul><li><a href="images-to-pdf"><span class="t-ar" lang="ar">صور إلى PDF</span><span class="t-en" lang="en">Images to PDF</span></a></li><li><a href="video-compress"><span class="t-ar" lang="ar">ضغط الفيديو</span><span class="t-en" lang="en">Compress video</span></a></li><li><a href="color"><span class="t-ar" lang="ar">محوّل الألوان</span><span class="t-en" lang="en">Colour converter</span></a></li></ul>
+  <p class="dlrow"><a class="btn btn-gold" href="../tools/image-shrink"><span class="t-ar" lang="ar">افتح الأداة</span><span class="t-en" lang="en">Open the tool</span></a><a class="btn btn-ghost" href="../guides"><span class="t-ar" lang="ar">كل الأدلة</span><span class="t-en" lang="en">All guides</span></a></p>
+</main>
+<footer class="ftr">
+  <div class="wrap ftr-in">
+    <div class="ftr-brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x=".5" y=".5" width="33" height="33" rx="9" fill="#1B2240" stroke="rgba(255,255,255,.14)"/><circle cx="14.8" cy="14.8" r="7.4" fill="none" stroke="#FFD54A" stroke-width="2.6"/><path d="M14.8 9.6l4.6 1.8v4.1c0 2.8-2.1 4.8-4.6 5.8-2.5-1-4.6-3-4.6-5.8v-4.1z" fill="#FFD54A"/><path d="M12.5 14.6l1.8 1.9 3.1-3.5" fill="none" stroke="#12172B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.8 20.8 26.4 26.4" stroke="#FFD54A" stroke-width="3" stroke-linecap="round"/></svg><span>Last Site Check</span></div>
+    <div class="ftr-links"><a href="/guides"><span class="t-ar" lang="ar">الأدلة</span><span class="t-en" lang="en">Guides</span></a><a href="/articles"><span class="t-ar" lang="ar">مقالات</span><span class="t-en" lang="en">Articles</span></a>
+      <a href="../checks"><span class="t-ar" lang="ar">ما الذي نفحصه</span><span class="t-en" lang="en">What we check</span></a><a href="../stats"><span class="t-ar" lang="ar">إحصاءات</span><span class="t-en" lang="en">Stats</span></a><a href="../about"><span class="t-ar" lang="ar">عن الموقع</span><span class="t-en" lang="en">About</span></a><a href="../privacy"><span class="t-ar" lang="ar">الخصوصية</span><span class="t-en" lang="en">Privacy</span></a><a href="../terms"><span class="t-ar" lang="ar">الشروط</span><span class="t-en" lang="en">Terms</span></a><a href="https://impostersquad.pages.dev/" target="_blank" rel="noopener"><span class="t-ar" lang="ar">إمبوستر سكواد</span><span class="t-en" lang="en">Imposter Squad</span></a>
+    </div>
+    <p class="ftr-cc">© <span id="yr">2026</span> Last Site Check</p>
+    <p class="ftr-credit"><span class="t-ar" lang="ar">المحرّكات: <a href="https://lame.sourceforge.net" target="_blank" rel="noopener">LAME</a> و<a href="https://github.com/Vanilagy/mediabunny" target="_blank" rel="noopener">MediaBunny</a>، والتراخيص في <a href="/vendor/LICENSES.md">LICENSES.md</a>.</span><span class="t-en" lang="en">Engines: <a href="https://lame.sourceforge.net" target="_blank" rel="noopener">LAME</a> and <a href="https://github.com/Vanilagy/mediabunny" target="_blank" rel="noopener">MediaBunny</a>, licences in <a href="/vendor/LICENSES.md">LICENSES.md</a>.</span></p>
+  </div>
+</footer>
+<script src="/site.js" defer></script>
+</body>
+</html>

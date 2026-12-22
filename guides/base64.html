@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://last-site-check.pages.dev/abdelrahmanyoussef610/guides/base64">
+<meta name="author" content="Abdelrahman Youssef">
+<meta name="creator" content="Abdelrahman Youssef">
+<meta name="publisher" content="Abdelrahman Youssef">
+<link rel="author" href="https://last-site-check.pages.dev/abdelrahmanyoussef610/about.html">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-ar="ترميز Base64 وفك الترميز: دليل الأداة - Last Site Check" data-en="Base64 encoding and decoding: the tool guide - Last Site Check">ترميز Base64 وفك الترميز: دليل الأداة - Last Site Check</title>
+<meta name="description" data-ar="كيف ترمّز نصًا عربيًا أو ملفًا إلى Base64 وتفك الترميز إلى UTF-8 سليم، وأين يُستخدم Base64 وأين لا يصلح." data-en="How to encode Arabic text or a file to Base64 and decode it back to clean UTF-8, where Base64 is used and where it is the wrong tool." content="كيف ترمّز نصًا عربيًا أو ملفًا إلى Base64 وتفك الترميز إلى UTF-8 سليم، وأين يُستخدم Base64 وأين لا يصلح.">
+<meta name="theme-color" content="#080C1A">
+<meta property="og:site_name" content="Last Site Check">
+<meta property="og:title" content="ترميز Base64 وفك الترميز: دليل الأداة - Last Site Check">
+<meta property="og:description" content="كيف ترمّز نصًا عربيًا أو ملفًا إلى Base64 وتفك الترميز إلى UTF-8 سليم، وأين يُستخدم Base64 وأين لا يصلح.">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://last-site-check.pages.dev/abdelrahmanyoussef610/guides/base64">
+<meta property="og:image" content="https://last-site-check.pages.dev/abdelrahmanyoussef610/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Last Site Check">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ترميز Base64 وفك الترميز: دليل الأداة - Last Site Check">
+<meta name="twitter:description" content="كيف ترمّز نصًا عربيًا أو ملفًا إلى Base64 وتفك الترميز إلى UTF-8 سليم، وأين يُستخدم Base64 وأين لا يصلح.">
+<meta name="twitter:image" content="https://last-site-check.pages.dev/abdelrahmanyoussef610/og.png">
+<meta name="twitter:image:alt" content="Last Site Check">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
+<link rel="apple-touch-icon" sizes="1024x1024" href="/icon-1024.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<script src='/lang.js'></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": [
+    "ar",
+    "en"
+  ],
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "لماذا يظهر النص العربي مشوّهًا في أدوات أخرى؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "لأنها تفك الترميز كـ Latin-1 بدل UTF-8. هذه الأداة تفك الترميز UTF-8، فالعربية تعود كما دخلت."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل أستطيع ترميز صورة كاملة؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "تقنيًا نعم، لكن الناتج نص أكبر من الصورة بنحو الثلث، ووضعه داخل CSS أو HTML يُبطئ الصفحة. للأيقونات الصغيرة فقط."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ما الفرق بين Base64 والتشفير؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Base64 يغيّر الشكل فقط، بلا مفتاح، ويفكّه أي أحد. التشفير يحتاج مفتاحًا ويخفي المحتوى فعلًا."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل يمكن فك ترميز ملف Base64 إلى ملف؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ليس في هذه الأداة. الناتج نص. إن كان المحتوى ملفًا، فانسخ النص إلى ملف بامتداد مناسب وفكّه بأداة أخرى."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body data-page="guides">
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="../"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x=".5" y=".5" width="33" height="33" rx="9" fill="#1B2240" stroke="rgba(255,255,255,.14)"/><circle cx="14.8" cy="14.8" r="7.2" fill="none" stroke="#FFD54A" stroke-width="2.6"/><path d="M11.7 14.9l2.3 2.4 4.2-4.8" fill="none" stroke="#FFD54A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.3 20.3 26.3 26.3" stroke="#FFD54A" stroke-width="3.2" stroke-linecap="round"/></svg><span>Last Site Check</span></a>
+    <nav class="nav" aria-label="menu"><a class="nav-a" href="../"><span class="t-ar" lang="ar">الأدوات</span><span class="t-en" lang="en">Tools</span></a><a class="nav-a" href="../check"><span class="t-ar" lang="ar">الفحص</span><span class="t-en" lang="en">Check</span></a><a class="nav-a" href="../stats"><span class="t-ar" lang="ar">الإحصائيات</span><span class="t-en" lang="en">Stats</span></a><a class="nav-a" href="../designs"><span class="t-ar" lang="ar">تصاميم</span><span class="t-en" lang="en">Designs</span></a><a class="nav-a" href="../projects"><span class="t-ar" lang="ar">المشاريع</span><span class="t-en" lang="en">Projects</span></a><a class="nav-a" href="../about"><span class="t-ar" lang="ar">عن الموقع</span><span class="t-en" lang="en">About</span></a></nav>
+    <button class="langbtn" id="langbtn" type="button" aria-label="language">EN</button>
+  </div>
+</header>
+<main class="wrap sec prose">
+  <p class="page-sub"><span class="t-ar" lang="ar"><a href="../guides">الأدلة</a> · <a href="../tools/base64">ترميز Base64</a></span><span class="t-en" lang="en"><a href="../guides">Guides</a> · <a href="../tools/base64">Base64</a></span></p>
+  <h1 class="page-h"><span class="t-ar" lang="ar">ترميز Base64 وفك الترميز</span><span class="t-en" lang="en">Encoding and decoding Base64</span></h1>
+  <p class="lead"><span class="t-ar" lang="ar">Base64 ليس تشفيرًا ولا ضغطًا: هو طريقة لتمثيل بايتات بصيغة نصية مقبولة في كل مكان. يُستخدم حين لا يقبل نظام ما إلا نصًا: ترويسة مصادقة، أو صورة صغيرة داخل CSS، أو مفتاح في ملف إعدادات. الأداة ترمّز نصًا أو ملفًا وتفك الترميز، والنص العربي يعود سليمًا لأن الناتج يُقرأ UTF-8.</span><span class="t-en" lang="en">Base64 is not encryption and not compression: it is a way to represent bytes as text that every system accepts. It shows up where only text is allowed: an authentication header, a small image inside CSS, a key in a config file. The tool encodes text or a file and decodes it back, and Arabic text returns intact because the result is read as UTF-8.</span></p>
+  <div class="card"><ul><li><span class="t-ar" lang="ar">ثلاثة أوضاع: نص إلى Base64، وBase64 إلى نص، وملف إلى Base64.</span><span class="t-en" lang="en">Three modes: text to Base64, Base64 to text, and file to Base64.</span></li><li><span class="t-ar" lang="ar">العربية تعود سليمة لأن فك الترميز يقرأ UTF-8.</span><span class="t-en" lang="en">Arabic comes back intact because decoding reads UTF-8.</span></li><li><span class="t-ar" lang="ar">لا يخرج الملف من جهازك، ولو كان كبيرًا.</span><span class="t-en" lang="en">The file never leaves your device, however large it is.</span></li></ul></div>
+  <h2><span class="t-ar" lang="ar">كيف تستخدمها، خطوة بخطوة</span><span class="t-en" lang="en">How to use it, step by step</span></h2>
+  <div class="steps"><div class="step"><b><span class="t-ar" lang="ar">اختر الطريقة</span><span class="t-en" lang="en">Pick the mode</span></b><span><span class="t-ar" lang="ar">«نص إلى Base64» للنصوص والروابط، و«Base64 إلى نص» للعكس، و«ملف إلى Base64» حين تريد بيانات ملف كنص (صورة صغيرة مثلًا).</span><span class="t-en" lang="en">Text to Base64 for strings and links, Base64 to text for the reverse, and file to Base64 when you need a file's bytes as text, such as a small image.</span></span></div><div class="step"><b><span class="t-ar" lang="ar">الصق أو اختر الملف</span><span class="t-en" lang="en">Paste or pick the file</span></b><span><span class="t-ar" lang="ar">الصق النص في الخانة، أو اختر ملفًا. الملف يُقرأ داخل الصفحة، ولا يُرفع إلى أي سيرفر.</span><span class="t-en" lang="en">Paste the text into the box, or pick a file. The file is read inside the page and is never uploaded anywhere.</span></span></div><div class="step"><b><span class="t-ar" lang="ar">نفّذ وانسخ</span><span class="t-en" lang="en">Run and copy</span></b><span><span class="t-ar" lang="ar">اضغط «نفّذ» واقرأ النتيجة. زر النسخ ينقلها كما هي، و«استخدم النتيجة كمدخل» يضعها في الخانة الأولى لتكمل عليها.</span><span class="t-en" lang="en">Press Run and read the result. Copy takes it as it is, and Use result as input puts it back in the first box so you can keep working.</span></span></div><div class="step"><b><span class="t-ar" lang="ar">تحقق من الطول</span><span class="t-en" lang="en">Check the length</span></b><span><span class="t-ar" lang="ar">توقّع أن يزيد حجم الناتج نحو الثلث. إن كان الناتج أطول بكثير أو أقصر، فالمدخل ليس Base64 سليمًا.</span><span class="t-en" lang="en">Expect the output to be about a third larger. If it comes out much longer or much shorter, the input was not clean Base64.</span></span></div></div>
+  <h2><span class="t-ar" lang="ar">حدود الأداة</span><span class="t-en" lang="en">Where the tool stops</span></h2>
+  <ul><li><span class="t-ar" lang="ar">Base64 ليس تشفيرًا: أي شخص يستطيع فكّه في ثانية، فلا تستخدمه لإخفاء كلمة مرور أو مفتاح.</span><span class="t-en" lang="en">Base64 is not encryption: anyone can decode it in a second, so do not use it to hide a password or a key.</span></li><li><span class="t-ar" lang="ar">لا يفكّ ترميز Base64 المرمّز بـ URL-safe إن كانت فيه شرطات وعلامات سفلية بدل + و/؛ استخدم أداة ترميز الروابط أولًا.</span><span class="t-en" lang="en">It does not decode URL-safe Base64 that uses hyphens and underscores instead of + and /; run it through the URL encoder tool first.</span></li><li><span class="t-ar" lang="ar">الملف الكبير جدًا يصير نصًا ضخمًا في الصفحة، وقد يتوقف المتصفح قبل أن ينتهي.</span><span class="t-en" lang="en">A very large file becomes a huge string on the page, and the browser may stop before it finishes.</span></li></ul>
+  <h2><span class="t-ar" lang="ar">إن لم تعمل كما تتوقع</span><span class="t-en" lang="en">If it does not work as expected</span></h2>
+  <p><span class="t-ar" lang="ar">إن جاء الناتج فارغًا أو قصيرًا جدًا، فالمدخل ليس Base64 سليمًا: قد يكون فيه مسافات أو أسطر مقطوعة عند النسخ. الصق النص كاملًا بلا فواصل. وإن ظهرت رموز غريبة عند فك الترميز، فالمحتوى ليس نصًا أصلًا بل ملف، فاستخدم وضع الملف.</span><span class="t-en" lang="en">If the output is empty or very short, the input is not clean Base64: it may have spaces or line breaks from copying. Paste it whole, with no breaks. If decoding produces odd characters, the content is not text but a file, so use the file mode.</span></p>
+  <h2><span class="t-ar" lang="ar">أسئلة شائعة</span><span class="t-en" lang="en">Questions people ask</span></h2>
+  <div class="card"><h3><span class="t-ar" lang="ar">لماذا يظهر النص العربي مشوّهًا في أدوات أخرى؟</span><span class="t-en" lang="en">Why does Arabic come out garbled in other tools?</span></h3><p><span class="t-ar" lang="ar">لأنها تفك الترميز كـ Latin-1 بدل UTF-8. هذه الأداة تفك الترميز UTF-8، فالعربية تعود كما دخلت.</span><span class="t-en" lang="en">Because they decode as Latin-1 instead of UTF-8. This tool decodes as UTF-8, so Arabic returns exactly as it went in.</span></p><h3><span class="t-ar" lang="ar">هل أستطيع ترميز صورة كاملة؟</span><span class="t-en" lang="en">Can I encode a whole image?</span></h3><p><span class="t-ar" lang="ar">تقنيًا نعم، لكن الناتج نص أكبر من الصورة بنحو الثلث، ووضعه داخل CSS أو HTML يُبطئ الصفحة. للأيقونات الصغيرة فقط.</span><span class="t-en" lang="en">Technically yes, but the output is about a third larger than the image, and putting it in CSS or HTML slows the page. It is for small icons only.</span></p><h3><span class="t-ar" lang="ar">ما الفرق بين Base64 والتشفير؟</span><span class="t-en" lang="en">What is the difference between Base64 and encryption?</span></h3><p><span class="t-ar" lang="ar">Base64 يغيّر الشكل فقط، بلا مفتاح، ويفكّه أي أحد. التشفير يحتاج مفتاحًا ويخفي المحتوى فعلًا.</span><span class="t-en" lang="en">Base64 changes the shape only, needs no key, and anyone can undo it. Encryption needs a key and actually hides the content.</span></p><h3><span class="t-ar" lang="ar">هل يمكن فك ترميز ملف Base64 إلى ملف؟</span><span class="t-en" lang="en">Can Base64 be decoded back into a file?</span></h3><p><span class="t-ar" lang="ar">ليس في هذه الأداة. الناتج نص. إن كان المحتوى ملفًا، فانسخ النص إلى ملف بامتداد مناسب وفكّه بأداة أخرى.</span><span class="t-en" lang="en">Not here; the output is text. If the content is a file, save the text with the right extension and decode it with another tool.</span></p></div>
+  <h2><span class="t-ar" lang="ar">أدوات قريبة منها</span><span class="t-en" lang="en">Tools that go with it</span></h2>
+  <ul><li><a href="url"><span class="t-ar" lang="ar">ترميز الروابط</span><span class="t-en" lang="en">URL encoder</span></a></li><li><a href="hash"><span class="t-ar" lang="ar">مولّد الهاش</span><span class="t-en" lang="en">Hash generator</span></a></li><li><a href="json"><span class="t-ar" lang="ar">منسّق JSON</span><span class="t-en" lang="en">JSON formatter</span></a></li></ul>
+  <p class="dlrow"><a class="btn btn-gold" href="../tools/base64"><span class="t-ar" lang="ar">افتح الأداة</span><span class="t-en" lang="en">Open the tool</span></a><a class="btn btn-ghost" href="../guides"><span class="t-ar" lang="ar">كل الأدلة</span><span class="t-en" lang="en">All guides</span></a></p>
+</main>
+<footer class="ftr">
+  <div class="wrap ftr-in">
+    <div class="ftr-brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x=".5" y=".5" width="33" height="33" rx="9" fill="#1B2240" stroke="rgba(255,255,255,.14)"/><circle cx="14.8" cy="14.8" r="7.4" fill="none" stroke="#FFD54A" stroke-width="2.6"/><path d="M14.8 9.6l4.6 1.8v4.1c0 2.8-2.1 4.8-4.6 5.8-2.5-1-4.6-3-4.6-5.8v-4.1z" fill="#FFD54A"/><path d="M12.5 14.6l1.8 1.9 3.1-3.5" fill="none" stroke="#12172B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.8 20.8 26.4 26.4" stroke="#FFD54A" stroke-width="3" stroke-linecap="round"/></svg><span>Last Site Check</span></div>
+    <div class="ftr-links"><a href="/guides"><span class="t-ar" lang="ar">الأدلة</span><span class="t-en" lang="en">Guides</span></a><a href="/articles"><span class="t-ar" lang="ar">مقالات</span><span class="t-en" lang="en">Articles</span></a>
+      <a href="../checks"><span class="t-ar" lang="ar">ما الذي نفحصه</span><span class="t-en" lang="en">What we check</span></a><a href="../stats"><span class="t-ar" lang="ar">إحصاءات</span><span class="t-en" lang="en">Stats</span></a><a href="../about"><span class="t-ar" lang="ar">عن الموقع</span><span class="t-en" lang="en">About</span></a><a href="../privacy"><span class="t-ar" lang="ar">الخصوصية</span><span class="t-en" lang="en">Privacy</span></a><a href="../terms"><span class="t-ar" lang="ar">الشروط</span><span class="t-en" lang="en">Terms</span></a><a href="https://impostersquad.pages.dev/" target="_blank" rel="noopener"><span class="t-ar" lang="ar">إمبوستر سكواد</span><span class="t-en" lang="en">Imposter Squad</span></a>
+    </div>
+    <p class="ftr-cc">© <span id="yr">2026</span> Last Site Check</p>
+    <p class="ftr-credit"><span class="t-ar" lang="ar">المحرّكات: <a href="https://lame.sourceforge.net" target="_blank" rel="noopener">LAME</a> و<a href="https://github.com/Vanilagy/mediabunny" target="_blank" rel="noopener">MediaBunny</a>، والتراخيص في <a href="/vendor/LICENSES.md">LICENSES.md</a>.</span><span class="t-en" lang="en">Engines: <a href="https://lame.sourceforge.net" target="_blank" rel="noopener">LAME</a> and <a href="https://github.com/Vanilagy/mediabunny" target="_blank" rel="noopener">MediaBunny</a>, licences in <a href="/vendor/LICENSES.md">LICENSES.md</a>.</span></p>
+  </div>
+</footer>
+<script src="/site.js" defer></script>
+</body>
+</html>

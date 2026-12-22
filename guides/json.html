@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://last-site-check.pages.dev/abdelrahmanyoussef610/guides/json">
+<meta name="author" content="Abdelrahman Youssef">
+<meta name="creator" content="Abdelrahman Youssef">
+<meta name="publisher" content="Abdelrahman Youssef">
+<link rel="author" href="https://last-site-check.pages.dev/abdelrahmanyoussef610/about.html">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-ar="تنسيق JSON والتحقق منه: دليل الأداة - Last Site Check" data-en="JSON formatting and validation: the tool guide - Last Site Check">تنسيق JSON والتحقق منه: دليل الأداة - Last Site Check</title>
+<meta name="description" data-ar="كيف ترتّب JSON أو تصغّره داخل المتصفح، وكيف تقرأ رسالة الخطأ بالسطر والعمود، وما الذي لا يفحصه المنسّق." data-en="How to indent or minify JSON in the browser, how to read an error by line and column, and what a formatter does not check." content="كيف ترتّب JSON أو تصغّره داخل المتصفح، وكيف تقرأ رسالة الخطأ بالسطر والعمود، وما الذي لا يفحصه المنسّق.">
+<meta name="theme-color" content="#080C1A">
+<meta property="og:site_name" content="Last Site Check">
+<meta property="og:title" content="تنسيق JSON والتحقق منه: دليل الأداة - Last Site Check">
+<meta property="og:description" content="كيف ترتّب JSON أو تصغّره داخل المتصفح، وكيف تقرأ رسالة الخطأ بالسطر والعمود، وما الذي لا يفحصه المنسّق.">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://last-site-check.pages.dev/abdelrahmanyoussef610/guides/json">
+<meta property="og:image" content="https://last-site-check.pages.dev/abdelrahmanyoussef610/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Last Site Check">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="تنسيق JSON والتحقق منه: دليل الأداة - Last Site Check">
+<meta name="twitter:description" content="كيف ترتّب JSON أو تصغّره داخل المتصفح، وكيف تقرأ رسالة الخطأ بالسطر والعمود، وما الذي لا يفحصه المنسّق.">
+<meta name="twitter:image" content="https://last-site-check.pages.dev/abdelrahmanyoussef610/og.png">
+<meta name="twitter:image:alt" content="Last Site Check">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
+<link rel="apple-touch-icon" sizes="1024x1024" href="/icon-1024.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<script src='/lang.js'></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": [
+    "ar",
+    "en"
+  ],
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "لماذا يرفض ملفًا يفتحه محرري؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "كثير من المحررات تتساهل مع الفواصل الأخيرة والتعليقات. ملفك على الأرجح JSONC، وهو ما لا يقبله JSON القياسي ولا أي مستهلك حقيقي."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل التصغير آمن؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "نعم. إزالة المسافات لا تغيّر المعنى، والقيم النصية تبقى كما هي. احتفظ بنسخة من الأصل إن أردت المقارنة بعدًا."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل يُرسل النص إلى سيرفر؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "لا. التنسيق والتحقق يجريان في JavaScript داخل الصفحة. تستطيع فصل الإنترنت بعد التحميل وكل شيء يعمل."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل يقبل الأرقام العربية في القيم؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "لا. JSON يقبل الأرقام اللاتينية فقط. الأرقام العربية تُقرأ نصًا، وتحتاج علامات تنصيص حولها وإلا رُفض الملف."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body data-page="guides">
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="../"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x=".5" y=".5" width="33" height="33" rx="9" fill="#1B2240" stroke="rgba(255,255,255,.14)"/><circle cx="14.8" cy="14.8" r="7.2" fill="none" stroke="#FFD54A" stroke-width="2.6"/><path d="M11.7 14.9l2.3 2.4 4.2-4.8" fill="none" stroke="#FFD54A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.3 20.3 26.3 26.3" stroke="#FFD54A" stroke-width="3.2" stroke-linecap="round"/></svg><span>Last Site Check</span></a>
+    <nav class="nav" aria-label="menu"><a class="nav-a" href="../"><span class="t-ar" lang="ar">الأدوات</span><span class="t-en" lang="en">Tools</span></a><a class="nav-a" href="../check"><span class="t-ar" lang="ar">الفحص</span><span class="t-en" lang="en">Check</span></a><a class="nav-a" href="../stats"><span class="t-ar" lang="ar">الإحصائيات</span><span class="t-en" lang="en">Stats</span></a><a class="nav-a" href="../designs"><span class="t-ar" lang="ar">تصاميم</span><span class="t-en" lang="en">Designs</span></a><a class="nav-a" href="../projects"><span class="t-ar" lang="ar">المشاريع</span><span class="t-en" lang="en">Projects</span></a><a class="nav-a" href="../about"><span class="t-ar" lang="ar">عن الموقع</span><span class="t-en" lang="en">About</span></a></nav>
+    <button class="langbtn" id="langbtn" type="button" aria-label="language">EN</button>
+  </div>
+</header>
+<main class="wrap sec prose">
+  <p class="page-sub"><span class="t-ar" lang="ar"><a href="../guides">الأدلة</a> · <a href="../tools/json">منسّق JSON</a></span><span class="t-en" lang="en"><a href="../guides">Guides</a> · <a href="../tools/json">JSON formatter</a></span></p>
+  <h1 class="page-h"><span class="t-ar" lang="ar">تنسيق JSON والتحقق منه</span><span class="t-en" lang="en">Formatting and validating JSON</span></h1>
+  <p class="lead"><span class="t-ar" lang="ar">JSON صيغة صارمة: فاصلة زائدة واحدة تُسقط الملف كله. المنسّق يعيد كتابة النص بمسافات بادئة واضحة، أو يضغطه في سطر واحد، وإن كان فيه خطأ نحوي يقول لك رقم السطر والعمود ورسالة المتصفح نفسها، لا تخمينًا من عنده. كل شيء داخل الصفحة، فلا يخرج نصك من جهازك.</span><span class="t-en" lang="en">JSON is a strict format: one trailing comma takes the whole file down. The formatter rewrites your text with clear indentation, or squeezes it into one line, and when the syntax is broken it gives you the line and column and the browser's own message, not a guess of its own. Everything runs in the page, so your text never leaves your device.</span></p>
+  <div class="card"><ul><li><span class="t-ar" lang="ar">مسافتان أو أربع أو علامة جدولة للمسافة البادئة.</span><span class="t-en" lang="en">Indent with two spaces, four spaces or a tab.</span></li><li><span class="t-ar" lang="ar">تصغير إلى سطر واحد بلا مسافات.</span><span class="t-en" lang="en">Minify to a single line with no spacing.</span></li><li><span class="t-ar" lang="ar">الخطأ يظهر بالسطر والعمود، لا برسالة عامة.</span><span class="t-en" lang="en">An error comes with a line and a column, not a vague message.</span></li></ul></div>
+  <h2><span class="t-ar" lang="ar">كيف تستخدمها، خطوة بخطوة</span><span class="t-en" lang="en">How to use it, step by step</span></h2>
+  <div class="steps"><div class="step"><b><span class="t-ar" lang="ar">الصق النص</span><span class="t-en" lang="en">Paste the text</span></b><span><span class="t-ar" lang="ar">ضع JSON في الخانة الأولى. إن كان النص من سجل أو من استجابة API، فالصقه كما هو؛ الأداة تتقبّل ما يقبله JSON نفسه فقط.</span><span class="t-en" lang="en">Put your JSON in the first box. If it came from a log or an API response, paste it as it is; the tool accepts only what JSON itself accepts.</span></span></div><div class="step"><b><span class="t-ar" lang="ar">اختر المسافة البادئة</span><span class="t-en" lang="en">Choose the indent</span></b><span><span class="t-ar" lang="ar">مسافتان هي العرف الشائع، وأربع أوضح للملفات الطويلة، وعلامة الجدولة تفيد إن كان فريقك يستخدمها في بقية الملفات.</span><span class="t-en" lang="en">Two spaces is the common convention, four is clearer in long files, and a tab helps if your team uses tabs elsewhere.</span></span></div><div class="step"><b><span class="t-ar" lang="ar">اضغط تنسيق أو تصغير</span><span class="t-en" lang="en">Press Format or Minify</span></b><span><span class="t-ar" lang="ar">«تنسيق» يعيد بناء النص مرتّبًا، و«تصغير» يزيل كل المسافات غير الضرورية. الناتج يظهر في الخانة الثانية، ومنها تنسخه أو تنزّله ملفًا.</span><span class="t-en" lang="en">Format rebuilds the text with indentation; Minify removes every unnecessary space. The result appears in the second box, ready to copy or download as a file.</span></span></div><div class="step"><b><span class="t-ar" lang="ar">إن ظهر خطأ، اقرأ السطر</span><span class="t-en" lang="en">If it errors, read the line</span></b><span><span class="t-ar" lang="ar">اذهب إلى السطر والعمود المذكورين. أشهر الأسباب: فاصلة بعد آخر عنصر، أو علامة تنصيص مفردة، أو قوس غير مغلق، أو تعليق مكتوب بـ // وهو غير مسموح في JSON.</span><span class="t-en" lang="en">Go to the line and column named. The usual causes: a comma after the last item, a single quote, an unclosed bracket, or a // comment, which JSON does not allow.</span></span></div></div>
+  <h2><span class="t-ar" lang="ar">حدود الأداة</span><span class="t-en" lang="en">Where the tool stops</span></h2>
+  <ul><li><span class="t-ar" lang="ar">يتحقق من الصيغة فقط: نص صحيح نحويًا قد يكون خاطئًا في معناه، والأداة لا تعرف مخططك ولا حقولك.</span><span class="t-en" lang="en">It checks syntax only: valid JSON can still be wrong in meaning, and the tool knows nothing about your schema or fields.</span></li><li><span class="t-ar" lang="ar">لا يصلح JSON5 ولا JSONC ولا التعليقات، لأنها ليست JSON.</span><span class="t-en" lang="en">It does not accept JSON5, JSONC or comments, because those are not JSON.</span></li><li><span class="t-ar" lang="ar">لا يدمج ملفين ولا يقارن بينهما؛ للمقارنة استخدم أداة مقارنة النصوص.</span><span class="t-en" lang="en">It does not merge or compare two files; use the text diff tool for that.</span></li></ul>
+  <h2><span class="t-ar" lang="ar">إن لم تعمل كما تتوقع</span><span class="t-en" lang="en">If it does not work as expected</span></h2>
+  <p><span class="t-ar" lang="ar">إن ظهر الخطأ في سطر لا ترى فيه شيئًا غريبًا، فالمشكلة في السطر الذي قبله غالبًا: فاصلة ناقصة أو قوس لم يُغلق. وإن كان الملف يبدأ بعلامة غير مرئية (BOM)، فاحفظه من جديد بترميز UTF-8 بلا BOM.</span><span class="t-en" lang="en">If the error points at a line that looks fine, the problem is usually the line before it: a missing comma or an unclosed bracket. If the file begins with an invisible byte-order mark, save it again as UTF-8 without BOM.</span></p>
+  <h2><span class="t-ar" lang="ar">أسئلة شائعة</span><span class="t-en" lang="en">Questions people ask</span></h2>
+  <div class="card"><h3><span class="t-ar" lang="ar">لماذا يرفض ملفًا يفتحه محرري؟</span><span class="t-en" lang="en">Why does it reject a file my editor opens?</span></h3><p><span class="t-ar" lang="ar">كثير من المحررات تتساهل مع الفواصل الأخيرة والتعليقات. ملفك على الأرجح JSONC، وهو ما لا يقبله JSON القياسي ولا أي مستهلك حقيقي.</span><span class="t-en" lang="en">Many editors tolerate trailing commas and comments. Your file is probably JSONC, which standard JSON does not accept, and neither will anything that consumes it.</span></p><h3><span class="t-ar" lang="ar">هل التصغير آمن؟</span><span class="t-en" lang="en">Is minifying safe?</span></h3><p><span class="t-ar" lang="ar">نعم. إزالة المسافات لا تغيّر المعنى، والقيم النصية تبقى كما هي. احتفظ بنسخة من الأصل إن أردت المقارنة بعدًا.</span><span class="t-en" lang="en">Yes. Removing whitespace does not change meaning, and string values stay exactly as they were. Keep a copy of the original if you want to compare later.</span></p><h3><span class="t-ar" lang="ar">هل يُرسل النص إلى سيرفر؟</span><span class="t-en" lang="en">Is the text sent to a server?</span></h3><p><span class="t-ar" lang="ar">لا. التنسيق والتحقق يجريان في JavaScript داخل الصفحة. تستطيع فصل الإنترنت بعد التحميل وكل شيء يعمل.</span><span class="t-en" lang="en">No. Formatting and validation run in JavaScript inside the page. You can turn the connection off after loading and it all still works.</span></p><h3><span class="t-ar" lang="ar">هل يقبل الأرقام العربية في القيم؟</span><span class="t-en" lang="en">Does it accept Arabic-Indic digits in numbers?</span></h3><p><span class="t-ar" lang="ar">لا. JSON يقبل الأرقام اللاتينية فقط. الأرقام العربية تُقرأ نصًا، وتحتاج علامات تنصيص حولها وإلا رُفض الملف.</span><span class="t-en" lang="en">No. JSON accepts Latin digits only. Arabic-Indic digits are read as text and need quotes around them, or the file is rejected.</span></p></div>
+  <h2><span class="t-ar" lang="ar">أدوات قريبة منها</span><span class="t-en" lang="en">Tools that go with it</span></h2>
+  <ul><li><a href="diff"><span class="t-ar" lang="ar">مقارنة النصوص</span><span class="t-en" lang="en">Text diff</span></a></li><li><a href="base64"><span class="t-ar" lang="ar">ترميز Base64</span><span class="t-en" lang="en">Base64</span></a></li><li><a href="code-check"><span class="t-ar" lang="ar">فاحص الكود</span><span class="t-en" lang="en">Code checker</span></a></li></ul>
+  <p class="dlrow"><a class="btn btn-gold" href="../tools/json"><span class="t-ar" lang="ar">افتح الأداة</span><span class="t-en" lang="en">Open the tool</span></a><a class="btn btn-ghost" href="../guides"><span class="t-ar" lang="ar">كل الأدلة</span><span class="t-en" lang="en">All guides</span></a></p>
+</main>
+<footer class="ftr">
+  <div class="wrap ftr-in">
+    <div class="ftr-brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x=".5" y=".5" width="33" height="33" rx="9" fill="#1B2240" stroke="rgba(255,255,255,.14)"/><circle cx="14.8" cy="14.8" r="7.4" fill="none" stroke="#FFD54A" stroke-width="2.6"/><path d="M14.8 9.6l4.6 1.8v4.1c0 2.8-2.1 4.8-4.6 5.8-2.5-1-4.6-3-4.6-5.8v-4.1z" fill="#FFD54A"/><path d="M12.5 14.6l1.8 1.9 3.1-3.5" fill="none" stroke="#12172B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.8 20.8 26.4 26.4" stroke="#FFD54A" stroke-width="3" stroke-linecap="round"/></svg><span>Last Site Check</span></div>
+    <div class="ftr-links"><a href="/guides"><span class="t-ar" lang="ar">الأدلة</span><span class="t-en" lang="en">Guides</span></a><a href="/articles"><span class="t-ar" lang="ar">مقالات</span><span class="t-en" lang="en">Articles</span></a>
+      <a href="../checks"><span class="t-ar" lang="ar">ما الذي نفحصه</span><span class="t-en" lang="en">What we check</span></a><a href="../stats"><span class="t-ar" lang="ar">إحصاءات</span><span class="t-en" lang="en">Stats</span></a><a href="../about"><span class="t-ar" lang="ar">عن الموقع</span><span class="t-en" lang="en">About</span></a><a href="../privacy"><span class="t-ar" lang="ar">الخصوصية</span><span class="t-en" lang="en">Privacy</span></a><a href="../terms"><span class="t-ar" lang="ar">الشروط</span><span class="t-en" lang="en">Terms</span></a><a href="https://impostersquad.pages.dev/" target="_blank" rel="noopener"><span class="t-ar" lang="ar">إمبوستر سكواد</span><span class="t-en" lang="en">Imposter Squad</span></a>
+    </div>
+    <p class="ftr-cc">© <span id="yr">2026</span> Last Site Check</p>
+    <p class="ftr-credit"><span class="t-ar" lang="ar">المحرّكات: <a href="https://lame.sourceforge.net" target="_blank" rel="noopener">LAME</a> و<a href="https://github.com/Vanilagy/mediabunny" target="_blank" rel="noopener">MediaBunny</a>، والتراخيص في <a href="/vendor/LICENSES.md">LICENSES.md</a>.</span><span class="t-en" lang="en">Engines: <a href="https://lame.sourceforge.net" target="_blank" rel="noopener">LAME</a> and <a href="https://github.com/Vanilagy/mediabunny" target="_blank" rel="noopener">MediaBunny</a>, licences in <a href="/vendor/LICENSES.md">LICENSES.md</a>.</span></p>
+  </div>
+</footer>
+<script src="/site.js" defer></script>
+</body>
+</html>

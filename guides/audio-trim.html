@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://last-site-check.pages.dev/abdelrahmanyoussef610/guides/audio-trim">
+<meta name="author" content="Abdelrahman Youssef">
+<meta name="creator" content="Abdelrahman Youssef">
+<meta name="publisher" content="Abdelrahman Youssef">
+<link rel="author" href="https://last-site-check.pages.dev/abdelrahmanyoussef610/about.html">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-ar="قص مقطع صوتي: دليل الأداة - Last Site Check" data-en="Trimming audio: the tool guide - Last Site Check">قص مقطع صوتي: دليل الأداة - Last Site Check</title>
+<meta name="description" data-ar="كيف تقص مقطعًا من ملف صوتي أو فيديو داخل المتصفح، وتختار الصيغة والجودة، وتتجنب أشهر أخطاء القص." data-en="How to cut a section from an audio or video file in the browser, choose the format and quality, and avoid the usual trimming mistakes." content="كيف تقص مقطعًا من ملف صوتي أو فيديو داخل المتصفح، وتختار الصيغة والجودة، وتتجنب أشهر أخطاء القص.">
+<meta name="theme-color" content="#080C1A">
+<meta property="og:site_name" content="Last Site Check">
+<meta property="og:title" content="قص مقطع صوتي: دليل الأداة - Last Site Check">
+<meta property="og:description" content="كيف تقص مقطعًا من ملف صوتي أو فيديو داخل المتصفح، وتختار الصيغة والجودة، وتتجنب أشهر أخطاء القص.">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://last-site-check.pages.dev/abdelrahmanyoussef610/guides/audio-trim">
+<meta property="og:image" content="https://last-site-check.pages.dev/abdelrahmanyoussef610/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Last Site Check">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="قص مقطع صوتي: دليل الأداة - Last Site Check">
+<meta name="twitter:description" content="كيف تقص مقطعًا من ملف صوتي أو فيديو داخل المتصفح، وتختار الصيغة والجودة، وتتجنب أشهر أخطاء القص.">
+<meta name="twitter:image" content="https://last-site-check.pages.dev/abdelrahmanyoussef610/og.png">
+<meta name="twitter:image:alt" content="Last Site Check">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
+<link rel="apple-touch-icon" sizes="1024x1024" href="/icon-1024.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<script src='/lang.js'></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": [
+    "ar",
+    "en"
+  ],
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "لماذا خرج الملف مختلف الطول؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "الترميز يضيف أجزاء صغيرة في الطرفين. الفرق عادة أقل من عُشر ثانية، ويكبر قليلًا في الملفات الطويلة."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل أفقد الجودة إن قصصت مرات كثيرة؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "نعم مع MP3، لأن كل قص يعيد الترميز. اقصص مرة واحدة من الملف الأصلي، أو استخدم WAV إن كنت ستعدّل كثيرًا."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل يعمل مع فيديو كبير؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "يفكّ الصوت من الفيديو أولًا، فالمدة أهم من الحجم. الفيديوهات الطويلة جدًا قد تتوقف بسبب الذاكرة."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل يعمل مع تسجيل طويل؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "يعمل، لكن الطول يستهلك الذاكرة. لتسجيل ساعة، اقصص الجزء الذي تريده في خطوة واحدة بدل تجربة نطاقات كثيرة."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body data-page="guides">
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="../"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x=".5" y=".5" width="33" height="33" rx="9" fill="#1B2240" stroke="rgba(255,255,255,.14)"/><circle cx="14.8" cy="14.8" r="7.2" fill="none" stroke="#FFD54A" stroke-width="2.6"/><path d="M11.7 14.9l2.3 2.4 4.2-4.8" fill="none" stroke="#FFD54A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.3 20.3 26.3 26.3" stroke="#FFD54A" stroke-width="3.2" stroke-linecap="round"/></svg><span>Last Site Check</span></a>
+    <nav class="nav" aria-label="menu"><a class="nav-a" href="../"><span class="t-ar" lang="ar">الأدوات</span><span class="t-en" lang="en">Tools</span></a><a class="nav-a" href="../check"><span class="t-ar" lang="ar">الفحص</span><span class="t-en" lang="en">Check</span></a><a class="nav-a" href="../stats"><span class="t-ar" lang="ar">الإحصائيات</span><span class="t-en" lang="en">Stats</span></a><a class="nav-a" href="../designs"><span class="t-ar" lang="ar">تصاميم</span><span class="t-en" lang="en">Designs</span></a><a class="nav-a" href="../projects"><span class="t-ar" lang="ar">المشاريع</span><span class="t-en" lang="en">Projects</span></a><a class="nav-a" href="../about"><span class="t-ar" lang="ar">عن الموقع</span><span class="t-en" lang="en">About</span></a></nav>
+    <button class="langbtn" id="langbtn" type="button" aria-label="language">EN</button>
+  </div>
+</header>
+<main class="wrap sec prose">
+  <p class="page-sub"><span class="t-ar" lang="ar"><a href="../guides">الأدلة</a> · <a href="../tools/audio-trim">قص مقطع صوتي</a></span><span class="t-en" lang="en"><a href="../guides">Guides</a> · <a href="../tools/audio-trim">Trim audio</a></span></p>
+  <h1 class="page-h"><span class="t-ar" lang="ar">قص مقطع من ملف صوتي</span><span class="t-en" lang="en">Cutting a section out of an audio file</span></h1>
+  <p class="lead"><span class="t-ar" lang="ar">تحتاج ثلاثون ثانية من تسجيل مدته عشر دقائق: للرسالة الصوتية، أو لنغمة، أو لدليل قصير. القص هنا يعني أن تحدد الثانية التي تبدأ منها والتي تنتهي عندها، ويخرج الملف بالمقطع وحده. كل شيء داخل الصفحة، والملف الأصلي يبقى كما هو على جهازك.</span><span class="t-en" lang="en">You need thirty seconds out of a ten-minute recording: for a voice message, a ringtone, or a short guide. Trimming here means naming the second it starts and the second it ends, and getting a file with only that section. Everything runs in the page, and the original stays untouched on your device.</span></p>
+  <div class="card"><ul><li><span class="t-ar" lang="ar">من الثانية وإلى الثانية، بدقة أجزاء الثانية.</span><span class="t-en" lang="en">From a second to a second, with sub-second precision.</span></li><li><span class="t-ar" lang="ar">الصيغة MP3 أو WAV، وجودة MP3: 128 أو 192 أو 320.</span><span class="t-en" lang="en">MP3 or WAV, and MP3 quality at 128, 192 or 320 kbps.</span></li><li><span class="t-ar" lang="ar">يقرأ ملفات الصوت والفيديو معًا.</span><span class="t-en" lang="en">It reads audio files and video files alike.</span></li></ul></div>
+  <h2><span class="t-ar" lang="ar">كيف تستخدمها، خطوة بخطوة</span><span class="t-en" lang="en">How to use it, step by step</span></h2>
+  <div class="steps"><div class="step"><b><span class="t-ar" lang="ar">أضف الملف</span><span class="t-en" lang="en">Add the file</span></b><span><span class="t-ar" lang="ar">اسحب ملفًا صوتيًا أو مقطع فيديو؛ الأداة تأخذ المسار الصوتي من الفيديو إن كان هو ما عندك.</span><span class="t-en" lang="en">Drag in an audio file or a video; if the video is what you have, the tool takes its audio track.</span></span></div><div class="step"><b><span class="t-ar" lang="ar">اكتب البداية والنهاية</span><span class="t-en" lang="en">Type the start and the end</span></b><span><span class="t-ar" lang="ar">بالثواني: 12.5 يعني الثانية الثانية عشرة ونصف. اترك مسافة صغيرة قبل الكلام وبعده، فالصوت يبدأ غالبًا قبل ما تظنه.</span><span class="t-en" lang="en">In seconds: 12.5 means twelve and a half seconds in. Leave a small margin before and after the speech, because sound usually starts earlier than you think.</span></span></div><div class="step"><b><span class="t-ar" lang="ar">اختر الصيغة والجودة</span><span class="t-en" lang="en">Choose format and quality</span></b><span><span class="t-ar" lang="ar">MP3 بحجم أصغر ويُقبل في كل مكان، وWAV بلا فقد لكنه أكبر بكثير. جودة 192 كيلوبت مناسبة للكلام.</span><span class="t-en" lang="en">MP3 is smaller and accepted everywhere; WAV loses nothing but is far larger. 192 kbps suits speech.</span></span></div><div class="step"><b><span class="t-ar" lang="ar">اقصص واستمع</span><span class="t-en" lang="en">Trim and listen</span></b><span><span class="t-ar" lang="ar">اضغط «اقصص المقطع» ونزّل الناتج، ثم استمع إلى أوله وآخره. أشهر خطأ هو قطع أول كلمة أو آخرها.</span><span class="t-en" lang="en">Press Trim, download the result, and listen to its start and its end. The most common mistake is clipping the first or last word.</span></span></div></div>
+  <h2><span class="t-ar" lang="ar">حدود الأداة</span><span class="t-en" lang="en">Where the tool stops</span></h2>
+  <ul><li><span class="t-ar" lang="ar">يعيد الترميز عند القص، فـ MP3 يُعاد ترميزه ويخسر القليل من الجودة في كل مرة.</span><span class="t-en" lang="en">It re-encodes when trimming, so an MP3 loses a little quality every time you trim it.</span></li><li><span class="t-ar" lang="ar">لا ينظّف الصوت ولا يزيل الضجيج ولا يوازن المستوى.</span><span class="t-en" lang="en">It does not clean audio, remove noise or level the volume.</span></li><li><span class="t-ar" lang="ar">لا يعمل مع الملفات المحمية أو الصيغ التي لا يفكّها المتصفح، ويقول ذلك بدل إنتاج ملف تالف.</span><span class="t-en" lang="en">It does not handle protected files or formats the browser cannot decode, and says so instead of producing a broken file.</span></li><li><span class="t-ar" lang="ar">وإن كان الملف سيُحوّل إلى صيغة أخرى بعد القص، فاختر WAV هنا ثم حوّل في النهاية: قصّ MP3 ثم تحويله يعني ترميزين متتاليين، والقص في WAV لا يخسر شيئًا في الخطوة الأولى.</span><span class="t-en" lang="en">If the file will change format after trimming, cut in WAV here and convert at the end: trimming an MP3 and then converting it means two encodes in a row, while cutting in WAV loses nothing at the first step.</span></li></ul>
+  <h2><span class="t-ar" lang="ar">إن لم تعمل كما تتوقع</span><span class="t-en" lang="en">If it does not work as expected</span></h2>
+  <p><span class="t-ar" lang="ar">إن خرج المقطع أطول أو أقصر قليلًا، فذلك فرق الترميز عند الطرفين، وعادة أقل من عُشر ثانية. وإن جاء صامتًا، فالنطاق الذي كتبته يقع في جزء فارغ من التسجيل: استمع إلى الأصل لتحديد الثواني الصحيحة.</span><span class="t-en" lang="en">If the clip comes out slightly longer or shorter, that is the encoder at both ends and usually under a tenth of a second. If it comes out silent, your range falls on an empty part of the recording: listen to the original to find the right seconds.</span></p>
+  <h2><span class="t-ar" lang="ar">أسئلة شائعة</span><span class="t-en" lang="en">Questions people ask</span></h2>
+  <div class="card"><h3><span class="t-ar" lang="ar">لماذا خرج الملف مختلف الطول؟</span><span class="t-en" lang="en">Why is the result a different length?</span></h3><p><span class="t-ar" lang="ar">الترميز يضيف أجزاء صغيرة في الطرفين. الفرق عادة أقل من عُشر ثانية، ويكبر قليلًا في الملفات الطويلة.</span><span class="t-en" lang="en">Encoding adds small pieces at both ends. The difference is usually under a tenth of a second and grows slightly in long files.</span></p><h3><span class="t-ar" lang="ar">هل أفقد الجودة إن قصصت مرات كثيرة؟</span><span class="t-en" lang="en">Do I lose quality if I trim repeatedly?</span></h3><p><span class="t-ar" lang="ar">نعم مع MP3، لأن كل قص يعيد الترميز. اقصص مرة واحدة من الملف الأصلي، أو استخدم WAV إن كنت ستعدّل كثيرًا.</span><span class="t-en" lang="en">Yes with MP3, because each trim re-encodes. Trim once from the original, or work in WAV if you plan many edits.</span></p><h3><span class="t-ar" lang="ar">هل يعمل مع فيديو كبير؟</span><span class="t-en" lang="en">Does it work with a large video?</span></h3><p><span class="t-ar" lang="ar">يفكّ الصوت من الفيديو أولًا، فالمدة أهم من الحجم. الفيديوهات الطويلة جدًا قد تتوقف بسبب الذاكرة.</span><span class="t-en" lang="en">It decodes the audio track first, so length matters more than file size. Very long videos may stop because of memory.</span></p><h3><span class="t-ar" lang="ar">هل يعمل مع تسجيل طويل؟</span><span class="t-en" lang="en">Does it work with a long recording?</span></h3><p><span class="t-ar" lang="ar">يعمل، لكن الطول يستهلك الذاكرة. لتسجيل ساعة، اقصص الجزء الذي تريده في خطوة واحدة بدل تجربة نطاقات كثيرة.</span><span class="t-en" lang="en">It does, but length uses memory. For an hour-long file, cut the section you want in one pass rather than trying many ranges.</span></p></div>
+  <h2><span class="t-ar" lang="ar">أدوات قريبة منها</span><span class="t-en" lang="en">Tools that go with it</span></h2>
+  <ul><li><a href="audio-convert"><span class="t-ar" lang="ar">تحويل صيغ الصوت</span><span class="t-en" lang="en">Convert audio</span></a></li><li><a href="audio-speed"><span class="t-ar" lang="ar">سرعة الصوت</span><span class="t-en" lang="en">Audio speed</span></a></li><li><a href="video-audio"><span class="t-ar" lang="ar">استخراج الصوت من فيديو</span><span class="t-en" lang="en">Audio from video</span></a></li></ul>
+  <p class="dlrow"><a class="btn btn-gold" href="../tools/audio-trim"><span class="t-ar" lang="ar">افتح الأداة</span><span class="t-en" lang="en">Open the tool</span></a><a class="btn btn-ghost" href="../guides"><span class="t-ar" lang="ar">كل الأدلة</span><span class="t-en" lang="en">All guides</span></a></p>
+</main>
+<footer class="ftr">
+  <div class="wrap ftr-in">
+    <div class="ftr-brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x=".5" y=".5" width="33" height="33" rx="9" fill="#1B2240" stroke="rgba(255,255,255,.14)"/><circle cx="14.8" cy="14.8" r="7.4" fill="none" stroke="#FFD54A" stroke-width="2.6"/><path d="M14.8 9.6l4.6 1.8v4.1c0 2.8-2.1 4.8-4.6 5.8-2.5-1-4.6-3-4.6-5.8v-4.1z" fill="#FFD54A"/><path d="M12.5 14.6l1.8 1.9 3.1-3.5" fill="none" stroke="#12172B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.8 20.8 26.4 26.4" stroke="#FFD54A" stroke-width="3" stroke-linecap="round"/></svg><span>Last Site Check</span></div>
+    <div class="ftr-links"><a href="/guides"><span class="t-ar" lang="ar">الأدلة</span><span class="t-en" lang="en">Guides</span></a><a href="/articles"><span class="t-ar" lang="ar">مقالات</span><span class="t-en" lang="en">Articles</span></a>
+      <a href="../checks"><span class="t-ar" lang="ar">ما الذي نفحصه</span><span class="t-en" lang="en">What we check</span></a><a href="../stats"><span class="t-ar" lang="ar">إحصاءات</span><span class="t-en" lang="en">Stats</span></a><a href="../about"><span class="t-ar" lang="ar">عن الموقع</span><span class="t-en" lang="en">About</span></a><a href="../privacy"><span class="t-ar" lang="ar">الخصوصية</span><span class="t-en" lang="en">Privacy</span></a><a href="../terms"><span class="t-ar" lang="ar">الشروط</span><span class="t-en" lang="en">Terms</span></a><a href="https://impostersquad.pages.dev/" target="_blank" rel="noopener"><span class="t-ar" lang="ar">إمبوستر سكواد</span><span class="t-en" lang="en">Imposter Squad</span></a>
+    </div>
+    <p class="ftr-cc">© <span id="yr">2026</span> Last Site Check</p>
+    <p class="ftr-credit"><span class="t-ar" lang="ar">المحرّكات: <a href="https://lame.sourceforge.net" target="_blank" rel="noopener">LAME</a> و<a href="https://github.com/Vanilagy/mediabunny" target="_blank" rel="noopener">MediaBunny</a>، والتراخيص في <a href="/vendor/LICENSES.md">LICENSES.md</a>.</span><span class="t-en" lang="en">Engines: <a href="https://lame.sourceforge.net" target="_blank" rel="noopener">LAME</a> and <a href="https://github.com/Vanilagy/mediabunny" target="_blank" rel="noopener">MediaBunny</a>, licences in <a href="/vendor/LICENSES.md">LICENSES.md</a>.</span></p>
+  </div>
+</footer>
+<script src="/site.js" defer></script>
+</body>
+</html>

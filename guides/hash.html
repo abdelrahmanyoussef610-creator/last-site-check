@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://last-site-check.pages.dev/abdelrahmanyoussef610/guides/hash">
+<meta name="author" content="Abdelrahman Youssef">
+<meta name="creator" content="Abdelrahman Youssef">
+<meta name="publisher" content="Abdelrahman Youssef">
+<link rel="author" href="https://last-site-check.pages.dev/abdelrahmanyoussef610/about.html">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-ar="مولّد الهاش: دليل الأداة - Last Site Check" data-en="Hash generator: the tool guide - Last Site Check">مولّد الهاش: دليل الأداة - Last Site Check</title>
+<meta name="description" data-ar="كيف تحسب MD5 وSHA-1 وSHA-256 وSHA-384 وSHA-512 لنص أو ملف داخل المتصفح، وأي واحدة تستخدم، وما لا يخبرك به الهاش." data-en="How to compute MD5, SHA-1, SHA-256, SHA-384 and SHA-512 for text or a file in the browser, which one to use, and what a hash does not tell you." content="كيف تحسب MD5 وSHA-1 وSHA-256 وSHA-384 وSHA-512 لنص أو ملف داخل المتصفح، وأي واحدة تستخدم، وما لا يخبرك به الهاش.">
+<meta name="theme-color" content="#080C1A">
+<meta property="og:site_name" content="Last Site Check">
+<meta property="og:title" content="مولّد الهاش: دليل الأداة - Last Site Check">
+<meta property="og:description" content="كيف تحسب MD5 وSHA-1 وSHA-256 وSHA-384 وSHA-512 لنص أو ملف داخل المتصفح، وأي واحدة تستخدم، وما لا يخبرك به الهاش.">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://last-site-check.pages.dev/abdelrahmanyoussef610/guides/hash">
+<meta property="og:image" content="https://last-site-check.pages.dev/abdelrahmanyoussef610/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Last Site Check">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="مولّد الهاش: دليل الأداة - Last Site Check">
+<meta name="twitter:description" content="كيف تحسب MD5 وSHA-1 وSHA-256 وSHA-384 وSHA-512 لنص أو ملف داخل المتصفح، وأي واحدة تستخدم، وما لا يخبرك به الهاش.">
+<meta name="twitter:image" content="https://last-site-check.pages.dev/abdelrahmanyoussef610/og.png">
+<meta name="twitter:image:alt" content="Last Site Check">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
+<link rel="apple-touch-icon" sizes="1024x1024" href="/icon-1024.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<script src='/lang.js'></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": [
+    "ar",
+    "en"
+  ],
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "أي دالة أستخدم للتحقق من تنزيل؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SHA-256، وهي الأكثر شيوعًا اليوم. إن نشر الموقع SHA-512 فاستخدمها؛ الاثنتان آمنتان."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "لماذا تختلف البصمة بين موقعي وأداتي؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "غالبًا لأن الملف تغيّر أثناء التنزيل، أو لأن أحد الطرفين يقرأ الملف بطريقة مختلفة. أعد التنزيل، ثم قارن بطول البصمة أولًا."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل يمكن استرجاع النص من الهاش؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "لا. الهاش اتجاه واحد. أما كلمات المرور القصيرة والشائعة فيمكن تخمينها بجدول بصمات جاهز، ولذلك تُضاف إليها ملح."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل يمكن حساب البصمة لعدة ملفات معًا؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "لا، ملف واحد في المرة. للحصول على بصمة مجموعة، احسب كل ملف على حدة أو استخدم أداة سطر أوامر."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body data-page="guides">
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="../"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x=".5" y=".5" width="33" height="33" rx="9" fill="#1B2240" stroke="rgba(255,255,255,.14)"/><circle cx="14.8" cy="14.8" r="7.2" fill="none" stroke="#FFD54A" stroke-width="2.6"/><path d="M11.7 14.9l2.3 2.4 4.2-4.8" fill="none" stroke="#FFD54A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.3 20.3 26.3 26.3" stroke="#FFD54A" stroke-width="3.2" stroke-linecap="round"/></svg><span>Last Site Check</span></a>
+    <nav class="nav" aria-label="menu"><a class="nav-a" href="../"><span class="t-ar" lang="ar">الأدوات</span><span class="t-en" lang="en">Tools</span></a><a class="nav-a" href="../check"><span class="t-ar" lang="ar">الفحص</span><span class="t-en" lang="en">Check</span></a><a class="nav-a" href="../stats"><span class="t-ar" lang="ar">الإحصائيات</span><span class="t-en" lang="en">Stats</span></a><a class="nav-a" href="../designs"><span class="t-ar" lang="ar">تصاميم</span><span class="t-en" lang="en">Designs</span></a><a class="nav-a" href="../projects"><span class="t-ar" lang="ar">المشاريع</span><span class="t-en" lang="en">Projects</span></a><a class="nav-a" href="../about"><span class="t-ar" lang="ar">عن الموقع</span><span class="t-en" lang="en">About</span></a></nav>
+    <button class="langbtn" id="langbtn" type="button" aria-label="language">EN</button>
+  </div>
+</header>
+<main class="wrap sec prose">
+  <p class="page-sub"><span class="t-ar" lang="ar"><a href="../guides">الأدلة</a> · <a href="../tools/hash">مولّد الهاش</a></span><span class="t-en" lang="en"><a href="../guides">Guides</a> · <a href="../tools/hash">Hash generator</a></span></p>
+  <h1 class="page-h"><span class="t-ar" lang="ar">حساب بصمة الملف (الهاش)</span><span class="t-en" lang="en">Computing a file's hash</span></h1>
+  <p class="lead"><span class="t-ar" lang="ar">الهاش بصمة رياضية للنص أو الملف: أي تغيير فيه، ولو حرفًا واحدًا، يعطي بصمة مختلفة تمامًا. به تتحقق أن ملفًا نزل سليمًا، أو أن نسختين متطابقتان فعلًا، أو أن نصًا لم يتغيّر في الطريق. الأداة تحسب خمس دوال شائعة لنص أو لملف، والملف يُقرأ داخل الصفحة ولا يُرفع.</span><span class="t-en" lang="en">A hash is a mathematical fingerprint of text or a file: change one character and the fingerprint changes completely. It is how you check that a download arrived intact, that two copies really match, or that a text was not altered on the way. The tool computes five common functions for text or a file, and the file is read inside the page without being uploaded.</span></p>
+  <div class="card"><ul><li><span class="t-ar" lang="ar">خمس دوال: MD5، SHA-1، SHA-256، SHA-384، SHA-512.</span><span class="t-en" lang="en">Five functions: MD5, SHA-1, SHA-256, SHA-384, SHA-512.</span></li><li><span class="t-ar" lang="ar">نص أو ملف، والملف لا يخرج من جهازك.</span><span class="t-en" lang="en">Text or a file, and the file never leaves your device.</span></li><li><span class="t-ar" lang="ar">النتيجة تظهر لكل الدوال مرة واحدة للمقارنة.</span><span class="t-en" lang="en">All five results appear at once so you can compare.</span></li></ul></div>
+  <h2><span class="t-ar" lang="ar">كيف تستخدمها، خطوة بخطوة</span><span class="t-en" lang="en">How to use it, step by step</span></h2>
+  <div class="steps"><div class="step"><b><span class="t-ar" lang="ar">اختر النص أو الملف</span><span class="t-en" lang="en">Choose text or a file</span></b><span><span class="t-ar" lang="ar">اكتب النص في الخانة، أو اختر ملفًا. للملفات الكبيرة قد تأخذ الحسبة ثوانيَ، وهذا طبيعي.</span><span class="t-en" lang="en">Type the text in the box, or pick a file. A large file may take a few seconds, which is normal.</span></span></div><div class="step"><b><span class="t-ar" lang="ar">احسب البصمات</span><span class="t-en" lang="en">Compute the hashes</span></b><span><span class="t-ar" lang="ar">اضغط «احسب البصمات». تظهر الخمسة معًا، وكل واحدة بطولها المعروف: 32 لـ MD5 و64 لـ SHA-256.</span><span class="t-en" lang="en">Press Compute. All five appear together, each with its known length: 32 characters for MD5 and 64 for SHA-256.</span></span></div><div class="step"><b><span class="t-ar" lang="ar">قارن بحرفية</span><span class="t-en" lang="en">Compare exactly</span></b><span><span class="t-ar" lang="ar">قارن البصمة بالبصمة المنشورة حرفًا بحرف. حالة الأحرف لا تهم، لكن أي حرف ناقص أو زائد يعني ملفًا مختلفًا.</span><span class="t-en" lang="en">Compare against the published hash character by character. Letter case does not matter, but one missing or extra character means a different file.</span></span></div><div class="step"><b><span class="t-ar" lang="ar">اختر الدالة المناسبة</span><span class="t-en" lang="en">Pick the right function</span></b><span><span class="t-ar" lang="ar">لأي غرض أمني أو للتحقق من تنزيل استخدم SHA-256 أو أعلى. MD5 وSHA-1 للتوافق مع أنظمة قديمة فقط.</span><span class="t-en" lang="en">For any security purpose or a download check, use SHA-256 or higher. MD5 and SHA-1 are for compatibility with old systems only.</span></span></div></div>
+  <h2><span class="t-ar" lang="ar">حدود الأداة</span><span class="t-en" lang="en">Where the tool stops</span></h2>
+  <ul><li><span class="t-ar" lang="ar">MD5 وSHA-1 مكسورتان عمليًا: يمكن صناعة ملفين مختلفين لهما البصمة نفسها، فلا تستخدمهما للحماية.</span><span class="t-en" lang="en">MD5 and SHA-1 are practically broken: two different files can be made with the same fingerprint, so do not use them for protection.</span></li><li><span class="t-ar" lang="ar">الهاش لا يشفّر ولا يخفي: لا يمكن استرجاع النص منه، لكن نصًا شائعًا يمكن تخمينه بسهولة بمقارنة البصمات.</span><span class="t-en" lang="en">A hash is not encryption: the text cannot be recovered from it, but a common password can be guessed by comparing hashes.</span></li><li><span class="t-ar" lang="ar">لا يوقّع الملف ولا يثبت مصدره: يثبت فقط أن المحتوى لم يتغيّر عمّا حسبت منه.</span><span class="t-en" lang="en">It does not sign the file or prove where it came from; it only shows the content has not changed since that hash was taken.</span></li><li><span class="t-ar" lang="ar">وإن كان الملف سيُنقل بعد حساب البصمة، فاحسبها من النسخة التي ستُرسل بالضبط: نسخ الملف عبر قرص أو برنامج ضغط قد يغيّر بايتاته، والبصمة عندها تختلف ولو كان المحتوى يبدو واحدًا.</span><span class="t-en" lang="en">If the file will be moved after hashing, compute the hash from the exact copy you will send: copying it through a drive or a compression tool can change its bytes, and the hash then differs even when the content looks identical.</span></li></ul>
+  <h2><span class="t-ar" lang="ar">إن لم تعمل كما تتوقع</span><span class="t-en" lang="en">If it does not work as expected</span></h2>
+  <p><span class="t-ar" lang="ar">إن اختلفت البصمة عن المنشورة، فأعد تنزيل الملف أولًا: التنزيل الناقص يغيّر البصمة. وإن اختلفت في ملف نصي، فتحقق من نهايات الأسطر: ملفات Windows وUnix تعطي بصمات مختلفة لنص يبدو واحدًا.</span><span class="t-en" lang="en">If the hash differs from the published one, download the file again: an incomplete download changes it. If it differs for a text file, check the line endings: Windows and Unix files give different hashes for text that looks identical.</span></p>
+  <h2><span class="t-ar" lang="ar">أسئلة شائعة</span><span class="t-en" lang="en">Questions people ask</span></h2>
+  <div class="card"><h3><span class="t-ar" lang="ar">أي دالة أستخدم للتحقق من تنزيل؟</span><span class="t-en" lang="en">Which function should I use to check a download?</span></h3><p><span class="t-ar" lang="ar">SHA-256، وهي الأكثر شيوعًا اليوم. إن نشر الموقع SHA-512 فاستخدمها؛ الاثنتان آمنتان.</span><span class="t-en" lang="en">SHA-256, the most common today. If the site published a SHA-512, use that; both are safe.</span></p><h3><span class="t-ar" lang="ar">لماذا تختلف البصمة بين موقعي وأداتي؟</span><span class="t-en" lang="en">Why does my hash differ from the site's?</span></h3><p><span class="t-ar" lang="ar">غالبًا لأن الملف تغيّر أثناء التنزيل، أو لأن أحد الطرفين يقرأ الملف بطريقة مختلفة. أعد التنزيل، ثم قارن بطول البصمة أولًا.</span><span class="t-en" lang="en">Usually because the file changed during download, or one side is reading it differently. Download again, then compare the hash lengths first.</span></p><h3><span class="t-ar" lang="ar">هل يمكن استرجاع النص من الهاش؟</span><span class="t-en" lang="en">Can text be recovered from a hash?</span></h3><p><span class="t-ar" lang="ar">لا. الهاش اتجاه واحد. أما كلمات المرور القصيرة والشائعة فيمكن تخمينها بجدول بصمات جاهز، ولذلك تُضاف إليها ملح.</span><span class="t-en" lang="en">No. A hash is one-way. Short, common passwords can still be guessed from a table of known hashes, which is why passwords get a salt.</span></p><h3><span class="t-ar" lang="ar">هل يمكن حساب البصمة لعدة ملفات معًا؟</span><span class="t-en" lang="en">Can it hash several files at once?</span></h3><p><span class="t-ar" lang="ar">لا، ملف واحد في المرة. للحصول على بصمة مجموعة، احسب كل ملف على حدة أو استخدم أداة سطر أوامر.</span><span class="t-en" lang="en">No, one file at a time. For a set, hash each file separately or use a command-line tool.</span></p></div>
+  <h2><span class="t-ar" lang="ar">أدوات قريبة منها</span><span class="t-en" lang="en">Tools that go with it</span></h2>
+  <ul><li><a href="base64"><span class="t-ar" lang="ar">ترميز Base64</span><span class="t-en" lang="en">Base64</span></a></li><li><a href="uuid"><span class="t-ar" lang="ar">مولّد UUID</span><span class="t-en" lang="en">UUID generator</span></a></li><li><a href="code-check"><span class="t-ar" lang="ar">فاحص الكود</span><span class="t-en" lang="en">Code checker</span></a></li></ul>
+  <p class="dlrow"><a class="btn btn-gold" href="../tools/hash"><span class="t-ar" lang="ar">افتح الأداة</span><span class="t-en" lang="en">Open the tool</span></a><a class="btn btn-ghost" href="../guides"><span class="t-ar" lang="ar">كل الأدلة</span><span class="t-en" lang="en">All guides</span></a></p>
+</main>
+<footer class="ftr">
+  <div class="wrap ftr-in">
+    <div class="ftr-brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x=".5" y=".5" width="33" height="33" rx="9" fill="#1B2240" stroke="rgba(255,255,255,.14)"/><circle cx="14.8" cy="14.8" r="7.4" fill="none" stroke="#FFD54A" stroke-width="2.6"/><path d="M14.8 9.6l4.6 1.8v4.1c0 2.8-2.1 4.8-4.6 5.8-2.5-1-4.6-3-4.6-5.8v-4.1z" fill="#FFD54A"/><path d="M12.5 14.6l1.8 1.9 3.1-3.5" fill="none" stroke="#12172B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.8 20.8 26.4 26.4" stroke="#FFD54A" stroke-width="3" stroke-linecap="round"/></svg><span>Last Site Check</span></div>
+    <div class="ftr-links"><a href="/guides"><span class="t-ar" lang="ar">الأدلة</span><span class="t-en" lang="en">Guides</span></a><a href="/articles"><span class="t-ar" lang="ar">مقالات</span><span class="t-en" lang="en">Articles</span></a>
+      <a href="../checks"><span class="t-ar" lang="ar">ما الذي نفحصه</span><span class="t-en" lang="en">What we check</span></a><a href="../stats"><span class="t-ar" lang="ar">إحصاءات</span><span class="t-en" lang="en">Stats</span></a><a href="../about"><span class="t-ar" lang="ar">عن الموقع</span><span class="t-en" lang="en">About</span></a><a href="../privacy"><span class="t-ar" lang="ar">الخصوصية</span><span class="t-en" lang="en">Privacy</span></a><a href="../terms"><span class="t-ar" lang="ar">الشروط</span><span class="t-en" lang="en">Terms</span></a><a href="https://impostersquad.pages.dev/" target="_blank" rel="noopener"><span class="t-ar" lang="ar">إمبوستر سكواد</span><span class="t-en" lang="en">Imposter Squad</span></a>
+    </div>
+    <p class="ftr-cc">© <span id="yr">2026</span> Last Site Check</p>
+    <p class="ftr-credit"><span class="t-ar" lang="ar">المحرّكات: <a href="https://lame.sourceforge.net" target="_blank" rel="noopener">LAME</a> و<a href="https://github.com/Vanilagy/mediabunny" target="_blank" rel="noopener">MediaBunny</a>، والتراخيص في <a href="/vendor/LICENSES.md">LICENSES.md</a>.</span><span class="t-en" lang="en">Engines: <a href="https://lame.sourceforge.net" target="_blank" rel="noopener">LAME</a> and <a href="https://github.com/Vanilagy/mediabunny" target="_blank" rel="noopener">MediaBunny</a>, licences in <a href="/vendor/LICENSES.md">LICENSES.md</a>.</span></p>
+  </div>
+</footer>
+<script src="/site.js" defer></script>
+</body>
+</html>

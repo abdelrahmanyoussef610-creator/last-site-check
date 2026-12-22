@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://last-site-check.pages.dev/abdelrahmanyoussef610/guides/url">
+<meta name="author" content="Abdelrahman Youssef">
+<meta name="creator" content="Abdelrahman Youssef">
+<meta name="publisher" content="Abdelrahman Youssef">
+<link rel="author" href="https://last-site-check.pages.dev/abdelrahmanyoussef610/about.html">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-ar="ترميز الروابط: دليل الأداة - Last Site Check" data-en="URL encoding: the tool guide - Last Site Check">ترميز الروابط: دليل الأداة - Last Site Check</title>
+<meta name="description" data-ar="كيف ترمّز رابطًا أو جزءًا منه وتفكّ ترميزه، وكيف تفصل معاملات الاستعلام وتقرأها، وأكثر الأخطاء شيوعًا في الروابط العربية." data-en="How to encode a link or part of one and decode it back, how to split and read query parameters, and the most common mistakes with Arabic links." content="كيف ترمّز رابطًا أو جزءًا منه وتفكّ ترميزه، وكيف تفصل معاملات الاستعلام وتقرأها، وأكثر الأخطاء شيوعًا في الروابط العربية.">
+<meta name="theme-color" content="#080C1A">
+<meta property="og:site_name" content="Last Site Check">
+<meta property="og:title" content="ترميز الروابط: دليل الأداة - Last Site Check">
+<meta property="og:description" content="كيف ترمّز رابطًا أو جزءًا منه وتفكّ ترميزه، وكيف تفصل معاملات الاستعلام وتقرأها، وأكثر الأخطاء شيوعًا في الروابط العربية.">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://last-site-check.pages.dev/abdelrahmanyoussef610/guides/url">
+<meta property="og:image" content="https://last-site-check.pages.dev/abdelrahmanyoussef610/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Last Site Check">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ترميز الروابط: دليل الأداة - Last Site Check">
+<meta name="twitter:description" content="كيف ترمّز رابطًا أو جزءًا منه وتفكّ ترميزه، وكيف تفصل معاملات الاستعلام وتقرأها، وأكثر الأخطاء شيوعًا في الروابط العربية.">
+<meta name="twitter:image" content="https://last-site-check.pages.dev/abdelrahmanyoussef610/og.png">
+<meta name="twitter:image:alt" content="Last Site Check">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
+<link rel="apple-touch-icon" sizes="1024x1024" href="/icon-1024.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<script src='/lang.js'></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": [
+    "ar",
+    "en"
+  ],
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "لماذا يظهر %D8 في روابطي؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "لأن كل حرف عربي يُكتب في UTF-8 ببايتين، ويُرمَّز كل بايت بنسبة مئوية. هذا طبيعي، والرابط يعمل."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ما الفرق بين + و%20 للمسافة؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "%20 صحيح في أي مكان في الرابط. أما + فمعناه مسافة في نص الاستعلام فقط، ويُقرأ حرفًا عاديًا في المسار."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل الترميز مرتين مشكلة؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "نعم، وهو خطأ شائع: %2520 بدل %20 يعني أن النص رُمّز مرتين، والسيرفر سيقرأ علامة النسبة نفسها."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل يفك ترميز الروابط التي تحتوي حروفًا عربية؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "نعم. النص العربي يعود سليمًا لأن الفك يتم بترميز UTF-8، وهو الترميز الذي تستخدمه المواقع الحديثة."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body data-page="guides">
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="../"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x=".5" y=".5" width="33" height="33" rx="9" fill="#1B2240" stroke="rgba(255,255,255,.14)"/><circle cx="14.8" cy="14.8" r="7.2" fill="none" stroke="#FFD54A" stroke-width="2.6"/><path d="M11.7 14.9l2.3 2.4 4.2-4.8" fill="none" stroke="#FFD54A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.3 20.3 26.3 26.3" stroke="#FFD54A" stroke-width="3.2" stroke-linecap="round"/></svg><span>Last Site Check</span></a>
+    <nav class="nav" aria-label="menu"><a class="nav-a" href="../"><span class="t-ar" lang="ar">الأدوات</span><span class="t-en" lang="en">Tools</span></a><a class="nav-a" href="../check"><span class="t-ar" lang="ar">الفحص</span><span class="t-en" lang="en">Check</span></a><a class="nav-a" href="../stats"><span class="t-ar" lang="ar">الإحصائيات</span><span class="t-en" lang="en">Stats</span></a><a class="nav-a" href="../designs"><span class="t-ar" lang="ar">تصاميم</span><span class="t-en" lang="en">Designs</span></a><a class="nav-a" href="../projects"><span class="t-ar" lang="ar">المشاريع</span><span class="t-en" lang="en">Projects</span></a><a class="nav-a" href="../about"><span class="t-ar" lang="ar">عن الموقع</span><span class="t-en" lang="en">About</span></a></nav>
+    <button class="langbtn" id="langbtn" type="button" aria-label="language">EN</button>
+  </div>
+</header>
+<main class="wrap sec prose">
+  <p class="page-sub"><span class="t-ar" lang="ar"><a href="../guides">الأدلة</a> · <a href="../tools/url">ترميز الروابط</a></span><span class="t-en" lang="en"><a href="../guides">Guides</a> · <a href="../tools/url">URL encoder</a></span></p>
+  <h1 class="page-h"><span class="t-ar" lang="ar">ترميز الروابط وفكّها</span><span class="t-en" lang="en">Encoding and decoding links</span></h1>
+  <p class="lead"><span class="t-ar" lang="ar">الرابط لا يقبل كل حرف كما هو: المسافة تصير %20، والعربية تتحوّل إلى سلسلة من الرموز، وعلامة & داخل قيمة تفتح معاملًا جديدًا بلا قصد. هذه الأداة ترمّز ما تكتبه ليصلح في عنوان، وتفكّ ترميز ما تنسخه لتعرف ما يقوله فعلًا، وتفصل معاملات الاستعلام واحدًا واحدًا.</span><span class="t-en" lang="en">A link does not accept every character as it is: a space becomes %20, Arabic turns into a run of codes, and an & inside a value silently starts a new parameter. This tool encodes what you type so it survives in an address bar, decodes what you paste so you can read what it actually says, and splits query parameters one by one.</span></p>
+  <div class="card"><ul><li><span class="t-ar" lang="ar">ثلاثة أوضاع: جزء من عنوان، أو عنوان كامل، أو نص.</span><span class="t-en" lang="en">Three modes: part of an address, a full link, or plain text.</span></li><li><span class="t-ar" lang="ar">ترميز وفك ترميز، وتفكيك لمعاملات الاستعلام.</span><span class="t-en" lang="en">Encode, decode, and split query parameters apart.</span></li><li><span class="t-ar" lang="ar">يعمل مع العربية والرموز كما مع الإنجليزية.</span><span class="t-en" lang="en">Handles Arabic and symbols the same way as English.</span></li></ul></div>
+  <h2><span class="t-ar" lang="ar">كيف تستخدمها، خطوة بخطوة</span><span class="t-en" lang="en">How to use it, step by step</span></h2>
+  <div class="steps"><div class="step"><b><span class="t-ar" lang="ar">اختر النطاق</span><span class="t-en" lang="en">Pick the scope</span></b><span><span class="t-ar" lang="ar">«جزء من عنوان» يرمّز كل شيء، وهو الصحيح لقيمة معامل. «عنوان كامل» يحفظ :// و/ و? كما هي حتى لا يتعطّل الرابط.</span><span class="t-en" lang="en">Part of an address encodes everything, which is right for a parameter value. A full link keeps ://, / and ? intact so the link still works.</span></span></div><div class="step"><b><span class="t-ar" lang="ar">الصق ورمّز</span><span class="t-en" lang="en">Paste and encode</span></b><span><span class="t-ar" lang="ar">الصق النص واضغط «رمّز». ستجد المسافة والعربية وقد صارا %20 وسلسلة رموز، وهذا هو الشكل الذي يقبله السيرفر.</span><span class="t-en" lang="en">Paste the text and press Encode. Spaces and Arabic become %20 and a run of codes, and that is the form a server accepts.</span></span></div><div class="step"><b><span class="t-ar" lang="ar">افكّ الترميز للقراءة</span><span class="t-en" lang="en">Decode to read it</span></b><span><span class="t-ar" lang="ar">حين يصلك رابط مليء بالنسبة المئوية، ضعه في «فك الترميز» لترى النص الحقيقي، وتتأكد أن العنوان هو الذي تظنه.</span><span class="t-en" lang="en">When a link arrives full of percent signs, put it through Decode to see the real text and confirm it points where you think it does.</span></span></div><div class="step"><b><span class="t-ar" lang="ar">فكّل المعاملات</span><span class="t-en" lang="en">Split the parameters</span></b><span><span class="t-ar" lang="ar">وضع «فكّل نص الاستعلام» يعرض كل معامل وقيمته في سطر. مفيد لاكتشاف معامل مكرر، أو قيمة مخبأة، أو رابط تتبّع طويل.</span><span class="t-en" lang="en">Split query text shows each parameter and its value on its own line. It is how you spot a duplicated parameter, a hidden value, or a long tracking link.</span></span></div></div>
+  <h2><span class="t-ar" lang="ar">حدود الأداة</span><span class="t-en" lang="en">Where the tool stops</span></h2>
+  <ul><li><span class="t-ar" lang="ar">لا يصلح رابطًا مكسورًا: إن كان الرابط خطأً في أصله فالترميز لن يشفيه.</span><span class="t-en" lang="en">It does not fix a broken link: if the address itself is wrong, encoding will not heal it.</span></li><li><span class="t-ar" lang="ar">لا يحل الروابط المختصرة ولا يتبع التحويلات؛ يعرض النص كما هو فقط.</span><span class="t-en" lang="en">It does not resolve short links or follow redirects; it only shows the text as it is.</span></li><li><span class="t-ar" lang="ar">لا يفك ترميز HTML (مثل &amp;) لأنها ليست ترميز رابط.</span><span class="t-en" lang="en">It does not decode HTML entities such as &amp;, which are not URL encoding.</span></li><li><span class="t-ar" lang="ar">وإن كان الرابط ستضعه في HTML، فتذكّر أن علامة & داخل العنوان يجب أن تُكتب &amp; حتى لا يقرأها المتصفح بداية كيان: الترميز هنا يخص الروابط، وترميز HTML مسألة أخرى.</span><span class="t-en" lang="en">If the link is going into HTML, remember that an & inside an address must be written &amp; so the browser does not read it as the start of an entity: encoding here is about links, and HTML encoding is a different matter.</span></li></ul>
+  <h2><span class="t-ar" lang="ar">إن لم تعمل كما تتوقع</span><span class="t-en" lang="en">If it does not work as expected</span></h2>
+  <p><span class="t-ar" lang="ar">إن لم يتغيّر النص بعد الترميز، فليس فيه حرف يحتاج ترميزًا. وإن ظهر %25 في الناتج، فالنص كان مرمّزًا من قبل ورُمّز مرة ثانية: استخدم «فك الترميز» أولًا ثم أعد الترميز.</span><span class="t-en" lang="en">If the text does not change after encoding, it contains no character that needs encoding. If %25 appears in the output, the text was already encoded and got encoded again: decode first, then encode.</span></p>
+  <h2><span class="t-ar" lang="ar">أسئلة شائعة</span><span class="t-en" lang="en">Questions people ask</span></h2>
+  <div class="card"><h3><span class="t-ar" lang="ar">لماذا يظهر %D8 في روابطي؟</span><span class="t-en" lang="en">Why do my links fill up with %D8?</span></h3><p><span class="t-ar" lang="ar">لأن كل حرف عربي يُكتب في UTF-8 ببايتين، ويُرمَّز كل بايت بنسبة مئوية. هذا طبيعي، والرابط يعمل.</span><span class="t-en" lang="en">Because each Arabic letter takes two bytes in UTF-8, and each byte is percent-encoded. That is normal and the link works.</span></p><h3><span class="t-ar" lang="ar">ما الفرق بين + و%20 للمسافة؟</span><span class="t-en" lang="en">What is the difference between + and %20 for a space?</span></h3><p><span class="t-ar" lang="ar">%20 صحيح في أي مكان في الرابط. أما + فمعناه مسافة في نص الاستعلام فقط، ويُقرأ حرفًا عاديًا في المسار.</span><span class="t-en" lang="en">%20 is correct anywhere in a link. A + means a space only inside query text, and is read as a plain character in the path.</span></p><h3><span class="t-ar" lang="ar">هل الترميز مرتين مشكلة؟</span><span class="t-en" lang="en">Is double encoding a problem?</span></h3><p><span class="t-ar" lang="ar">نعم، وهو خطأ شائع: %2520 بدل %20 يعني أن النص رُمّز مرتين، والسيرفر سيقرأ علامة النسبة نفسها.</span><span class="t-en" lang="en">Yes, and it is a common one: %2520 instead of %20 means the text was encoded twice, and the server will read a literal percent sign.</span></p><h3><span class="t-ar" lang="ar">هل يفك ترميز الروابط التي تحتوي حروفًا عربية؟</span><span class="t-en" lang="en">Does it decode links containing Arabic?</span></h3><p><span class="t-ar" lang="ar">نعم. النص العربي يعود سليمًا لأن الفك يتم بترميز UTF-8، وهو الترميز الذي تستخدمه المواقع الحديثة.</span><span class="t-en" lang="en">Yes. Arabic returns intact because decoding uses UTF-8, the encoding modern sites use.</span></p></div>
+  <h2><span class="t-ar" lang="ar">أدوات قريبة منها</span><span class="t-en" lang="en">Tools that go with it</span></h2>
+  <ul><li><a href="base64"><span class="t-ar" lang="ar">ترميز Base64</span><span class="t-en" lang="en">Base64</span></a></li><li><a href="json"><span class="t-ar" lang="ar">منسّق JSON</span><span class="t-en" lang="en">JSON formatter</span></a></li><li><a href="regex"><span class="t-ar" lang="ar">اختبار التعبيرات النمطية</span><span class="t-en" lang="en">Regex tester</span></a></li></ul>
+  <p class="dlrow"><a class="btn btn-gold" href="../tools/url"><span class="t-ar" lang="ar">افتح الأداة</span><span class="t-en" lang="en">Open the tool</span></a><a class="btn btn-ghost" href="../guides"><span class="t-ar" lang="ar">كل الأدلة</span><span class="t-en" lang="en">All guides</span></a></p>
+</main>
+<footer class="ftr">
+  <div class="wrap ftr-in">
+    <div class="ftr-brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x=".5" y=".5" width="33" height="33" rx="9" fill="#1B2240" stroke="rgba(255,255,255,.14)"/><circle cx="14.8" cy="14.8" r="7.4" fill="none" stroke="#FFD54A" stroke-width="2.6"/><path d="M14.8 9.6l4.6 1.8v4.1c0 2.8-2.1 4.8-4.6 5.8-2.5-1-4.6-3-4.6-5.8v-4.1z" fill="#FFD54A"/><path d="M12.5 14.6l1.8 1.9 3.1-3.5" fill="none" stroke="#12172B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.8 20.8 26.4 26.4" stroke="#FFD54A" stroke-width="3" stroke-linecap="round"/></svg><span>Last Site Check</span></div>
+    <div class="ftr-links"><a href="/guides"><span class="t-ar" lang="ar">الأدلة</span><span class="t-en" lang="en">Guides</span></a><a href="/articles"><span class="t-ar" lang="ar">مقالات</span><span class="t-en" lang="en">Articles</span></a>
+      <a href="../checks"><span class="t-ar" lang="ar">ما الذي نفحصه</span><span class="t-en" lang="en">What we check</span></a><a href="../stats"><span class="t-ar" lang="ar">إحصاءات</span><span class="t-en" lang="en">Stats</span></a><a href="../about"><span class="t-ar" lang="ar">عن الموقع</span><span class="t-en" lang="en">About</span></a><a href="../privacy"><span class="t-ar" lang="ar">الخصوصية</span><span class="t-en" lang="en">Privacy</span></a><a href="../terms"><span class="t-ar" lang="ar">الشروط</span><span class="t-en" lang="en">Terms</span></a><a href="https://impostersquad.pages.dev/" target="_blank" rel="noopener"><span class="t-ar" lang="ar">إمبوستر سكواد</span><span class="t-en" lang="en">Imposter Squad</span></a>
+    </div>
+    <p class="ftr-cc">© <span id="yr">2026</span> Last Site Check</p>
+    <p class="ftr-credit"><span class="t-ar" lang="ar">المحرّكات: <a href="https://lame.sourceforge.net" target="_blank" rel="noopener">LAME</a> و<a href="https://github.com/Vanilagy/mediabunny" target="_blank" rel="noopener">MediaBunny</a>، والتراخيص في <a href="/vendor/LICENSES.md">LICENSES.md</a>.</span><span class="t-en" lang="en">Engines: <a href="https://lame.sourceforge.net" target="_blank" rel="noopener">LAME</a> and <a href="https://github.com/Vanilagy/mediabunny" target="_blank" rel="noopener">MediaBunny</a>, licences in <a href="/vendor/LICENSES.md">LICENSES.md</a>.</span></p>
+  </div>
+</footer>
+<script src="/site.js" defer></script>
+</body>
+</html>

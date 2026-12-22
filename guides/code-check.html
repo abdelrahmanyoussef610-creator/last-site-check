@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://last-site-check.pages.dev/abdelrahmanyoussef610/guides/code-check">
+<meta name="author" content="Abdelrahman Youssef">
+<meta name="creator" content="Abdelrahman Youssef">
+<meta name="publisher" content="Abdelrahman Youssef">
+<link rel="author" href="https://last-site-check.pages.dev/abdelrahmanyoussef610/about.html">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-ar="فاحص الكود: دليل الأداة - Last Site Check" data-en="Code checker: the tool guide - Last Site Check">فاحص الكود: دليل الأداة - Last Site Check</title>
+<meta name="description" data-ar="كيف تفحص كود HTML وCSS وJavaScript داخل المتصفح، وكيف تقرأ السطر المعلَّم، وما لا يستطيع الفاحص أن يعرفه." data-en="How to check HTML, CSS and JavaScript in the browser, how to read the highlighted line, and what a syntax checker cannot know." content="كيف تفحص كود HTML وCSS وJavaScript داخل المتصفح، وكيف تقرأ السطر المعلَّم، وما لا يستطيع الفاحص أن يعرفه.">
+<meta name="theme-color" content="#080C1A">
+<meta property="og:site_name" content="Last Site Check">
+<meta property="og:title" content="فاحص الكود: دليل الأداة - Last Site Check">
+<meta property="og:description" content="كيف تفحص كود HTML وCSS وJavaScript داخل المتصفح، وكيف تقرأ السطر المعلَّم، وما لا يستطيع الفاحص أن يعرفه.">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://last-site-check.pages.dev/abdelrahmanyoussef610/guides/code-check">
+<meta property="og:image" content="https://last-site-check.pages.dev/abdelrahmanyoussef610/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Last Site Check">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="فاحص الكود: دليل الأداة - Last Site Check">
+<meta name="twitter:description" content="كيف تفحص كود HTML وCSS وJavaScript داخل المتصفح، وكيف تقرأ السطر المعلَّم، وما لا يستطيع الفاحص أن يعرفه.">
+<meta name="twitter:image" content="https://last-site-check.pages.dev/abdelrahmanyoussef610/og.png">
+<meta name="twitter:image:alt" content="Last Site Check">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
+<link rel="apple-touch-icon" sizes="1024x1024" href="/icon-1024.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<script src='/lang.js'></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": [
+    "ar",
+    "en"
+  ],
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "لماذا يقول إنه غير متأكد؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "لأن الملف يحتوي صيغة لا يعرفها محلّل JavaScript أو CSS العادي. الصدق أنفع من رسالة خطأ كاذبة تبعثك تصلح ما ليس خاطئًا."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل يرسل الكود إلى سيرفر؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "لا. الفحص كله داخل الصفحة، ولا تخزين ولا خدمة خارجية. حتى أن الكود الحسّاس يبقى عندك."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل يكتشف أخطاء الأمان؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "لا. هو فاحص نحو لا فاحص أمان. لفحص موقع من الخارج استخدم صفحة الفحص، وهي أيضًا ليست اختبار اختراق كاملًا."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل يفحص ملفات CSS المتقدمة؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "يفحص CSS العادي. الصيغ الموسّعة مثل Sass أو Less تُقرأ على أنها CSS عادي، وقد تظهر فيها أخطاء ليست أخطاءً؛ عندها يقول إنه غير متأكد."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body data-page="guides">
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="../"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x=".5" y=".5" width="33" height="33" rx="9" fill="#1B2240" stroke="rgba(255,255,255,.14)"/><circle cx="14.8" cy="14.8" r="7.2" fill="none" stroke="#FFD54A" stroke-width="2.6"/><path d="M11.7 14.9l2.3 2.4 4.2-4.8" fill="none" stroke="#FFD54A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.3 20.3 26.3 26.3" stroke="#FFD54A" stroke-width="3.2" stroke-linecap="round"/></svg><span>Last Site Check</span></a>
+    <nav class="nav" aria-label="menu"><a class="nav-a" href="../"><span class="t-ar" lang="ar">الأدوات</span><span class="t-en" lang="en">Tools</span></a><a class="nav-a" href="../check"><span class="t-ar" lang="ar">الفحص</span><span class="t-en" lang="en">Check</span></a><a class="nav-a" href="../stats"><span class="t-ar" lang="ar">الإحصائيات</span><span class="t-en" lang="en">Stats</span></a><a class="nav-a" href="../designs"><span class="t-ar" lang="ar">تصاميم</span><span class="t-en" lang="en">Designs</span></a><a class="nav-a" href="../projects"><span class="t-ar" lang="ar">المشاريع</span><span class="t-en" lang="en">Projects</span></a><a class="nav-a" href="../about"><span class="t-ar" lang="ar">عن الموقع</span><span class="t-en" lang="en">About</span></a></nav>
+    <button class="langbtn" id="langbtn" type="button" aria-label="language">EN</button>
+  </div>
+</header>
+<main class="wrap sec prose">
+  <p class="page-sub"><span class="t-ar" lang="ar"><a href="../guides">الأدلة</a> · <a href="../tools/code-check">فاحص الكود</a></span><span class="t-en" lang="en"><a href="../guides">Guides</a> · <a href="../tools/code-check">Code checker</a></span></p>
+  <h1 class="page-h"><span class="t-ar" lang="ar">فحص الكود بحثًا عن أخطاء النحو</span><span class="t-en" lang="en">Checking code for syntax errors</span></h1>
+  <p class="lead"><span class="t-ar" lang="ar">خطأ واحد في قوس أو علامة تنصيص يوقف الصفحة كلها، ورسالة المتصفح غالبًا لا تقول أين. هذه الأداة تقرأ كودك وتعلّم السطر الذي انكسر وتشرح كيف تصلحه. وهي لا تخمّن: إن كان الكود TypeScript أو JSX أو Sass أو قالب PHP، تقول إنها غير متأكدة بدل أن تعرض أخطاء غير حقيقية.</span><span class="t-en" lang="en">One wrong bracket or quote stops the whole page, and the browser's message often does not say where. This tool reads your code, marks the broken line and explains the fix. It does not guess: with TypeScript, JSX, Sass or a PHP template it says it is unsure rather than showing errors that are not real.</span></p>
+  <div class="card"><ul><li><span class="t-ar" lang="ar">HTML وCSS وJavaScript، أو الكشف التلقائي للغة.</span><span class="t-en" lang="en">HTML, CSS and JavaScript, or automatic language detection.</span></li><li><span class="t-ar" lang="ar">السطر الخطأ معلَّم مع شرح كيف تصلحه.</span><span class="t-en" lang="en">The broken line marked, with an explanation of the fix.</span></li><li><span class="t-ar" lang="ar">يقول «غير متأكد» بدل تخمين خطأ في لغة لم يفهمها.</span><span class="t-en" lang="en">It says it is unsure rather than inventing an error in a language it does not parse.</span></li></ul></div>
+  <h2><span class="t-ar" lang="ar">كيف تستخدمها، خطوة بخطوة</span><span class="t-en" lang="en">How to use it, step by step</span></h2>
+  <div class="steps"><div class="step"><b><span class="t-ar" lang="ar">الصق الكود</span><span class="t-en" lang="en">Paste the code</span></b><span><span class="t-ar" lang="ar">الصق الملف كاملًا لا السطر الذي تشك فيه فقط؛ الأقواس غير المغلقة لا تُكتشف إلا في سياقها.</span><span class="t-en" lang="en">Paste the whole file, not just the line you suspect; an unclosed bracket can only be found in its context.</span></span></div><div class="step"><b><span class="t-ar" lang="ar">اختر اللغة أو اتركها تلقائية</span><span class="t-en" lang="en">Pick the language or leave it automatic</span></b><span><span class="t-ar" lang="ar">«تلقائي» يكتشف النوع من محتوى الكود. حدّد اللغة يدويًا إن كان الملف مختلطًا أو بلا امتداد.</span><span class="t-en" lang="en">Automatic detects the type from the code itself. Set it by hand if the file is mixed or has no extension.</span></span></div><div class="step"><b><span class="t-ar" lang="ar">اقرأ السطر المعلَّم</span><span class="t-en" lang="en">Read the marked line</span></b><span><span class="t-ar" lang="ar">اضغط «افحص الكود». الخطأ يظهر بموضعه ورسالته. ابدأ من أول خطأ: كثير من الأخطاء التالية تختفي حين يُصلح الأول.</span><span class="t-en" lang="en">Press Check. The error appears with its position and message. Start with the first one: many later errors vanish once the first is fixed.</span></span></div><div class="step"><b><span class="t-ar" lang="ar">أصلح ثم أعد الفحص</span><span class="t-en" lang="en">Fix, then check again</span></b><span><span class="t-ar" lang="ar">صحّح ما فهمته، ثم افحص مرة أخرى. إن ظهر خطأ جديد فمعناه أن الأول كان يخفي ما بعده، لا أن إصلاحك أفسد شيئًا.</span><span class="t-en" lang="en">Fix what you understood, then check again. A new error means the first was hiding what came after it, not that your fix broke something.</span></span></div></div>
+  <h2><span class="t-ar" lang="ar">حدود الأداة</span><span class="t-en" lang="en">Where the tool stops</span></h2>
+  <ul><li><span class="t-ar" lang="ar">يفحص النحو فقط: لا يفحص المنطق، ولا إن كان الكود يفعل ما تريده، ولا يشغّل الكود ليختبر نتيجته.</span><span class="t-en" lang="en">It checks syntax only: not logic, not whether the code does what you want, and it does not run the code to test the result.</span></li><li><span class="t-ar" lang="ar">لا يصلح الكود بنفسه ولا يقترح إعادة كتابة.</span><span class="t-en" lang="en">It does not fix the code or suggest a rewrite.</span></li><li><span class="t-ar" lang="ar">لا يفهم TypeScript ولا JSX ولا Sass ولا قوالب PHP، ويقول ذلك صريحًا بدل إظهار أخطاء كاذبة.</span><span class="t-en" lang="en">It does not parse TypeScript, JSX, Sass or PHP templates, and says so plainly rather than showing false errors.</span></li></ul>
+  <h2><span class="t-ar" lang="ar">إن لم تعمل كما تتوقع</span><span class="t-en" lang="en">If it does not work as expected</span></h2>
+  <p><span class="t-ar" lang="ar">إن ظهرت أخطاء في كود يبدو سليمًا، فتحقق من اللغة المختارة: كود HTML في وضع JavaScript يظهر مليئًا بالأخطاء. وإن ظهر خطأ واحد فقط عند آخر الملف، فغالبًا قوس أو وسم لم يُغلق في مكان ما قبله.</span><span class="t-en" lang="en">If errors appear in code that looks fine, check the selected language: HTML read as JavaScript shows errors everywhere. If a single error appears at the end of the file, a bracket or tag left unclosed somewhere before it is the usual cause.</span></p>
+  <h2><span class="t-ar" lang="ar">أسئلة شائعة</span><span class="t-en" lang="en">Questions people ask</span></h2>
+  <div class="card"><h3><span class="t-ar" lang="ar">لماذا يقول إنه غير متأكد؟</span><span class="t-en" lang="en">Why does it say it is unsure?</span></h3><p><span class="t-ar" lang="ar">لأن الملف يحتوي صيغة لا يعرفها محلّل JavaScript أو CSS العادي. الصدق أنفع من رسالة خطأ كاذبة تبعثك تصلح ما ليس خاطئًا.</span><span class="t-en" lang="en">Because the file contains a syntax the plain JavaScript or CSS parser does not know. Honesty is more useful than a false error that sends you fixing what was never broken.</span></p><h3><span class="t-ar" lang="ar">هل يرسل الكود إلى سيرفر؟</span><span class="t-en" lang="en">Does it send the code to a server?</span></h3><p><span class="t-ar" lang="ar">لا. الفحص كله داخل الصفحة، ولا تخزين ولا خدمة خارجية. حتى أن الكود الحسّاس يبقى عندك.</span><span class="t-en" lang="en">No. The whole check runs inside the page, with no storage and no outside service. Even sensitive code stays with you.</span></p><h3><span class="t-ar" lang="ar">هل يكتشف أخطاء الأمان؟</span><span class="t-en" lang="en">Does it find security problems?</span></h3><p><span class="t-ar" lang="ar">لا. هو فاحص نحو لا فاحص أمان. لفحص موقع من الخارج استخدم صفحة الفحص، وهي أيضًا ليست اختبار اختراق كاملًا.</span><span class="t-en" lang="en">No. It is a syntax checker, not a security scanner. To check a live site from outside, use the check page, which is also not a full penetration test.</span></p><h3><span class="t-ar" lang="ar">هل يفحص ملفات CSS المتقدمة؟</span><span class="t-en" lang="en">Does it check advanced CSS?</span></h3><p><span class="t-ar" lang="ar">يفحص CSS العادي. الصيغ الموسّعة مثل Sass أو Less تُقرأ على أنها CSS عادي، وقد تظهر فيها أخطاء ليست أخطاءً؛ عندها يقول إنه غير متأكد.</span><span class="t-en" lang="en">It checks plain CSS. Extended syntaxes such as Sass or Less are read as plain CSS and may show errors that are not real; in that case it says it is unsure.</span></p></div>
+  <h2><span class="t-ar" lang="ar">أدوات قريبة منها</span><span class="t-en" lang="en">Tools that go with it</span></h2>
+  <ul><li><a href="json"><span class="t-ar" lang="ar">منسّق JSON</span><span class="t-en" lang="en">JSON formatter</span></a></li><li><a href="regex"><span class="t-ar" lang="ar">اختبار التعبيرات النمطية</span><span class="t-en" lang="en">Regex tester</span></a></li><li><a href="diff"><span class="t-ar" lang="ar">مقارنة النصوص</span><span class="t-en" lang="en">Text diff</span></a></li></ul>
+  <p class="dlrow"><a class="btn btn-gold" href="../tools/code-check"><span class="t-ar" lang="ar">افتح الأداة</span><span class="t-en" lang="en">Open the tool</span></a><a class="btn btn-ghost" href="../guides"><span class="t-ar" lang="ar">كل الأدلة</span><span class="t-en" lang="en">All guides</span></a></p>
+</main>
+<footer class="ftr">
+  <div class="wrap ftr-in">
+    <div class="ftr-brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x=".5" y=".5" width="33" height="33" rx="9" fill="#1B2240" stroke="rgba(255,255,255,.14)"/><circle cx="14.8" cy="14.8" r="7.4" fill="none" stroke="#FFD54A" stroke-width="2.6"/><path d="M14.8 9.6l4.6 1.8v4.1c0 2.8-2.1 4.8-4.6 5.8-2.5-1-4.6-3-4.6-5.8v-4.1z" fill="#FFD54A"/><path d="M12.5 14.6l1.8 1.9 3.1-3.5" fill="none" stroke="#12172B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.8 20.8 26.4 26.4" stroke="#FFD54A" stroke-width="3" stroke-linecap="round"/></svg><span>Last Site Check</span></div>
+    <div class="ftr-links"><a href="/guides"><span class="t-ar" lang="ar">الأدلة</span><span class="t-en" lang="en">Guides</span></a><a href="/articles"><span class="t-ar" lang="ar">مقالات</span><span class="t-en" lang="en">Articles</span></a>
+      <a href="../checks"><span class="t-ar" lang="ar">ما الذي نفحصه</span><span class="t-en" lang="en">What we check</span></a><a href="../stats"><span class="t-ar" lang="ar">إحصاءات</span><span class="t-en" lang="en">Stats</span></a><a href="../about"><span class="t-ar" lang="ar">عن الموقع</span><span class="t-en" lang="en">About</span></a><a href="../privacy"><span class="t-ar" lang="ar">الخصوصية</span><span class="t-en" lang="en">Privacy</span></a><a href="../terms"><span class="t-ar" lang="ar">الشروط</span><span class="t-en" lang="en">Terms</span></a><a href="https://impostersquad.pages.dev/" target="_blank" rel="noopener"><span class="t-ar" lang="ar">إمبوستر سكواد</span><span class="t-en" lang="en">Imposter Squad</span></a>
+    </div>
+    <p class="ftr-cc">© <span id="yr">2026</span> Last Site Check</p>
+    <p class="ftr-credit"><span class="t-ar" lang="ar">المحرّكات: <a href="https://lame.sourceforge.net" target="_blank" rel="noopener">LAME</a> و<a href="https://github.com/Vanilagy/mediabunny" target="_blank" rel="noopener">MediaBunny</a>، والتراخيص في <a href="/vendor/LICENSES.md">LICENSES.md</a>.</span><span class="t-en" lang="en">Engines: <a href="https://lame.sourceforge.net" target="_blank" rel="noopener">LAME</a> and <a href="https://github.com/Vanilagy/mediabunny" target="_blank" rel="noopener">MediaBunny</a>, licences in <a href="/vendor/LICENSES.md">LICENSES.md</a>.</span></p>
+  </div>
+</footer>
+<script src="/site.js" defer></script>
+</body>
+</html>

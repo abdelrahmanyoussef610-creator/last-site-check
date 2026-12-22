@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://last-site-check.pages.dev/abdelrahmanyoussef610/guides/uuid">
+<meta name="author" content="Abdelrahman Youssef">
+<meta name="creator" content="Abdelrahman Youssef">
+<meta name="publisher" content="Abdelrahman Youssef">
+<link rel="author" href="https://last-site-check.pages.dev/abdelrahmanyoussef610/about.html">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-ar="مولّد UUID: دليل الأداة - Last Site Check" data-en="UUID generator: the tool guide - Last Site Check">مولّد UUID: دليل الأداة - Last Site Check</title>
+<meta name="description" data-ar="كيف تولّد معرّفات UUID من الإصدار الرابع داخل المتصفح، وكيف تنسخها أو تنزّلها، ولماذا لا تُستخدم UUID ككلمات مرور." data-en="How to generate version 4 UUIDs in the browser, how to copy or download them, and why a UUID is not a password." content="كيف تولّد معرّفات UUID من الإصدار الرابع داخل المتصفح، وكيف تنسخها أو تنزّلها، ولماذا لا تُستخدم UUID ككلمات مرور.">
+<meta name="theme-color" content="#080C1A">
+<meta property="og:site_name" content="Last Site Check">
+<meta property="og:title" content="مولّد UUID: دليل الأداة - Last Site Check">
+<meta property="og:description" content="كيف تولّد معرّفات UUID من الإصدار الرابع داخل المتصفح، وكيف تنسخها أو تنزّلها، ولماذا لا تُستخدم UUID ككلمات مرور.">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://last-site-check.pages.dev/abdelrahmanyoussef610/guides/uuid">
+<meta property="og:image" content="https://last-site-check.pages.dev/abdelrahmanyoussef610/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Last Site Check">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="مولّد UUID: دليل الأداة - Last Site Check">
+<meta name="twitter:description" content="كيف تولّد معرّفات UUID من الإصدار الرابع داخل المتصفح، وكيف تنسخها أو تنزّلها، ولماذا لا تُستخدم UUID ككلمات مرور.">
+<meta name="twitter:image" content="https://last-site-check.pages.dev/abdelrahmanyoussef610/og.png">
+<meta name="twitter:image:alt" content="Last Site Check">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
+<link rel="apple-touch-icon" sizes="1024x1024" href="/icon-1024.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<script src='/lang.js'></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": [
+    "ar",
+    "en"
+  ],
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "هل يمكن أن يتكرر معرّفان؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "عمليًا لا. الاحتمال ضئيل جدًا مع 122 بت عشوائية، ولذلك تُستخدم UUID في الأنظمة الموزعة التي لا تنسّق بينها."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "UUID أم رقم تسلسلي؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "الرقم التسلسلي أصغر وأسرع في الفهرسة، لكنه يكشف عدد السجلات ويسهل تخمينه. UUID أصغر خطرًا في الروابط العامة وأثقل قليلًا."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل تُرسل المعرّفات إلى أي مكان؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "لا. تُولَّد في الصفحة من مولّد الأرقام العشوائية الآمن في المتصفح، ولا تخرج من جهازك."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل يمكن توليد معرّفات متسلسلة؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "لا. الأداة تولّد معرّفات عشوائية من الإصدار الرابع، وهذا مقصود: التسلسل يكشف العدد ويسهل التخمين."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body data-page="guides">
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="../"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x=".5" y=".5" width="33" height="33" rx="9" fill="#1B2240" stroke="rgba(255,255,255,.14)"/><circle cx="14.8" cy="14.8" r="7.2" fill="none" stroke="#FFD54A" stroke-width="2.6"/><path d="M11.7 14.9l2.3 2.4 4.2-4.8" fill="none" stroke="#FFD54A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.3 20.3 26.3 26.3" stroke="#FFD54A" stroke-width="3.2" stroke-linecap="round"/></svg><span>Last Site Check</span></a>
+    <nav class="nav" aria-label="menu"><a class="nav-a" href="../"><span class="t-ar" lang="ar">الأدوات</span><span class="t-en" lang="en">Tools</span></a><a class="nav-a" href="../check"><span class="t-ar" lang="ar">الفحص</span><span class="t-en" lang="en">Check</span></a><a class="nav-a" href="../stats"><span class="t-ar" lang="ar">الإحصائيات</span><span class="t-en" lang="en">Stats</span></a><a class="nav-a" href="../designs"><span class="t-ar" lang="ar">تصاميم</span><span class="t-en" lang="en">Designs</span></a><a class="nav-a" href="../projects"><span class="t-ar" lang="ar">المشاريع</span><span class="t-en" lang="en">Projects</span></a><a class="nav-a" href="../about"><span class="t-ar" lang="ar">عن الموقع</span><span class="t-en" lang="en">About</span></a></nav>
+    <button class="langbtn" id="langbtn" type="button" aria-label="language">EN</button>
+  </div>
+</header>
+<main class="wrap sec prose">
+  <p class="page-sub"><span class="t-ar" lang="ar"><a href="../guides">الأدلة</a> · <a href="../tools/uuid">مولّد UUID</a></span><span class="t-en" lang="en"><a href="../guides">Guides</a> · <a href="../tools/uuid">UUID generator</a></span></p>
+  <h1 class="page-h"><span class="t-ar" lang="ar">توليد معرّفات UUID</span><span class="t-en" lang="en">Generating UUIDs</span></h1>
+  <p class="lead"><span class="t-ar" lang="ar">UUID معرّف فريد عالميًا: سلسلة من 36 حرفًا يكاد لا يتكرر توليدها مرتين. يُستخدم مفتاحًا لسجل في قاعدة بيانات، أو اسمًا لملف مؤقت، أو معرّفًا لطلب في سجل. هذه الأداة تولّد من واحد إلى مئة معرّف من الإصدار الرابع، بتوليد عشوائي آمن من المتصفح نفسه.</span><span class="t-en" lang="en">A UUID is a globally unique identifier: a 36-character string that will practically never be generated twice. It is used as a database record key, a temporary file name, or a request id in a log. This tool generates one to a hundred version 4 identifiers, using the browser's own secure random source.</span></p>
+  <div class="card"><ul><li><span class="t-ar" lang="ar">من 1 إلى 100 معرّف في مرة واحدة.</span><span class="t-en" lang="en">One to a hundred identifiers at a time.</span></li><li><span class="t-ar" lang="ar">خيارات: أحرف كبيرة، بدون شرطات، وبين قوسين.</span><span class="t-en" lang="en">Options: capitals, no hyphens, and wrapped in braces.</span></li><li><span class="t-ar" lang="ar">نسخ أو تنزيل الناتج ملفًا نصيًا.</span><span class="t-en" lang="en">Copy the list, or download it as a text file.</span></li></ul></div>
+  <h2><span class="t-ar" lang="ar">كيف تستخدمها، خطوة بخطوة</span><span class="t-en" lang="en">How to use it, step by step</span></h2>
+  <div class="steps"><div class="step"><b><span class="t-ar" lang="ar">حدّد العدد</span><span class="t-en" lang="en">Set the count</span></b><span><span class="t-ar" lang="ar">اكتب العدد الذي تحتاجه، من واحد إلى مئة. للاختبار واحد يكفي، ولقاعدة بيانات تجريبية مئة أسرع من مئة ضغطة.</span><span class="t-en" lang="en">Type how many you need, from one to a hundred. One is enough for a test; for a seed database, a hundred beats a hundred presses.</span></span></div><div class="step"><b><span class="t-ar" lang="ar">اختر الشكل</span><span class="t-en" lang="en">Choose the shape</span></b><span><span class="t-ar" lang="ar">أحرف كبيرة إن كان نظامك يميّز الحالة، وبلا شرطات إن كان الحقل لا يقبلها، وبين قوسين إن كان النظام القديم يطلبها.</span><span class="t-en" lang="en">Capitals if your system is case-sensitive, no hyphens if the field rejects them, braces if an old system asks for them.</span></span></div><div class="step"><b><span class="t-ar" lang="ar">أنشئ وانسخ</span><span class="t-en" lang="en">Generate and copy</span></b><span><span class="t-ar" lang="ar">اضغط «أنشئ». زر النسخ يأخذ القائمة كلها، والتنزيل يحفظها في ملف نصي بسطر لكل معرّف.</span><span class="t-en" lang="en">Press Generate. Copy takes the whole list, and download saves it as a text file with one identifier per line.</span></span></div><div class="step"><b><span class="t-ar" lang="ar">تأكد من الإصدار</span><span class="t-en" lang="en">Check the version</span></b><span><span class="t-ar" lang="ar">في UUID من الإصدار الرابع يكون الحرف الثالث عشر 4. إن رأيت غيره فالمعرّف من إصدار آخر، وقد لا يناسب نظامك.</span><span class="t-en" lang="en">In a version 4 UUID the thirteenth character is a 4. If you see something else, the identifier is another version and may not suit your system.</span></span></div></div>
+  <h2><span class="t-ar" lang="ar">حدود الأداة</span><span class="t-en" lang="en">Where the tool stops</span></h2>
+  <ul><li><span class="t-ar" lang="ar">UUID ليس كلمة مرور ولا رمزًا سريًا: طوله لا يعني أنه غير قابل للتخمين في كل السياقات، والوصول يجب أن يحرسه نظام صلاحيات.</span><span class="t-en" lang="en">A UUID is not a password or a secret token: its length does not make it unguessable in every context, and access still needs a permission system.</span></li><li><span class="t-ar" lang="ar">المعرّفات تُولَّد في المتصفح، ولا تُسجَّل في أي مكان؛ إن أغلقت الصفحة قبل النسخ فقدتها.</span><span class="t-en" lang="en">Identifiers are made in the browser and recorded nowhere; close the page before copying and they are gone.</span></li><li><span class="t-ar" lang="ar">لا يولّد الإصدارات 1 و3 و5 ولا 7، فهي تحتاج وقتًا أو اسمًا أو مساحة أسماء محددة.</span><span class="t-en" lang="en">It does not generate versions 1, 3, 5 or 7, which need a timestamp, a name or a namespace.</span></li><li><span class="t-ar" lang="ar">وإن كنت تولّد معرّفات لسجلات ستُرتّب زمنيًا، فاعلم أن UUID من الإصدار الرابع عشوائي لا يحمل وقتًا: الترتيب الزمني يحتاج حقلًا مستقلًا، أو إصدارًا آخر من المعرّفات.</span><span class="t-en" lang="en">If you are generating ids for records you will order by time, remember that a version 4 UUID is random and carries no timestamp: ordering by time needs a separate field, or a different identifier version.</span></li></ul>
+  <h2><span class="t-ar" lang="ar">إن لم تعمل كما تتوقع</span><span class="t-en" lang="en">If it does not work as expected</span></h2>
+  <p><span class="t-ar" lang="ar">إن رفض نظامك المعرّفات، فتحقق من الشكل: بعض الأنظمة تطلب حروفًا صغيرة، وبعضها يرفض الأقواس، وبعضها يقبل الشرطات فقط. غيّر الخيارات قبل أن تولّد قائمة طويلة.</span><span class="t-en" lang="en">If your system rejects the identifiers, check the shape: some want lowercase, some refuse braces, some accept only hyphens. Change the options before generating a long list.</span></p>
+  <h2><span class="t-ar" lang="ar">أسئلة شائعة</span><span class="t-en" lang="en">Questions people ask</span></h2>
+  <div class="card"><h3><span class="t-ar" lang="ar">هل يمكن أن يتكرر معرّفان؟</span><span class="t-en" lang="en">Can two identifiers ever repeat?</span></h3><p><span class="t-ar" lang="ar">عمليًا لا. الاحتمال ضئيل جدًا مع 122 بت عشوائية، ولذلك تُستخدم UUID في الأنظمة الموزعة التي لا تنسّق بينها.</span><span class="t-en" lang="en">Practically no. With 122 random bits the chance is negligible, which is why UUIDs are used in distributed systems that do not coordinate.</span></p><h3><span class="t-ar" lang="ar">UUID أم رقم تسلسلي؟</span><span class="t-en" lang="en">UUID or an auto-increment number?</span></h3><p><span class="t-ar" lang="ar">الرقم التسلسلي أصغر وأسرع في الفهرسة، لكنه يكشف عدد السجلات ويسهل تخمينه. UUID أصغر خطرًا في الروابط العامة وأثقل قليلًا.</span><span class="t-en" lang="en">A sequential number is smaller and faster to index, but it reveals how many records exist and is easy to guess. A UUID is safer in public links and slightly heavier.</span></p><h3><span class="t-ar" lang="ar">هل تُرسل المعرّفات إلى أي مكان؟</span><span class="t-en" lang="en">Are the identifiers sent anywhere?</span></h3><p><span class="t-ar" lang="ar">لا. تُولَّد في الصفحة من مولّد الأرقام العشوائية الآمن في المتصفح، ولا تخرج من جهازك.</span><span class="t-en" lang="en">No. They are made in the page from the browser's secure random generator and never leave your device.</span></p><h3><span class="t-ar" lang="ar">هل يمكن توليد معرّفات متسلسلة؟</span><span class="t-en" lang="en">Can it generate sequential ids?</span></h3><p><span class="t-ar" lang="ar">لا. الأداة تولّد معرّفات عشوائية من الإصدار الرابع، وهذا مقصود: التسلسل يكشف العدد ويسهل التخمين.</span><span class="t-en" lang="en">No. It generates random version 4 identifiers on purpose: sequences reveal counts and are easy to guess.</span></p></div>
+  <h2><span class="t-ar" lang="ar">أدوات قريبة منها</span><span class="t-en" lang="en">Tools that go with it</span></h2>
+  <ul><li><a href="hash"><span class="t-ar" lang="ar">مولّد الهاش</span><span class="t-en" lang="en">Hash generator</span></a></li><li><a href="base64"><span class="t-ar" lang="ar">ترميز Base64</span><span class="t-en" lang="en">Base64</span></a></li><li><a href="json"><span class="t-ar" lang="ar">منسّق JSON</span><span class="t-en" lang="en">JSON formatter</span></a></li></ul>
+  <p class="dlrow"><a class="btn btn-gold" href="../tools/uuid"><span class="t-ar" lang="ar">افتح الأداة</span><span class="t-en" lang="en">Open the tool</span></a><a class="btn btn-ghost" href="../guides"><span class="t-ar" lang="ar">كل الأدلة</span><span class="t-en" lang="en">All guides</span></a></p>
+</main>
+<footer class="ftr">
+  <div class="wrap ftr-in">
+    <div class="ftr-brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x=".5" y=".5" width="33" height="33" rx="9" fill="#1B2240" stroke="rgba(255,255,255,.14)"/><circle cx="14.8" cy="14.8" r="7.4" fill="none" stroke="#FFD54A" stroke-width="2.6"/><path d="M14.8 9.6l4.6 1.8v4.1c0 2.8-2.1 4.8-4.6 5.8-2.5-1-4.6-3-4.6-5.8v-4.1z" fill="#FFD54A"/><path d="M12.5 14.6l1.8 1.9 3.1-3.5" fill="none" stroke="#12172B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.8 20.8 26.4 26.4" stroke="#FFD54A" stroke-width="3" stroke-linecap="round"/></svg><span>Last Site Check</span></div>
+    <div class="ftr-links"><a href="/guides"><span class="t-ar" lang="ar">الأدلة</span><span class="t-en" lang="en">Guides</span></a><a href="/articles"><span class="t-ar" lang="ar">مقالات</span><span class="t-en" lang="en">Articles</span></a>
+      <a href="../checks"><span class="t-ar" lang="ar">ما الذي نفحصه</span><span class="t-en" lang="en">What we check</span></a><a href="../stats"><span class="t-ar" lang="ar">إحصاءات</span><span class="t-en" lang="en">Stats</span></a><a href="../about"><span class="t-ar" lang="ar">عن الموقع</span><span class="t-en" lang="en">About</span></a><a href="../privacy"><span class="t-ar" lang="ar">الخصوصية</span><span class="t-en" lang="en">Privacy</span></a><a href="../terms"><span class="t-ar" lang="ar">الشروط</span><span class="t-en" lang="en">Terms</span></a><a href="https://impostersquad.pages.dev/" target="_blank" rel="noopener"><span class="t-ar" lang="ar">إمبوستر سكواد</span><span class="t-en" lang="en">Imposter Squad</span></a>
+    </div>
+    <p class="ftr-cc">© <span id="yr">2026</span> Last Site Check</p>
+    <p class="ftr-credit"><span class="t-ar" lang="ar">المحرّكات: <a href="https://lame.sourceforge.net" target="_blank" rel="noopener">LAME</a> و<a href="https://github.com/Vanilagy/mediabunny" target="_blank" rel="noopener">MediaBunny</a>، والتراخيص في <a href="/vendor/LICENSES.md">LICENSES.md</a>.</span><span class="t-en" lang="en">Engines: <a href="https://lame.sourceforge.net" target="_blank" rel="noopener">LAME</a> and <a href="https://github.com/Vanilagy/mediabunny" target="_blank" rel="noopener">MediaBunny</a>, licences in <a href="/vendor/LICENSES.md">LICENSES.md</a>.</span></p>
+  </div>
+</footer>
+<script src="/site.js" defer></script>
+</body>
+</html>

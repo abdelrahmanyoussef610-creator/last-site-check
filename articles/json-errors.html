@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://last-site-check.pages.dev/abdelrahmanyoussef610/articles/json-errors">
+<meta name="author" content="Abdelrahman Youssef">
+<meta name="creator" content="Abdelrahman Youssef">
+<meta name="publisher" content="Abdelrahman Youssef">
+<link rel="author" href="https://last-site-check.pages.dev/abdelrahmanyoussef610/about.html">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-ar="أخطاء JSON الشائعة وكيف تُقرأ - Last Site Check" data-en="Common JSON errors and how to read them - Last Site Check">أخطاء JSON الشائعة وكيف تُقرأ - Last Site Check</title>
+<meta name="description" data-ar="لماذا يرفض JSON فاصلة زائدة أو تعليقًا، وكيف تقرأ رقم السطر والعمود، والفرق بين JSON وJSONC وJSON5." data-en="Why JSON rejects a trailing comma or a comment, how to read the line and column, and the difference between JSON, JSONC and JSON5." content="لماذا يرفض JSON فاصلة زائدة أو تعليقًا، وكيف تقرأ رقم السطر والعمود، والفرق بين JSON وJSONC وJSON5.">
+<meta name="theme-color" content="#080C1A">
+<meta property="og:site_name" content="Last Site Check">
+<meta property="og:title" content="أخطاء JSON الشائعة وكيف تُقرأ - Last Site Check">
+<meta property="og:description" content="لماذا يرفض JSON فاصلة زائدة أو تعليقًا، وكيف تقرأ رقم السطر والعمود، والفرق بين JSON وJSONC وJSON5.">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://last-site-check.pages.dev/abdelrahmanyoussef610/articles/json-errors">
+<meta property="og:image" content="https://last-site-check.pages.dev/abdelrahmanyoussef610/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Last Site Check">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="أخطاء JSON الشائعة وكيف تُقرأ - Last Site Check">
+<meta name="twitter:description" content="لماذا يرفض JSON فاصلة زائدة أو تعليقًا، وكيف تقرأ رقم السطر والعمود، والفرق بين JSON وJSONC وJSON5.">
+<meta name="twitter:image" content="https://last-site-check.pages.dev/abdelrahmanyoussef610/og.png">
+<meta name="twitter:image:alt" content="Last Site Check">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
+<link rel="apple-touch-icon" sizes="1024x1024" href="/icon-1024.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<script src='/lang.js'></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "أشهر أخطاء JSON، وكيف تقرأ رسالة الخطأ",
+  "description": "لماذا يرفض JSON فاصلة زائدة أو تعليقًا، وكيف تقرأ رقم السطر والعمود، والفرق بين JSON وJSONC وJSON5.",
+  "inLanguage": [
+    "ar",
+    "en"
+  ],
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "mainEntityOfPage": "https://last-site-check.pages.dev/abdelrahmanyoussef610/articles/json-errors",
+  "author": {
+    "@type": "Person",
+    "name": "Abdelrahman Youssef"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Last Site Check"
+  }
+}
+</script>
+</head>
+<body data-page="guides">
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="../"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x=".5" y=".5" width="33" height="33" rx="9" fill="#1B2240" stroke="rgba(255,255,255,.14)"/><circle cx="14.8" cy="14.8" r="7.2" fill="none" stroke="#FFD54A" stroke-width="2.6"/><path d="M11.7 14.9l2.3 2.4 4.2-4.8" fill="none" stroke="#FFD54A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.3 20.3 26.3 26.3" stroke="#FFD54A" stroke-width="3.2" stroke-linecap="round"/></svg><span>Last Site Check</span></a>
+    <nav class="nav" aria-label="menu"><a class="nav-a" href="../"><span class="t-ar" lang="ar">الأدوات</span><span class="t-en" lang="en">Tools</span></a><a class="nav-a" href="../check"><span class="t-ar" lang="ar">الفحص</span><span class="t-en" lang="en">Check</span></a><a class="nav-a" href="../stats"><span class="t-ar" lang="ar">الإحصائيات</span><span class="t-en" lang="en">Stats</span></a><a class="nav-a" href="../designs"><span class="t-ar" lang="ar">تصاميم</span><span class="t-en" lang="en">Designs</span></a><a class="nav-a" href="../projects"><span class="t-ar" lang="ar">المشاريع</span><span class="t-en" lang="en">Projects</span></a><a class="nav-a" href="../about"><span class="t-ar" lang="ar">عن الموقع</span><span class="t-en" lang="en">About</span></a></nav>
+    <button class="langbtn" id="langbtn" type="button" aria-label="language">EN</button>
+  </div>
+</header>
+<main class="wrap sec prose">
+  <p class="page-sub"><span class="t-ar" lang="ar"><a href="../articles">مقالات</a> · ٢٢ ديسمبر ٢٠٢٦</span><span class="t-en" lang="en"><a href="../articles">Articles</a> · 22 December 2026</span></p>
+  <h1 class="page-h"><span class="t-ar" lang="ar">أشهر أخطاء JSON، وكيف تقرأ رسالة الخطأ</span><span class="t-en" lang="en">The usual JSON errors, and how to read the message</span></h1>
+  <p class="lead"><span class="t-ar" lang="ar">JSON صيغة صغيرة وقواعدها قليلة، لكنها صارمة: لا تعليقات، ولا فواصل أخيرة، ولا مفاتيح بلا علامات تنصيص. ومعظم الأخطاء التي يراها الناس ليست غريبة، بل خمسة أو ستة أخطاء تتكرر. هذا المقال يعرضها، ويشرح كيف تقرأ رسالة الخطأ بدل أن تخمّن، وكيف تفرّق بين JSON الصحيح و«شبه JSON» الذي يقبله محررك ولا يقبله أي نظام آخر.</span><span class="t-en" lang="en">JSON is a small format with few rules, and it enforces them: no comments, no trailing commas, no unquoted keys. Most errors people hit are not exotic; they are five or six that keep repeating. This article lists them, explains how to read the error message instead of guessing, and shows how to tell real JSON from the almost-JSON that your editor accepts and no other system will.</span></p>
+  <p class="note"><span class="t-ar" lang="ar">قراءة في نحو ٦ دقائق</span><span class="t-en" lang="en">About a 6 minute read</span></p>
+  <h2><span class="t-ar" lang="ar">ما JSON وما ليس JSON</span><span class="t-en" lang="en">What JSON is, and what it is not</span></h2>
+<div class="t-ar" lang="ar"><p>JSON نوعان من البنى فقط: كائن (أقواس معقوفة) ومصفوفة (أقواس مربعة). القيم المسموحة: نص بعلامات تنصيص مزدوجة، ورقم، وtrue وfalse وnull. لا شيء غير ذلك. لا دوال، ولا تعليقات، ولا فواصل بعد آخر عنصر، ولا علامات تنصيص مفردة، ولا مفاتيح بلا تنصيص.</p><p>هذا الضيق مقصود: JSON صُمّم لتُقرأه الآلات بلا لبس. ولذلك حين يقبل محررك شيئًا لا يقبله JSON، فالمحرر يتساهل، والنظام الذي سيقرأ الملف لن يتساهل.</p></div>
+<div class="t-en" lang="en"><p>JSON has two structures only: an object (curly braces) and an array (square brackets). The values allowed are a string in double quotes, a number, true, false and null. Nothing else. No functions, no comments, no comma after the last item, no single quotes, no unquoted keys.</p><p>The narrowness is deliberate: JSON was designed to be read by machines without ambiguity. So when your editor accepts something JSON does not, the editor is being generous, and the system that reads the file will not be.</p></div>
+<h2><span class="t-ar" lang="ar">فاصلة زائدة: أشهر خطأ في العالم</span><span class="t-en" lang="en">The trailing comma: the most common error there is</span></h2>
+<div class="t-ar" lang="ar"><p>في JavaScript يُسمح بفاصلة بعد آخر عنصر، وفي JSON لا. الملف التالي يبدو سليمًا ولا يعمل:</p><p><code>{ "name": "Last Site Check", "tools": 23, }</code></p><p>الفاصلة بعد 23 هي المشكلة. والسبب أن هذه الفاصلة مريحة عند توليد الملفات بالكود، فيُضيف المولّد فاصلة بعد كل عنصر ثم ينسى حذف الأخيرة. ولذلك تُنتج أنظمة كثيرة ملفات معطوبة بهذا الشكل بالضبط.</p></div>
+<div class="t-en" lang="en"><p>JavaScript allows a comma after the last item; JSON does not. This file looks fine and does not work:</p><p><code>{ "name": "Last Site Check", "tools": 23, }</code></p><p>The comma after 23 is the problem. It appears because generators find it convenient: they append a comma after every item and forget to remove the last one. That is exactly how many systems produce broken files.</p></div>
+<h2><span class="t-ar" lang="ar">التعليقات وعلامات التنصيص المفردة</span><span class="t-en" lang="en">Comments and single quotes</span></h2>
+<div class="t-ar" lang="ar"><p>كثير من ملفات الإعدادات تُكتب بـ // أو /* */ لأن محرر VS Code يقبلها في ملفات .jsonc. ثم يفشل الملف حين يقرأه التطبيق. الحل: انقل التعليقات إلى ملف README، أو استخدم صيغة إعداد يقبلها التطبيق فعلًا (مثل TOML أو YAML).</p><p>وعلامات التنصيص المفردة ('name') تُقبل في JavaScript ولا تُقبل في JSON. أما علامات التنصيص «الذكية» التي يضعها محرر النصوص أو Word (”name“) فتسبب خطأ غامضًا لا يفهمه أحد لأول مرة، لأنها ليست علامة تنصيص أصلًا بل محرف آخر.</p></div>
+<div class="t-en" lang="en"><p>Plenty of config files are written with // or /* */ because VS Code accepts that in .jsonc files, and then the file fails when the application reads it. The fix is to move the notes into a README, or use a config format the application actually accepts, such as TOML or YAML.</p><p>Single quotes ('name') are fine in JavaScript and not in JSON. The curly “smart” quotes that a text editor or Word inserts are worse: they are not quote characters at all but different characters, and the resulting error looks mysterious the first time.</p></div>
+<h2><span class="t-ar" lang="ar">كيف تقرأ رسالة الخطأ</span><span class="t-en" lang="en">How to read the error</span></h2>
+<div class="t-ar" lang="ar"><p>رسالة JSON النموذجية تقول: موضع غير متوقع في السطر 12 والعمود 5. اذهب إلى هناك مباشرة بدل قراءة الملف كله. ثلاث قواعد تسرّع التشخيص:</p><ul><li>ابدأ من أول خطأ. الأخطاء التالية غالبًا نتيجة له.</li><li>انظر إلى الحرف الذي قبل الموضع المذكور، لا الذي بعده: الفاصلة أو القوس الناقص يظهر خطؤه بعد موضعه.</li><li>إن كان الملف طويلًا، اقسمه نصفين وافحص كل نصف: هذا يحدّد النصف المعطوب في محاولتين.</li></ul><p>وهناك حالات لا تظهر في رسالة الخطأ: ملف يبدأ بعلامة BOM غير مرئية، أو ملف محفوظ بترميز مختلف. إن رفضت الأداة ملفًا يبدو سليمًا حرفًا بحرف، فهذان أول ما يُشتبه به.</p></div>
+<div class="t-en" lang="en"><p>A typical JSON error says: unexpected token at line 12, column 5. Go straight there instead of reading the whole file. Three rules speed up diagnosis:</p><ul><li>Start with the first error. The ones after it are usually consequences.</li><li>Look at the character before the reported position, not after it: a missing comma or bracket is reported where its effect appears.</li><li>With a long file, cut it in half and check each half; that finds the broken half in two attempts.</li></ul><p>Some faults never show in a message at all: a file that begins with an invisible byte-order mark, or one saved in an unexpected encoding. If a tool rejects a file that looks perfect character by character, those are the first two suspects.</p></div>
+<h2><span class="t-ar" lang="ar">JSON وJSONC وJSON5: أيها تستخدم</span><span class="t-en" lang="en">JSON, JSONC and JSON5: which to use</span></h2>
+<div class="t-ar" lang="ar"><p>JSONC هو JSON مع تعليقات، تستخدمه محررات مثل VS Code في إعداداتها. JSON5 يذهب أبعد: مفاتيح بلا تنصيص، وعلامات تنصيص مفردة، وفواصل زائدة، وأرقام ست عشرية. كلاهما صيغة صالحة لأغراضها، وكلاهما ليس JSON.</p><p>القاعدة: الملف الذي سيقرأه برنامج آخر يبقى JSON صرفًا. الملف الذي يقرأه محرر أو أداة تعرف الصيغة الموسّعة يمكن أن يكون JSONC. والمشكلة تبدأ حين يُسمّى ملف JSONC بامتداد .json ويُقرأ ببارسر JSON.</p></div>
+<div class="t-en" lang="en"><p>JSONC is JSON with comments, used by editors such as VS Code for their own settings. JSON5 goes further: unquoted keys, single quotes, trailing commas and hexadecimal numbers. Both are valid formats for their purpose, and neither is JSON.</p><p>The rule: a file another program will read stays plain JSON. A file read by an editor or a tool that knows the extended form can be JSONC. Trouble starts when a JSONC file is named .json and handed to a JSON parser.</p></div>
+<h2><span class="t-ar" lang="ar">ما لا يخبرك به المنسّق</span><span class="t-en" lang="en">What a formatter will not tell you</span></h2>
+<div class="t-ar" lang="ar"><p>منسّق JSON يتحقق من النحو فقط. ملف صحيح نحويًا قد يكون خاطئًا في معناه: حقل مطلوب ناقص، أو نص حيث يجب رقم، أو تاريخ بصيغة لا يفهمها النظام. لا أداة تنسيق تعرف مخطط بياناتك.</p><p>ولذلك بعد التنسيق، تأكد من المعنى: هل الحقول التي يتوقعها النظام موجودة؟ هل الأنواع صحيحة؟ وهل تغيّر شيء في القيم بينما كنت ترتّب؟ لمقارنة نسختين من ملف، استخدم <a href='../tools/diff'>مقارنة النصوص</a> بدل القراءة بالعين.</p></div>
+<div class="t-en" lang="en"><p>A JSON formatter checks syntax only. A syntactically valid file can still be wrong in meaning: a required field missing, a string where a number belongs, a date in a format the system does not read. No formatter knows your schema.</p><p>So after formatting, check meaning: are the fields the system expects all there, are the types right, did any value change while you were tidying? To compare two versions of a file, use the <a href='../tools/diff'>text diff</a> rather than reading it by eye.</p></div>
+  <h2><span class="t-ar" lang="ar">أدوات تساعدك في هذا</span><span class="t-en" lang="en">Tools that help with this</span></h2>
+  <ul><li><a href="../tools/json"><span class="t-ar" lang="ar">منسّق JSON</span><span class="t-en" lang="en">JSON formatter</span></a></li><li><a href="../tools/diff"><span class="t-ar" lang="ar">مقارنة النصوص</span><span class="t-en" lang="en">Text diff</span></a></li><li><a href="../tools/code-check"><span class="t-ar" lang="ar">فاحص الكود</span><span class="t-en" lang="en">Code checker</span></a></li></ul>
+  <p class="dlrow"><a class="btn btn-ghost" href="../articles"><span class="t-ar" lang="ar">كل المقالات</span><span class="t-en" lang="en">All articles</span></a><a class="btn btn-ghost" href="../guides"><span class="t-ar" lang="ar">كل الأدلة</span><span class="t-en" lang="en">All guides</span></a></p>
+</main>
+<footer class="ftr">
+  <div class="wrap ftr-in">
+    <div class="ftr-brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x=".5" y=".5" width="33" height="33" rx="9" fill="#1B2240" stroke="rgba(255,255,255,.14)"/><circle cx="14.8" cy="14.8" r="7.4" fill="none" stroke="#FFD54A" stroke-width="2.6"/><path d="M14.8 9.6l4.6 1.8v4.1c0 2.8-2.1 4.8-4.6 5.8-2.5-1-4.6-3-4.6-5.8v-4.1z" fill="#FFD54A"/><path d="M12.5 14.6l1.8 1.9 3.1-3.5" fill="none" stroke="#12172B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.8 20.8 26.4 26.4" stroke="#FFD54A" stroke-width="3" stroke-linecap="round"/></svg><span>Last Site Check</span></div>
+    <div class="ftr-links"><a href="/guides"><span class="t-ar" lang="ar">الأدلة</span><span class="t-en" lang="en">Guides</span></a><a href="/articles"><span class="t-ar" lang="ar">مقالات</span><span class="t-en" lang="en">Articles</span></a>
+      <a href="../checks"><span class="t-ar" lang="ar">ما الذي نفحصه</span><span class="t-en" lang="en">What we check</span></a><a href="../stats"><span class="t-ar" lang="ar">إحصاءات</span><span class="t-en" lang="en">Stats</span></a><a href="../about"><span class="t-ar" lang="ar">عن الموقع</span><span class="t-en" lang="en">About</span></a><a href="../privacy"><span class="t-ar" lang="ar">الخصوصية</span><span class="t-en" lang="en">Privacy</span></a><a href="../terms"><span class="t-ar" lang="ar">الشروط</span><span class="t-en" lang="en">Terms</span></a><a href="https://impostersquad.pages.dev/" target="_blank" rel="noopener"><span class="t-ar" lang="ar">إمبوستر سكواد</span><span class="t-en" lang="en">Imposter Squad</span></a>
+    </div>
+    <p class="ftr-cc">© <span id="yr">2026</span> Last Site Check</p>
+    <p class="ftr-credit"><span class="t-ar" lang="ar">المحرّكات: <a href="https://lame.sourceforge.net" target="_blank" rel="noopener">LAME</a> و<a href="https://github.com/Vanilagy/mediabunny" target="_blank" rel="noopener">MediaBunny</a>، والتراخيص في <a href="/vendor/LICENSES.md">LICENSES.md</a>.</span><span class="t-en" lang="en">Engines: <a href="https://lame.sourceforge.net" target="_blank" rel="noopener">LAME</a> and <a href="https://github.com/Vanilagy/mediabunny" target="_blank" rel="noopener">MediaBunny</a>, licences in <a href="/vendor/LICENSES.md">LICENSES.md</a>.</span></p>
+  </div>
+</footer>
+<script src="/site.js" defer></script>
+</body>
+</html>
