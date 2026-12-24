@@ -43,6 +43,16 @@ Updated: December 2026
 - Nothing is stored: no page, no result, no link after the check.
 - It cannot read a certificate's expiry date, so it does not judge it.
 
+## Public visit numbers
+
+- Live JSON, no key and no account: https://last-site-check.pages.dev/api/public-stats
+- It returns the total visits since counting began, the visits and unique browsers for each of
+  the last 30 days, the countries, the top pages and the top referring sites.
+- Days split at midnight Cairo time. A visit is one browser per day, so the numbers are visits
+  and not page loads. Automated visits, such as search crawlers and scripts, are counted too,
+  so the numbers are visits and not people.
+- No IP addresses, names, emails or per-visitor rows are published. Rows are deleted after 90 days.
+
 ## Pages
 
 - [Tools (home)](https://last-site-check.pages.dev/abdelrahmanyoussef610/)

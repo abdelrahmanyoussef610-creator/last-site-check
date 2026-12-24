@@ -17,19 +17,9 @@
   },
   "entries": [
     {
-      "date": "2026-12-12",
-      "ar": "لينك الموقع بقى قصير: last-site-check.pages.dev بيفتح صفحة الأدوات على طول. واتضافت معلومات المعلن في ads.txt.",
-      "en": "The site link got short: last-site-check.pages.dev now opens the tools page directly. The ad publisher information was added to ads.txt."
-    },
-    {
-      "date": "2026-12-11",
-      "ar": "أداة فحص الكود: الصق كود (JavaScript أو غيره) وتشوف الأخطاء بسطر وعمود، والسطر بيتعلم أصفر، ومعاه إزاي تصلحه. الأداة بتشتغل جوه المتصفح، ومبتدعيش إنها متأكدة لما متكنش.",
-      "en": "A code checker: paste code (JavaScript or other) and see errors with their line and column, the line highlighted, and how to fix each one. It runs inside the browser, and it says when it is unsure instead of guessing."
-    },
-    {
-      "date": "2026-12-10",
-      "ar": "أداة ضغط الصور (أكتر من صورة مرة واحدة وتنزيلهم في ملف واحد) وأداة ضغط الفيديو (تختار الجودة وأقصى عرض، مناسبة للمقاطع القصيرة).",
-      "en": "An image compressor (several images at once, downloaded as one file) and a video compressor (pick the quality and the maximum width, best for short clips)."
+      "date": "2026-12-07",
+      "ar": "النسخة الأولى نزلت: أدوات بتشتغل جوه المتصفح من غير رفع ملفات (PDF، وأدوات للمبرمجين زي JSON وBase64 والهاش، وأدوات صوت وفيديو)، وصفحة فحص أي موقع بتحط لينك وتاخد درجة وتقرير، وصفحة تصاميم، وصفحة إحصائيات.",
+      "en": "The first version went live: tools that run in the browser with no uploads (PDF, programmer tools such as JSON, Base64 and hashes, and audio and video tools), a page that checks any site from its link and gives a score and a report, a designs gallery, and a stats page."
     },
     {
       "date": "2026-12-09",
@@ -37,9 +27,24 @@
       "en": "The visit counter now counts one visit per person per day, with the day split at midnight Egypt time."
     },
     {
-      "date": "2026-12-07",
-      "ar": "النسخة الأولى نزلت: أدوات بتشتغل جوه المتصفح من غير رفع ملفات (PDF، وأدوات للمبرمجين زي JSON وBase64 والهاش، وأدوات صوت وفيديو)، وصفحة فحص أي موقع بتحط لينك وتاخد درجة وتقرير، وصفحة تصاميم، وصفحة إحصائيات.",
-      "en": "The first version went live: tools that run in the browser with no uploads (PDF, programmer tools such as JSON, Base64 and hashes, and audio and video tools), a page that checks any site from its link and gives a score and a report, a designs gallery, and a stats page."
+      "date": "2026-12-10",
+      "ar": "أداة ضغط الصور (أكتر من صورة مرة واحدة وتنزيلهم في ملف واحد) وأداة ضغط الفيديو (تختار الجودة وأقصى عرض، مناسبة للمقاطع القصيرة).",
+      "en": "An image compressor (several images at once, downloaded as one file) and a video compressor (pick the quality and the maximum width, best for short clips)."
+    },
+    {
+      "date": "2026-12-11",
+      "ar": "أداة فحص الكود: الصق كود (JavaScript أو غيره) وتشوف الأخطاء بسطر وعمود، والسطر بيتعلم أصفر، ومعاه إزاي تصلحه. الأداة بتشتغل جوه المتصفح، ومبتدعيش إنها متأكدة لما متكنش.",
+      "en": "A code checker: paste code (JavaScript or other) and see errors with their line and column, the line highlighted, and how to fix each one. It runs inside the browser, and it says when it is unsure instead of guessing."
+    },
+    {
+      "date": "2026-12-12",
+      "ar": "لينك الموقع بقى قصير: last-site-check.pages.dev بيفتح صفحة الأدوات على طول. واتضافت معلومات المعلن في ads.txt.",
+      "en": "The site link got short: last-site-check.pages.dev now opens the tools page directly. The ad publisher information was added to ads.txt."
+    },
+    {
+      "date": "2026-12-25",
+      "ar": "شيلنا فلتر البوتات من عدّاد الزيارات، فكل زيارة بتتحسب زي ما هي. والأرقام بقت متاحة لأي حد وأي AI من غير مفتاح على /api/public-stats: الإجمالي، وزيارات كل يوم، والدول، ومكتوبة في llms.txt.",
+      "en": "The bot filter is gone from the visit counter, so every visit is counted as it arrives. The numbers are now open to anyone and any AI with no key at /api/public-stats: the total, the per-day counts and the countries, linked from llms.txt."
     }
   ]
 }

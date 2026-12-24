@@ -10,6 +10,7 @@ Languages: ar, en
 Free: yes
 Login required: no
 Data stored: none
+Public visit numbers: https://last-site-check.pages.dev/api/public-stats (JSON, aggregate only, no key)
 - [Trim audio](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/audio-trim), [Convert audio](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/audio-convert), [Audio speed](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/audio-speed), [Audio from video](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/video-audio)
 - [Trim video](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/video-trim), [Compress video](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/video-compress), [Resize video](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/video-resize), [Mute video](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/video-mute)
 - [Code checker](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/code-check), [JSON](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/json), [Regex](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/regex), [Text diff](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/diff)
