@@ -7,9 +7,11 @@
 //    same day is not recorded, so a row is a visit and not a page load.
 //  - the /<slug>/check and /<slug>/fix rewrites are folded back to /check and
 //    /fix, so one trip through the checker is one page and not three.
-
-const BOT_RE =
-  /bot|crawl|spider|slurp|archiver|preview|monitor|uptime|headless|lighthouse|curl|wget|python-requests|go-http-client|facebookexternalhit|whatsapp|telegram|discord|embedly|ahrefs|semrush|mj12|dotbot|yandex|baidu|applebot/i;
+//
+// Every visit is counted. There is no bot filter: a crawler or a script that
+// opens a page is recorded like anyone else, so the numbers are what the server
+// saw rather than a guess at who was a person. The same rule as the game's
+// counter: if there is any chance the visitor is a person, it counts.
 
 function isPageView(request, response) {
   if (request.method !== 'GET') return false;
@@ -64,8 +66,6 @@ async function sha256hex(s) {
 async function record(request, env) {
   if (!env.DB || !env.SALT) return;
   const ua = request.headers.get('user-agent') || '';
-  if (!ua || BOT_RE.test(ua)) return;
-  if (request.cf && request.cf.botManagement && request.cf.botManagement.verifiedBot) return;
   const ip = request.headers.get('cf-connecting-ip') || '';
   const now = new Date();
   // The fingerprint rotates every day: the date is part of the hash, so the same
