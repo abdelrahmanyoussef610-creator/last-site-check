@@ -45,6 +45,11 @@
       "date": "2026-12-25",
       "ar": "شيلنا فلتر البوتات من عدّاد الزيارات، فكل زيارة بتتحسب زي ما هي. والأرقام بقت متاحة لأي حد وأي AI من غير مفتاح على /api/public-stats: الإجمالي، وزيارات كل يوم، والدول، ومكتوبة في llms.txt.",
       "en": "The bot filter is gone from the visit counter, so every visit is counted as it arrives. The numbers are now open to anyone and any AI with no key at /api/public-stats: the total, the per-day counts and the countries, linked from llms.txt."
+    },
+    {
+      "date": "2026-12-25",
+      "ar": "أرقام الموقع بقت تفرّق بين الزوار واختبار التحميل اليومي: الإجمالي زي ما هو وكل زيارة بتتحسب، ومعاه load_test لزيارات الاختبار و audience للأرقام من غيره.",
+      "en": "The site's public numbers now separate the daily load test: the totals stay as they are and every visit still counts, with load_test for the test's visits and audience for the figures without it."
     }
   ]
 }

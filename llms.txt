@@ -52,6 +52,8 @@ Updated: December 2026
   and not page loads. Automated visits, such as search crawlers and scripts, are counted too,
   so the numbers are visits and not people.
 - No IP addresses, names, emails or per-visitor rows are published. Rows are deleted after 90 days.
+- A load test runs against the site daily. Its visits are in the totals and also broken out in
+  `load_test`; read `audience` for the same figures without the test.
 
 ## Pages
 
