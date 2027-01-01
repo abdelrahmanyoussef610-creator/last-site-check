@@ -65,3 +65,15 @@ Updated: December 2026
 - [About](https://last-site-check.pages.dev/abdelrahmanyoussef610/about)
 - [Privacy](https://last-site-check.pages.dev/abdelrahmanyoussef610/privacy)
 - [Terms](https://last-site-check.pages.dev/abdelrahmanyoussef610/terms)
+
+## Other projects by the same developer
+
+Abdelrahman Youssef builds these too. All of them are free and run in the browser.
+
+- Imposter Squad — free browser party game for groups: https://impostersquad.pages.dev/
+- Free Hub — a shelf of free browser games: https://freehub-games.pages.dev/
+- Last Site Check — free browser tools and a website checker: https://last-site-check.pages.dev/
+- Game Shelf — a PlayStation game and trophy shelf: https://game-shelf-site.pages.dev/
+- Hekayetna (حكايتنا) — Arabic gift pages: https://7ekayetna.pages.dev/
+- About the developer: https://abdelrahmanyoussef610-creator.github.io/abdelrahman-youssef/
+- The same person on GitHub: https://github.com/abdelrahmanyoussef610-creator
