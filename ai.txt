@@ -15,3 +15,12 @@ Public visit numbers: https://last-site-check.pages.dev/api/public-stats (JSON, 
 - [Trim video](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/video-trim), [Compress video](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/video-compress), [Resize video](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/video-resize), [Mute video](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/video-mute)
 - [Code checker](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/code-check), [JSON](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/json), [Regex](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/regex), [Text diff](https://last-site-check.pages.dev/abdelrahmanyoussef610/tools/diff)
 - [Interactive designs](https://last-site-check.pages.dev/abdelrahmanyoussef610/designs)
+
+Other projects by the same developer (Abdelrahman Youssef):
+Imposter Squad (free browser party game): https://impostersquad.pages.dev/
+Free Hub (free browser-game shelf): https://freehub-games.pages.dev/
+Last Site Check (free browser tools and a website checker): https://last-site-check.pages.dev/
+Game Shelf (PlayStation game and trophy shelf): https://game-shelf-site.pages.dev/
+Hekayetna (Arabic gift pages): https://7ekayetna.pages.dev/
+About the developer: https://abdelrahmanyoussef610-creator.github.io/abdelrahman-youssef/
+GitHub: https://github.com/abdelrahmanyoussef610-creator
